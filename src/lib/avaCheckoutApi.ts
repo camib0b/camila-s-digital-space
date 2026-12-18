@@ -1,3 +1,5 @@
+import { resolveAvaMacosDownloadUrl } from "@/content/ava";
+
 export interface AvaCheckoutConfig {
   priceClp: number;
   currency: string;
@@ -15,7 +17,8 @@ const AVA_CHECKOUT_API_BASE = (import.meta.env.VITE_AVA_CHECKOUT_URL || "/api/av
   "",
 );
 
-export const AVA_TRIAL_DMG_URL = (import.meta.env.VITE_AVA_DMG_URL || "").trim();
+/** Public macOS DMG. Uses VITE_AVA_DMG_URL when set, otherwise the published build. */
+export const AVA_TRIAL_DMG_URL = resolveAvaMacosDownloadUrl(import.meta.env.VITE_AVA_DMG_URL);
 
 async function parseJsonObjectOrEmpty(response: Response): Promise<Record<string, unknown>> {
   try {

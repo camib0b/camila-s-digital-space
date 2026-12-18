@@ -23,7 +23,13 @@ import AvaSession from "@/components/ava/AvaSession";
 import AvaStage, { AvaTimeline } from "@/components/ava/AvaStage";
 import "@/components/ava/ava.css";
 import "@/components/ava/ava-motion.css";
-import { AVA_EVENTS, AVA_FOLLOW_UPS, AVA_INTEREST_EMAIL } from "@/content/ava";
+import {
+  AVA_EVENTS,
+  AVA_FOLLOW_UPS,
+  AVA_INTEREST_EMAIL,
+  AVA_MACOS_DOWNLOAD,
+  resolveAvaMacosDownloadUrl,
+} from "@/content/ava";
 import { AVA_EXPORTED_CLIP, resolveAvaModeMedia } from "@/content/avaModes";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -715,13 +721,26 @@ const Ava = () => {
             <h1>{t("ava.headline")}</h1>
             <p className="ava-lede">{t("ava.lede")}</p>
             <p className="ava-hero-body">{t("ava.hero.body")}</p>
-            <div className="ava-actions">
-              <a className="ava-text-link" href="#como-funciona">
-                {t("ava.cta.how")}
-              </a>
-              <a className="ava-cta" href="#ava-interest">
-                {t("ava.cta.access")}
-              </a>
+            <div className="ava-download">
+              <div className="ava-actions">
+                <a
+                  className="ava-cta"
+                  href={resolveAvaMacosDownloadUrl(import.meta.env.VITE_AVA_DMG_URL)}
+                  download={AVA_MACOS_DOWNLOAD.fileName}
+                  aria-describedby="ava-macos-download-meta"
+                >
+                  {t("ava.cta.download")}
+                </a>
+                <a className="ava-text-link" href="#como-funciona">
+                  {t("ava.cta.how")}
+                </a>
+                <a className="ava-text-link" href="#ava-interest">
+                  {t("ava.cta.access")}
+                </a>
+              </div>
+              <p className="ava-download-meta" id="ava-macos-download-meta">
+                {`v${AVA_MACOS_DOWNLOAD.version} · ${t("ava.download.platform")} · ${AVA_MACOS_DOWNLOAD.sizeLabel}`}
+              </p>
             </div>
           </div>
           <AvaStage caption={t("ava.stage.caption")} />
