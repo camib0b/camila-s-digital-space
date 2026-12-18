@@ -2,6 +2,20 @@ export const AVA_ACCESS_EMAIL = "camilaescuderob@gmail.com";
 export const AVA_ACCESS_SUBJECT = "AVA";
 export const AVA_INTEREST_EMAIL = "camilaescudero@uc.cl";
 
+/** Notarized Apple Silicon build linked from the /ava download button. */
+export const AVA_MACOS_DOWNLOAD = {
+  version: "0.1.1",
+  fileName: "AVA-0.1.1-arm64.dmg",
+  url: "https://downloads.camilaescudero.cl/macos/arm64/AVA-0.1.1-arm64.dmg",
+  sizeLabel: "88 MB",
+} as const;
+
+/** Env override when a deploy hosts the DMG elsewhere. Empty keeps the published URL. */
+export function resolveAvaMacosDownloadUrl(configuredUrl?: string): string {
+  const override = (configuredUrl ?? "").trim();
+  return override || AVA_MACOS_DOWNLOAD.url;
+}
+
 // Letter keys match the AVA desktop game controls in camib0b/asiatica-va
 // (AVA_V01_cpp/components/GameControls.cpp).
 export const AVA_EVENTS = [
