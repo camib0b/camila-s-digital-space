@@ -142,9 +142,10 @@ const en = {
       "Utilities I shipped for my own use. Small on purpose.",
     "personalProjects.acfin.title": "ACFIN",
     "personalProjects.acfin.problem":
-      "Factoring clients needed reconciled numbers across more than one currency.",
-    "personalProjects.acfin.built": "I built and automated the analytics layer, with multi-currency books.",
-    "personalProjects.acfin.result": "It serves 8 factoring clients.",
+      "Different structured-credit portfolios needed reconciled numbers across more than one currency.",
+    "personalProjects.acfin.built":
+      "I built and automated the analytics layer, down to how each portfolio's balances and credit metrics are defined.",
+    "personalProjects.acfin.result": "The portfolios include factoring and revolving cards.",
     "personalProjects.capital.title": "Capital",
     "personalProjects.capital":
       "Portfolio analytics: returns versus a VOO benchmark, risk, and look-through exposure. Live market data with automated daily closes. AI commentary on request.",
@@ -255,9 +256,10 @@ const en = {
     "cv.acfin.title": "Analytics products",
     "cv.acfin.company": "ACFIN",
     "cv.acfin.period": "Feb 2026 – Present",
-    "cv.acfin.bullet1": "Investor-facing analytics for structured-credit portfolios: reconciled delinquency, default rates at 90 and 180 days, yield, cash flow, and a transition matrix.",
+    "cv.acfin.bullet1":
+      "Investor-facing analytics across different structured-credit portfolios, including factoring and revolving cards: reconciled delinquency, default rates at 90 and 180 days, yield, cash flow, and a transition matrix.",
     "cv.acfin.bullet2": "Multi-currency PEN/USD books with a currency converter, and a self-serve Excel data export with per-user permissions.",
-    "cv.acfin.bullet3": "A BigQuery and LookML semantic layer. Built the investor dashboard a major Chilean asset manager uses to monitor its stake in a group of 8 factoring companies; rollout automated through the Looker API. Diagnosed duplicate embedded users.",
+    "cv.acfin.bullet3": "A BigQuery and LookML semantic layer. Built the investor dashboard a major Chilean asset manager uses to monitor its stake in a group of factoring companies; rollout automated through the Looker API. Diagnosed duplicate embedded users.",
     "cv.finapsys.title": "Frontend",
     "cv.finapsys.company": "Finapsys (health tech B2B SaaS)",
     "cv.finapsys.period": "Summer Internship 2024",
@@ -299,7 +301,7 @@ const en = {
     "cv.growth.skillsLabel": "Tools",
     "cv.growth.skills": "SQL, Python, Looker, LookML, BigQuery, Excel, Microsoft Office, TypeScript, C++",
     "cv.growth.acfin.bullet1":
-      "Built and automated the analytics layer for 8 factoring clients, with reconciled multi-currency books and scheduled reports.",
+      "Built and automated the analytics layer across different structured-credit portfolios, including factoring and revolving cards, with reconciled multi-currency books.",
     "cv.growth.acfin.bullet2":
       "Shipped analytics products that structured-credit investors use to monitor portfolios, owning everything from the data model to delivery.",
     "cv.growth.pipeline.title": "AVA and carpeta.cl",

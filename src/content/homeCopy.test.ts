@@ -66,7 +66,10 @@ describe("home copy", () => {
     expect(home.match(/April 2026/g)).toEqual(["April 2026"]);
     expect(home.match(/30 minutes/g)).toEqual(["30 minutes"]);
     expect(home.match(/175 clips/g)).toEqual(["175 clips"]);
-    expect(home.match(/8 factoring clients/g)).toEqual(["8 factoring clients"]);
+    expect(home).not.toMatch(/8 factoring clients|\b8 clientes de factoring\b/);
+    expect(en["personalProjects.acfin.result"]).toBe(
+      "The portfolios include factoring and revolving cards.",
+    );
     expect(home.match(/11-hotel/g)).toEqual(["11-hotel"]);
     expect(en["hero.lead"]).toBe("Analytics automation at a structured-credit firm.");
     expect(en["hero.carpeta"]).toBe("carpeta.cl is a paid clip service for 2 field-hockey teams.");
@@ -100,7 +103,7 @@ describe("home copy", () => {
     expect(en["cv.growth.a3.title"]).toBe("Asset management intern");
     expect(en["cv.growth.a3.period"]).toBe("Summer 2023");
     expect(en["cv.growth.acfin.bullet1"]).toBe(
-      "Built and automated the analytics layer for 8 factoring clients, with reconciled multi-currency books and scheduled reports.",
+      "Built and automated the analytics layer across different structured-credit portfolios, including factoring and revolving cards, with reconciled multi-currency books.",
     );
     expect(en["cv.growth.pipeline.ava"]).toBe(
       "Built AVA, a tagging-to-clips pipeline that cut processing from 30 minutes to 5 per match, across 23 matches and 175 clips.",

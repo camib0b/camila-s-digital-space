@@ -88,7 +88,7 @@ export const projects = [
     name: "ACFIN",
     category: "personal-project",
     description:
-      "Built and automated the analytics layer for 8 factoring clients, with reconciled multi-currency books.",
+      "Built and automated the analytics layer across different structured-credit portfolios, including factoring and revolving cards, with reconciled multi-currency books.",
   },
   {
     id: "capital",

@@ -144,9 +144,10 @@ const es: Record<TranslationKey, string> = {
       "Utilidades que publiqué para uso propio. Chicas a propósito.",
     "personalProjects.acfin.title": "ACFIN",
     "personalProjects.acfin.problem":
-      "Clientes de factoring necesitaban cifras conciliadas en más de una moneda.",
-    "personalProjects.acfin.built": "Construí y automaticé la capa de analítica, con libros multimoneda.",
-    "personalProjects.acfin.result": "Atiende a 8 clientes de factoring.",
+      "Distintos portafolios de crédito estructurado necesitaban cifras conciliadas en más de una moneda.",
+    "personalProjects.acfin.built":
+      "Construí y automaticé la capa de analítica, hasta cómo se definen los saldos y las métricas de crédito de cada portafolio.",
+    "personalProjects.acfin.result": "Los portafolios incluyen factoring y tarjetas revolving.",
     "personalProjects.capital.title": "Capital",
     "personalProjects.capital":
       "Analítica de portafolio: retornos frente a un benchmark VOO, riesgo y exposición look-through. Datos de mercado en vivo con cierres diarios automatizados. Comentario de IA a pedido.",
@@ -257,9 +258,10 @@ const es: Record<TranslationKey, string> = {
     "cv.acfin.title": "Productos de analítica",
     "cv.acfin.company": "ACFIN",
     "cv.acfin.period": "Feb 2026 – Actualidad",
-    "cv.acfin.bullet1": "Analítica de cara a inversionistas para portafolios de crédito estructurado, con métricas de crédito conciliadas: morosidad, tasas de default a 90 y 180 días, yield, flujo de caja y una matriz de transición.",
+    "cv.acfin.bullet1":
+      "Analítica de cara a inversionistas para distintos portafolios de crédito estructurado, incluidos factoring y tarjetas revolving: morosidad conciliada, tasas de default a 90 y 180 días, yield, flujo de caja y una matriz de transición.",
     "cv.acfin.bullet2": "Libros multimoneda PEN/USD con un conversor de divisas, y una exportación de datos en Excel de autoservicio con permisos por usuario.",
-    "cv.acfin.bullet3": "Capa semántica en BigQuery y LookML. Construí el panel de inversionistas que usa una importante administradora de activos chilena para monitorear su participación en un grupo de 8 empresas de factoring; despliegue automatizado mediante la API de Looker. Diagnóstico de usuarios embebidos duplicados.",
+    "cv.acfin.bullet3": "Capa semántica en BigQuery y LookML. Construí el panel de inversionistas que usa una importante administradora de activos chilena para monitorear su participación en un grupo de empresas de factoring; despliegue automatizado mediante la API de Looker. Diagnóstico de usuarios embebidos duplicados.",
     "cv.finapsys.title": "Frontend",
     "cv.finapsys.company": "Finapsys (health tech B2B SaaS)",
     "cv.finapsys.period": "Práctica de verano 2024",
@@ -301,7 +303,7 @@ const es: Record<TranslationKey, string> = {
     "cv.growth.skillsLabel": "Herramientas",
     "cv.growth.skills": "SQL, Python, Looker, LookML, BigQuery, Excel, Microsoft Office, TypeScript, C++",
     "cv.growth.acfin.bullet1":
-      "Construí y automaticé la capa de analítica para 8 clientes de factoring, con libros multimoneda conciliados y reportes programados.",
+      "Construí y automaticé la capa de analítica para distintos portafolios de crédito estructurado, incluidos factoring y tarjetas revolving, con libros multimoneda conciliados.",
     "cv.growth.acfin.bullet2":
       "Lancé productos de analítica que los inversionistas de crédito estructurado usan para seguir portafolios, de punta a punta, del modelo de datos a la entrega.",
     "cv.growth.pipeline.title": "AVA y carpeta.cl",
