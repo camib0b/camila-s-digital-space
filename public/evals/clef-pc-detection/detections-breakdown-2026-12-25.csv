@@ -1,0 +1,93 @@
+config,match,detection,start_s,end_s,span_s,max_score,n_windows,outcome_tol10,category,gt_pcs_inside_span_tol10,xml_codes_inside
+clef-flash_f4,F3,1,276.0,332.0,56.0,0.7132,11,FP,near_PCF_or_SPC_tag (PCF = PC-causing foul; SPC unconfirmed),,16YD+;ENTRY+;SPC+
+clef-flash_f4,F3,2,424.0,528.0,104.0,0.6146,13,FP,contains_16yd_free_hit_tag,,16YD+;75YD+;ENTRY+;SHOT+;TO+
+clef-flash_f4,F3,3,612.0,800.0,188.0,0.8601,38,TP,TP,757.918;782.452,
+clef-flash_f4,F3,4,860.0,1016.0,156.0,0.6718,21,FP,near_PCF_or_SPC_tag (PCF = PC-causing foul; SPC unconfirmed),,16YD+;75YD+;ENTRY+;GOAL+;SPC+;TO+
+clef-flash_f4,F3,5,1172.0,1424.0,252.0,0.7759,43,TP,TP,1302.329;1340.034,
+clef-flash_f4,F3,6,1544.0,1740.0,196.0,0.8138,36,TP,TP,1646.043,
+clef-flash_f4,F3,7,1772.0,1832.0,60.0,0.7259,12,FP,contains_16yd_free_hit_tag,,16YD+;50YD+;75YD+;ENTRY+;SHOT+;TO+
+clef-flash_f4,F3,8,1924.0,2060.0,136.0,0.6458,16,FP,near_PCF_or_SPC_tag (PCF = PC-causing foul; SPC unconfirmed),,16YD+;75YD+;ENTRY+;SPC+;TO+
+clef-flash_f4,F3,9,2120.0,2216.0,96.0,0.8519,13,TP,TP,2173.609,
+clef-flash_f4,F3,10,2396.0,2424.0,28.0,0.7163,6,FP,contains_16yd_free_hit_tag,,16YD+;ENTRY+;SHOT+
+clef-flash_f4,F3,11,2456.0,2648.0,192.0,0.7745,27,TP,TP,2624.461,
+clef-flash_f4,F3,12,2684.0,2800.0,116.0,0.7635,14,FP,near_PCF_or_SPC_tag (PCF = PC-causing foul; SPC unconfirmed),,16YD+;50YD+;75YD+;ENTRY+;SPC+;TO+
+clef-flash_f4,F3,13,2956.0,3104.0,148.0,0.8541,28,TP,TP,3008.47;3030.144;3055.317;3090.407,
+clef-flash_f4,F3,14,3204.0,3488.0,284.0,0.8074,29,TP,TP,3433.024,
+clef-flash_f4,F3,15,3620.0,3704.0,84.0,0.7439,16,FP,contains_16yd_free_hit_tag,,16YD+;50YD+;75YD+;ENTRY+;SHOT+
+clef-flash_f4,F3,16,3872.0,4036.0,164.0,0.7033,17,FP,contains_16yd_free_hit_tag,,16YD+;50YD+;75YD+;ENTRY+;TO+
+clef-flash_f4,F4,1,464.0,520.0,56.0,0.748,7,FP,contains_16yd_free_hit_tag,,16YD+;75YD+;ENTRY+;TO+
+clef-flash_f4,F4,2,632.0,804.0,172.0,0.776,17,TP,TP,769.155,
+clef-flash_f4,F4,3,1032.0,1120.0,88.0,0.603,7,FP,contains_16yd_free_hit_tag,,16YD+;75YD+;ENTRY+
+clef-flash_f4,F4,4,1196.0,1216.0,20.0,0.6139,3,FP,other_open_play,,75YD+;TO+
+clef-flash_f4,F4,5,1260.0,1284.0,24.0,0.6269,3,FP,contains_16yd_free_hit_tag,,16YD+;TO+
+clef-flash_f4,F4,6,1368.0,1472.0,104.0,0.6487,7,FP,contains_16yd_free_hit_tag,,16YD+;50YD+
+clef-flash_f4,F4,7,1788.0,1828.0,40.0,0.6929,9,FP,other_open_play,,75YD+;ENTRY+;TO+
+clef-flash_f4,F4,8,1864.0,1888.0,24.0,0.6166,5,FP,near_PCF_or_SPC_tag (PCF = PC-causing foul; SPC unconfirmed),,75YD+;ENTRY+;PCF+
+clef-flash_f4,F4,9,1960.0,2144.0,184.0,0.7923,21,TP,TP,1961.344;1986.851,
+clef-flash_f4,F4,10,2184.0,2420.0,236.0,0.6849,32,TP,TP,2323.451,
+clef-flash_f4,F4,11,2608.0,2760.0,152.0,0.6138,16,FP,near_PCF_or_SPC_tag (PCF = PC-causing foul; SPC unconfirmed),,16YD+;75YD+;ENTRY+;SPC+;TO+
+clef-flash_f4,F4,12,2900.0,3072.0,172.0,0.6652,26,FP,contains_16yd_free_hit_tag,,16YD+;50YD+;75YD+;ENTRY+;TO+
+clef-flash_f4,F4,13,3108.0,3244.0,136.0,0.6136,20,FP,near_PCF_or_SPC_tag (PCF = PC-causing foul; SPC unconfirmed),,16YD+;50YD+;75YD+;PCF+;SPC+;TO+
+clef-flash_f4,F4,14,3348.0,3408.0,60.0,0.7824,9,TP,TP,3364.557,
+clef-flash_f4,F4,15,3592.0,3780.0,188.0,0.9527,27,FP,shootout,,SO+
+clef-flash_f4,F10,1,68.0,428.0,360.0,0.6793,37,FP,contains_16yd_free_hit_tag,,16YD+;ENTRY+
+clef-flash_f4,F10,2,596.0,676.0,80.0,0.6334,5,FP,contains_16yd_free_hit_tag,,16YD+;ENTRY+
+clef-flash_f4,F10,3,728.0,764.0,36.0,0.805,3,TP,TP,730.413,
+clef-flash_f4,F10,4,796.0,812.0,16.0,0.6052,3,FP,other_open_play,,
+clef-flash_f4,F10,5,864.0,932.0,68.0,0.6225,6,FP,other_open_play,,
+clef-flash_f4,F10,6,1432.0,1692.0,260.0,0.6242,22,FP,near_PCF_or_SPC_tag (PCF = PC-causing foul; SPC unconfirmed),,16YD+;ENTRY+;PCF+
+clef-flash_f4,F10,7,1744.0,1764.0,20.0,0.8256,4,TP,TP,1745.944,
+clef-flash_f4,F10,8,1824.0,1864.0,40.0,0.7891,6,TP,TP,1828.443,
+clef-flash_f4,F10,9,1944.0,1988.0,44.0,0.6001,4,FP,contains_16yd_free_hit_tag,,16YD+
+clef-flash_f4,F10,10,2116.0,2124.0,8.0,0.6123,1,FP,other_open_play,,
+clef-flash_f4,F10,11,2808.0,2824.0,16.0,0.7186,3,FP,near_PCF_or_SPC_tag (PCF = PC-causing foul; SPC unconfirmed),,ENTRY+;PCF+
+clef-flash_f4,F10,12,2876.0,3000.0,124.0,0.8384,16,TP,TP,2884.017;2912.151,
+clef-flash_f4,F10,13,3032.0,3080.0,48.0,0.7037,4,FP,contains_16yd_free_hit_tag,,16YD+;ENTRY+
+clef-flash_f4,F10,14,3292.0,3304.0,12.0,0.8177,2,TP,TP,3292.245,
+clef-flash_f4,F10,15,3420.0,3456.0,36.0,0.7015,7,FP,near_PCF_or_SPC_tag (PCF = PC-causing foul; SPC unconfirmed),,16YD+;ENTRY+;PCF+
+clef-flash_f4,F10,16,3504.0,3568.0,64.0,0.7665,8,TP,TP,3506.602,
+clef-flash_f4,F10,17,3820.0,3836.0,16.0,0.7043,3,FP,other_open_play,,
+clef-flash_f4,F10,18,4236.0,4432.0,196.0,0.7597,27,FP,contains_16yd_free_hit_tag,,16YD+;ENTRY+
+clef-flash_f4,F10,19,4612.0,4632.0,20.0,0.6122,2,FP,other_open_play,,
+clef-flash_f4,F10,20,4684.0,4756.0,72.0,0.6505,7,FP,near_PCF_or_SPC_tag (PCF = PC-causing foul; SPC unconfirmed),,50YD+;ENTRY+;PCF+
+clef-flash_f4,F10,21,4812.0,4836.0,24.0,0.8612,4,TP,TP,4812.056,
+clef-flash_f4,F10,22,4880.0,4980.0,100.0,0.7689,14,FP,other_open_play,,ENTRY+
+clef-flash_f4,F12,1,92.0,108.0,16.0,0.6481,3,FP,contains_16yd_free_hit_tag,,16YD+
+clef-flash_f4,F12,2,368.0,460.0,92.0,0.8336,6,TP,TP,440.837,
+clef-flash_f4,F12,3,1364.0,1420.0,56.0,0.6485,5,FP,contains_16yd_free_hit_tag,,16YD+;TO+
+clef-flash_f4,F12,4,1632.0,1688.0,56.0,0.7595,6,FP,contains_16yd_free_hit_tag,,16YD+;75YD+;TO+
+clef-flash_f4,F12,5,1952.0,2056.0,104.0,0.6882,18,FP,contains_16yd_free_hit_tag,,16YD+;75YD+;ENTRY+
+clef-flash_f4,F12,6,2108.0,2140.0,32.0,0.6492,5,FP,contains_16yd_free_hit_tag,,16YD+;TO+
+clef-flash_f4,F12,7,2176.0,2212.0,36.0,0.7918,7,FP,other_open_play,,75YD+;ENTRY+;GOAL+
+clef-flash_f4,F12,8,2256.0,2476.0,220.0,0.7744,24,TP,TP,2354.304,
+clef-flash_f4,F12,9,2756.0,2768.0,12.0,0.6954,2,TP,TP,2758.113,
+clef-flash_f4,F12,10,2888.0,2972.0,84.0,0.8155,12,FP,contains_16yd_free_hit_tag,,16YD+;75YD+;ENTRY+;TO+
+clef-flash_f4,F12,11,3032.0,3312.0,280.0,0.7887,30,TP,TP,3238.409;3276.4;3300.218,
+clef-flash_f4,F12,12,3384.0,3480.0,96.0,0.7887,8,FP,contains_16yd_free_hit_tag,,16YD+;50YD+;75YD+;ENTRY+;TO+
+clef-flash_f4,F12,13,3656.0,3772.0,116.0,0.7772,12,TP,TP,3693.98;3740.0,
+clef-flash_f4,F13,1,84.0,204.0,120.0,0.7423,15,FP,contains_16yd_free_hit_tag,,16YD+;50YD+;75YD+;ENTRY+;TO+
+clef-flash_f4,F13,2,284.0,428.0,144.0,0.7807,19,FP,contains_16yd_free_hit_tag,,16YD+;50YD+;75YD+;ENTRY+;TO+
+clef-flash_f4,F13,3,460.0,476.0,16.0,0.7726,3,TP,TP,468.053,
+clef-flash_f4,F13,4,548.0,564.0,16.0,0.6445,3,TP,TP,550.654,
+clef-flash_f4,F13,5,1244.0,1304.0,60.0,0.8107,10,TP,TP,1245.843,
+clef-flash_f4,F13,6,1340.0,1440.0,100.0,0.8715,12,FP,contains_16yd_free_hit_tag,,16YD+;ENTRY+;TO+
+clef-flash_f4,F13,7,2024.0,2084.0,60.0,0.6231,6,FP,contains_16yd_free_hit_tag,,16YD+;50YD+
+clef-flash_f4,F13,8,2356.0,2400.0,44.0,0.7915,7,FP,other_open_play,,75YD+;ENTRY+
+clef-flash_f4,F13,9,2440.0,2488.0,48.0,0.7761,9,TP,TP,2459.912,
+clef-flash_f4,F13,10,2796.0,2884.0,88.0,0.6223,10,FP,other_open_play,,75YD+;ENTRY+
+clef-flash_f4,F13,11,2972.0,3048.0,76.0,0.6643,13,FP,other_open_play,,75YD+;ENTRY+;TO+
+clef-flash_f4,F13,12,3128.0,3140.0,12.0,0.6163,2,FP,other_open_play,,TO+
+clef-2_f4,F3,1,756.0,784.0,28.0,0.6996,2,TP,TP,757.918;782.452,
+clef-2_f4,F3,2,3004.0,3100.0,96.0,0.7287,7,TP,TP,3008.47;3030.144;3055.317;3090.407,
+clef-2_f4,F3,3,3428.0,3440.0,12.0,0.657,2,TP,TP,3433.024,
+clef-2_f4,F4,1,3592.0,3764.0,172.0,0.6391,7,FP,shootout,,SO+
+clef-2_f4,F10,1,728.0,736.0,8.0,0.6132,1,TP,TP,730.413,
+clef-2_f4,F10,2,2884.0,2924.0,40.0,0.6324,4,TP,TP,2884.017;2912.151,
+clef-2_f4,F10,3,3292.0,3304.0,12.0,0.6333,2,TP,TP,3292.245,
+clef-2_f4,F10,4,3504.0,3516.0,12.0,0.6925,2,TP,TP,3506.602,
+clef-2_f4,F10,5,4388.0,4400.0,12.0,0.6179,2,FP,other_open_play,,
+clef-2_f4,F10,6,4812.0,4824.0,12.0,0.6892,2,TP,TP,4812.056,
+clef-2_f4,F10,7,4884.0,4900.0,16.0,0.6192,3,FP,other_open_play,,
+clef-2_f4,F12,1,432.0,448.0,16.0,0.6263,2,TP,TP,440.837,
+clef-2_f4,F12,2,2352.0,2360.0,8.0,0.7202,1,TP,TP,2354.304,
+clef-2_f4,F12,3,3232.0,3280.0,48.0,0.6617,5,TP,TP,3238.409;3276.4,

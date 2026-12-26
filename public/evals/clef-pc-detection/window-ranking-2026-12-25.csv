@@ -1,0 +1,3 @@
+config,pc_windows,background_windows,pc_window_score_median,background_score_median,window_level_auc
+clef-flash_f4,203,4449,0.6067,0.4295,0.8161
+clef-2_f4,203,4449,0.3361,0.1722,0.8855

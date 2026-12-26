@@ -15,6 +15,7 @@ const SPA_FOLDER_ROUTES = [
   "evals",
   "evals/ava-game-metadata",
   "evals/pc-double-whistle-audio",
+  "evals/clef-pc-detection",
 ] as const;
 
 const ROUTE_BY_PAGE_FILE: Record<string, string> = {
