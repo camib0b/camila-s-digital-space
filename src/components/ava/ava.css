@@ -583,6 +583,97 @@ button.ava-cta:disabled {
   padding-bottom: 1.5rem;
 }
 
+.ava-contact-layout {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 1.85rem;
+}
+
+.ava-contact-write {
+  min-width: 0;
+}
+
+.ava-contact-write .ava-access-mail {
+  margin-top: 0;
+}
+
+.ava-voice {
+  min-width: 0;
+}
+
+.ava-voice-kicker {
+  margin: 0;
+  font-family: var(--ava-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ava-muted);
+}
+
+.ava-voice-body {
+  margin: 0.7rem 0 0;
+  max-width: 36rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ava-muted);
+}
+
+.ava-voice-frame {
+  position: relative;
+  width: min(100%, 28rem);
+  height: min(32rem, 70vh);
+  min-height: 22rem;
+  margin-top: 1.15rem;
+  overflow: hidden;
+  border: 1px solid var(--ava-rule-strong);
+  background: var(--ava-bg);
+}
+
+.ava-voice-frame elevenlabs-convai {
+  /* The embed host is a viewport overlay by default. Keep it inside this frame. */
+  position: relative !important;
+  inset: auto !important;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: auto;
+  --font-sans: var(--ava-font);
+  /* Widget 0.35 reads these tokens. Empty agent styles otherwise fall back to white. */
+  --el-base: #070708 !important;
+  --el-base-hover: #111113 !important;
+  --el-base-active: #1a1a1c !important;
+  --el-base-border: #3a3936 !important;
+  --el-base-subtle: #c4c1b8 !important;
+  --el-base-primary: #eceae4 !important;
+  --el-accent: #eceae4 !important;
+  --el-accent-hover: #d9d6ce !important;
+  --el-accent-active: #c4c1b8 !important;
+  --el-accent-border: #3a3936 !important;
+  --el-accent-subtle: #c4c1b8 !important;
+  --el-accent-primary: #070708 !important;
+  --el-button-radius: 0px !important;
+  --el-input-radius: 0px !important;
+  --el-bubble-radius: 0px !important;
+  --el-sheet-radius: 0px !important;
+}
+
+.ava-voice-status {
+  margin: 0;
+  padding: 1.15rem 1.2rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ava-muted);
+}
+
+@media (min-width: 860px) {
+  .ava-contact-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 28rem);
+    gap: 3.5rem;
+    align-items: start;
+  }
+}
+
 .ava-access-mail {
   display: inline-flex;
   align-items: center;
