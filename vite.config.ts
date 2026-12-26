@@ -9,7 +9,13 @@ import path from "path";
  * Copy the SPA shell into `dist/<route>/index.html` so `/ava/` and `/concat/`
  * are folder indexes without changing global `html_handling`.
  */
-const SPA_FOLDER_ROUTES = ["ava", "concat", "evals", "evals/ava-game-metadata"] as const;
+const SPA_FOLDER_ROUTES = [
+  "ava",
+  "concat",
+  "evals",
+  "evals/ava-game-metadata",
+  "evals/pc-double-whistle-audio",
+] as const;
 
 const ROUTE_BY_PAGE_FILE: Record<string, string> = {
   "Home.tsx": "/",

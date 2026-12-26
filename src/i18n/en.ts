@@ -658,6 +658,127 @@ const en = {
     "evals.detail.artifacts.summaryJson": "summary-2026-12-25.json",
     "evals.detail.artifacts.summaryCsv": "summary-2026-12-25.csv",
     "evals.detail.artifacts.perItemCsv": "per-item-jev-raw-2026-12-25.csv",
+
+    "evals.suite.pcDoubleWhistle.title": "PC double-whistle audio",
+    "evals.suite.pcDoubleWhistle.date": "25 Dec 2026",
+    "evals.verdict.conditional": "Do not use standalone",
+    "evals.suite.pcDoubleWhistle.sampleSize": "n = 1 match / 8 PCs",
+    "evals.suite.pcDoubleWhistle.primaryRecall": "1/8 primary recall",
+    "evals.suite.pcDoubleWhistle.runtime": "~18 s per match",
+    "evals.suite.pcDoubleWhistle.runCost": "$0 API cost",
+    "evals.whistle.document.title": "PC double-whistle audio · Camila Escudero",
+    "evals.whistle.subtitle": "Pre-registered audio signal for AVA penalty-corner detection",
+    "evals.whistle.verdict.badge": "Do not use standalone (conditional secondary signal only)",
+    "evals.whistle.verdict":
+      "Decision: Do not use standalone (conditional secondary signal only). Only 1 of 5 hand-tagged matches (F10, 8 PCs) has an audio track; F3, F4, F12, and F13 are video-only. The double-whistle pattern is present in all 8 PCs, but the pre-registered primary pair filter (30–60 s quiet gap + zero intermediate whistles) recalled only 1/8 at 7.7% precision.",
+    "evals.whistle.scope":
+      "Scored on F10 PWCC vs COGS only. Primary detector: 2.5–4.5 kHz, tonal ratio ≥ 20 dB, band fraction ≥ 0.30. Pair timestamp is the second whistle. Runtime is ~18 s per 83-minute match at $0 API cost.",
+    "evals.whistle.comparison.caption":
+      "F10, primary settings, one-to-one greedy matching against ground-truth start times. P / R / F1 at ±10 s, ±15 s, and ±30 s. Median timing error is over matched items at ±15 s.",
+    "evals.whistle.comparison.system": "System",
+    "evals.whistle.comparison.predictions": "Predictions",
+    "evals.whistle.comparison.prf10": "P / R / F1 @ ±10 s",
+    "evals.whistle.comparison.prf15": "P / R / F1 @ ±15 s",
+    "evals.whistle.comparison.prf30": "P / R / F1 @ ±30 s",
+    "evals.whistle.comparison.medianError": "Median timing error",
+    "evals.whistle.comparison.runtime": "Runtime / match",
+    "evals.whistle.comparison.cost": "Cost",
+    "evals.whistle.comparison.single": "Single whistle (2.5–4.5 kHz)",
+    "evals.whistle.comparison.primary": "Double whistle, 30–60 s + quiet (primary)",
+    "evals.whistle.comparison.sensitivity2075": "Double whistle, 20–75 s + quiet (pre-registered sensitivity)",
+    "evals.whistle.comparison.sensitivity1590": "Double whistle, 15–90 s + quiet (pre-registered sensitivity)",
+    "evals.whistle.comparison.chance": "Chance precision baseline",
+    "evals.whistle.comparison.exploratory":
+      "Exploratory (post hoc): stricter band fraction ≥ 0.45, 30–60 s + quiet",
+    "evals.whistle.comparison.exploratoryNote":
+      "Post hoc. Needs held-out matches with audio.",
+    "evals.whistle.spectrogram.title": "Contrasting spectrograms",
+    "evals.whistle.spectrogram.intro":
+      "Each plot covers 100 s before to 20 s after the ground-truth PC start. Green marks the tagged start. Triangles mark detected tonal events. Arrows mark kept double-whistle pairs.",
+    "evals.whistle.spectrogram.hit.alt":
+      "Spectrogram of the clean F10 PC at 4812 s, with a 52.5 s quiet gap and no intermediate detections",
+    "evals.whistle.spectrogram.hit.caption":
+      "Hit: F10 PC at 4812.1 s. Award whistle at 4757.7 s, 52.5 s quiet setup gap, zero intermediate detections, restart whistle at 4810.2 s. This is the only primary-filter match.",
+    "evals.whistle.spectrogram.miss.alt":
+      "Spectrogram of the F10 PC at 730 s, with the double-whistle pattern visible and setup-noise detections in the gap",
+    "evals.whistle.spectrogram.miss.caption":
+      "Miss: F10 PC at 730.4 s. The double-whistle pattern is visually present, but the strict zero-intermediate-whistle rule rejected it because 7–10 weaker tonal setup-noise detections sat inside the gap.",
+    "evals.whistle.pc.title": "Per-PC failure analysis",
+    "evals.whistle.pc.caption":
+      "Eight ground-truth PCs on F10. Club codes are the public carpeta.cl abbreviations PWC and COG. Pair columns show the nearest kept second-whistle time.",
+    "evals.whistle.pc.start": "GT start (s)",
+    "evals.whistle.pc.club": "Club",
+    "evals.whistle.pc.single": "Nearest single whistle",
+    "evals.whistle.pc.primary": "Nearest 30–60 s pair",
+    "evals.whistle.pc.sensitivity": "Nearest 20–75 s pair",
+    "evals.whistle.pc.cause": "Why the 30–60 s pair was missed",
+    "evals.whistle.pc.cause.730":
+      "Candidate pairs with the first whistle about 55–62 s before the start had 7–10 intermediate detections.",
+    "evals.whistle.pc.cause.1745":
+      "Candidate pairs with the first whistle about 56–59 s before the start had 7–10 intermediate detections.",
+    "evals.whistle.pc.cause.1828":
+      "Candidates with the first whistle about 58–61 s before the start had 1–2 intermediate detections.",
+    "evals.whistle.pc.cause.2884":
+      "Candidate first whistle 54.3 s earlier, gap 53.6 s, with 3 intermediate detections.",
+    "evals.whistle.pc.cause.2912":
+      "Consecutive PC 28 s after the previous one; candidates had 2–4 intermediate detections.",
+    "evals.whistle.pc.cause.3292":
+      "The kept pair ends on an earlier event at 3275.11 s, 17.1 s before the tagged start.",
+    "evals.whistle.pc.cause.3506":
+      "Candidates with the first whistle about 48–54 s before the start had 2–5 intermediate detections.",
+    "evals.whistle.pc.cause.4812":
+      "Clean pair: first whistle 4757.70 s, gap 52.5 s, 0 intermediate detections.",
+    "evals.whistle.failure.title": "Failure modes",
+    "evals.whistle.failure.gap.title": "Over-detection inside the setup gap",
+    "evals.whistle.failure.gap.body":
+      "The primary detector emits 446 events in 83 min. The no-intermediate-whistle rule assumes the gap is free of detected whistles, so a few weaker tonal events per minute break most true pairs. Relaxing that rule after seeing results recovers recall 8/8 but leaves 239 predictions (precision 0.034).",
+    "evals.whistle.failure.precision.title": "Low standalone single-whistle precision, non-random timing",
+    "evals.whistle.failure.precision.body":
+      "Single-whistle precision is 1.8% (8 of 446), near chance. What is clearly non-random is the timing: every PC start has a detected whistle within 1.9 s, with median error 0.89 s versus 3.91 s for random times.",
+    "evals.whistle.failure.consecutive.title": "Consecutive PCs 28 s apart",
+    "evals.whistle.failure.consecutive.body":
+      "The PCs at 2884 s and 2912 s are 28 s apart, shorter than the 30 s lower bound, so a pattern tied to the previous restart cannot fit the 30–60 s window.",
+    "evals.whistle.method.preregistered":
+      "This suite was pre-registered before any features or detections were computed. The hypothesis file hash and registration time are below.",
+    "evals.whistle.method.hash.hypothesis": "Hypothesis SHA-256",
+    "evals.whistle.method.registeredAt": "Registered",
+    "evals.whistle.method.registeredAtValue": "2026-12-25 23:17 UTC-3",
+    "evals.whistle.method.h1":
+      "H1: a 2.5–4.5 kHz detector has high recall near PC starts and low precision — supported. Recall 8/8, precision 1.8%.",
+    "evals.whistle.method.h2":
+      "H2: 30–60 s pairs with a quiet gap raise precision while keeping useful recall — not supported at primary settings. Precision 7.7% (4.3× single whistles), recall 1/8.",
+    "evals.whistle.method.h3":
+      "H3: the pairs are a $0, fast secondary signal — partially supported, necessary conditions only. ~18 s per match at $0. Fusion with video detections was not tested.",
+    "evals.whistle.method.process.audit":
+      "Audio inventory audit across the 5 hand-tagged matches. Only F10 has an audio track.",
+    "evals.whistle.method.process.preregister":
+      "Pre-registration of hypotheses, detector parameters, pair rules, matching, and success criteria, with timestamp and SHA-256, before any features or detections.",
+    "evals.whistle.method.process.detector":
+      "Local numpy STFT detector at 16 kHz: Hann 1024 / hop 160, events from thresholded frames, pairs by onset gap, intermediate-event check, and quiet-gap test.",
+    "evals.whistle.method.process.score":
+      "Greedy one-to-one scoring against F10 ground-truth start times at ±5, ±10, ±15, and ±30 s. Primary tolerance ±15 s.",
+    "evals.whistle.method.process.diagnostics":
+      "Post-hoc diagnostics, labeled as such: random-time baseline, relaxed intermediate-event check, stricter band-fraction sweep, and spectrograms.",
+    "evals.whistle.method.hash.groundTruth": "Ground-truth SHA-256",
+    "evals.whistle.method.hash.detector": "Detector SHA-256",
+    "evals.whistle.method.hash.analysisWav": "Analysis WAV SHA-256",
+    "evals.whistle.method.hash.sourceVideo": "F10 source video SHA-256",
+    "evals.whistle.method.resultsBody":
+      "H1 supported. H2 not supported at primary settings. H3 partially supported on necessary conditions only. The 20–75 s sensitivity window reached recall 4/8 at ±15 s with precision 10.3%. The exploratory band-fraction ≥ 0.45 row is post hoc.",
+    "evals.whistle.limits.n":
+      "n = 1 match / 8 PCs, one recording setup. No cross-match validation is possible until more tagged matches with audio exist.",
+    "evals.whistle.limits.silent":
+      "4 of 5 tagged matches have no audio track, so any audio signal can only be a conditional secondary signal.",
+    "evals.whistle.limits.alignment":
+      "Ground-truth start_s is the AVA PC clip start; alignment with the restart whistle has not been confirmed.",
+    "evals.whistle.limits.listen":
+      "Narrowband tonal events were not listened to event by event. “Whistle” here means a 2.5–4.5 kHz tonal detection.",
+    "evals.whistle.limits.exploratory":
+      "The stricter band-fraction sweep was chosen after seeing results and needs held-out matches with audio.",
+    "evals.whistle.limits.fusion":
+      "No video detections were available, so fusion with a video detector is untested.",
+    "evals.whistle.artifacts.perPcCsv": "per-pc-matches-2026-12-25.csv",
+    "evals.whistle.artifacts.inventoryJson": "audio-inventory-2026-12-25.json",
   } as const;
 
 export default en;

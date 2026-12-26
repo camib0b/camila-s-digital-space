@@ -51,27 +51,17 @@ const Evals = () => {
                   </span>
                 </div>
                 <p className="mb-4">
-                  <span className="inline-flex min-h-7 items-center border border-muted-foreground px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground">
+                  <span className="inline-flex min-h-7 max-w-full items-center border border-muted-foreground px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground">
                     {t(suite.verdictKey)}
                   </span>
                 </p>
                 <dl className="grid min-w-0 gap-2 text-sm text-muted-foreground sm:grid-cols-2">
-                  <div className="min-w-0">
-                    <dt className="sr-only">{t("evals.suite.sampleSize")}</dt>
-                    <dd className="tabular-nums">{t("evals.suite.sampleSize")}</dd>
-                  </div>
-                  <div className="min-w-0">
-                    <dt className="sr-only">{t("evals.suite.teamAccuracy")}</dt>
-                    <dd className="tabular-nums">{t("evals.suite.teamAccuracy")}</dd>
-                  </div>
-                  <div className="min-w-0">
-                    <dt className="sr-only">{t("evals.suite.medianLatency")}</dt>
-                    <dd className="tabular-nums">{t("evals.suite.medianLatency")}</dd>
-                  </div>
-                  <div className="min-w-0">
-                    <dt className="sr-only">{t("evals.suite.runCost")}</dt>
-                    <dd className="break-words tabular-nums">{t("evals.suite.runCost")}</dd>
-                  </div>
+                  {suite.metricKeys.map((metricKey) => (
+                    <div key={metricKey} className="min-w-0">
+                      <dt className="sr-only">{t(metricKey)}</dt>
+                      <dd className="break-words tabular-nums">{t(metricKey)}</dd>
+                    </div>
+                  ))}
                 </dl>
               </Link>
             </li>

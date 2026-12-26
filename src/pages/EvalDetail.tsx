@@ -3,10 +3,12 @@ import { Link, useParams } from "react-router-dom";
 import PageHeader from "@/components/PageHeader";
 import PatternedBackground from "@/components/PatternedBackground";
 import SectionEyebrow from "@/components/SectionEyebrow";
+import PcDoubleWhistleAudioEval from "@/components/evals/PcDoubleWhistleAudioEval";
 import {
   AVA_GAME_METADATA_SLUG,
   AVA_PRODUCT_PATH,
   EVALS_INDEX_PATH,
+  PC_DOUBLE_WHISTLE_AUDIO_SLUG,
   avaGameMetadataArtifacts,
   avaGameMetadataComparison,
   avaGameMetadataHashes,
@@ -97,13 +99,21 @@ const EvalDetail = () => {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = t("evals.detail.document.title");
+    document.title = suite ? t(suite.documentTitleKey) : previousTitle;
     return () => {
       document.title = previousTitle;
     };
-  }, [t]);
+  }, [suite, t]);
 
-  if (!suite || suite.slug !== AVA_GAME_METADATA_SLUG) {
+  if (!suite) {
+    return <NotFound />;
+  }
+
+  if (suite.slug === PC_DOUBLE_WHISTLE_AUDIO_SLUG) {
+    return <PcDoubleWhistleAudioEval suite={suite} />;
+  }
+
+  if (suite.slug !== AVA_GAME_METADATA_SLUG) {
     return <NotFound />;
   }
 

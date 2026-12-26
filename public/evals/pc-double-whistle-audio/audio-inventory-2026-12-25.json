@@ -1,0 +1,125 @@
+{
+  "suite": "pc-double-whistle-audio",
+  "audited_at": {
+    "utc": "2026-12-26T02:16:00Z",
+    "america_santiago": "2026-12-25T23:16:00-03:00"
+  },
+  "method": "ffprobe stream and format probe on each full-match file, read-only. Volume via ffmpeg volumedetect on the F10 audio stream and on the 16 kHz mono analysis WAV.",
+  "ground_truth": {
+    "counts": {
+      "F3": 12,
+      "F4": 5,
+      "F10": 8,
+      "F12": 8,
+      "F13": 4
+    },
+    "total": 37,
+    "F8_unreliable_excluded": 10
+  },
+  "matches": [
+    {
+      "match": "F3",
+      "fixture": "COGS vs PWCC (Fecha 3)",
+      "size_bytes": 5637498556,
+      "container": "mov (qt)",
+      "duration_s": 4096.359,
+      "video": {
+        "codec": "h264 Main",
+        "resolution": "1280x720",
+        "bit_rate": 11003264
+      },
+      "audio_present": false,
+      "audio": null,
+      "mean_volume_db": null,
+      "peak_volume_db": null,
+      "exported_clips_audio": "none of the exported F3 clips has an audio stream",
+      "usable_for_audio_eval": false
+    },
+    {
+      "match": "F4",
+      "fixture": "COGS vs Catolica B / UCB (Fecha 4)",
+      "size_bytes": 3828138025,
+      "container": "mp4",
+      "duration_s": 3821.001,
+      "video": {
+        "codec": "h264 High",
+        "resolution": "1280x720",
+        "bit_rate": 8012088
+      },
+      "audio_present": false,
+      "audio": null,
+      "exported_clips_audio": "none of the exported F4 clips has an audio stream",
+      "usable_for_audio_eval": false
+    },
+    {
+      "match": "F10",
+      "fixture": "PWCC vs COGS (Fecha 10, 22/08)",
+      "identification": "byte size 1,844,529,608 equals the published Drive inventory entry '20260822 F10 PWCC v COGS'; creation_time 2026-08-22T19:13:58Z; nearest detected whistle is within 1.9 s of every one of the 8 GT PC starts, consistent with the tagged timebase",
+      "size_bytes": 1844529608,
+      "container": "mp4 (MSNV)",
+      "duration_s": 4999.2,
+      "video": {
+        "codec": "h264 Main",
+        "resolution": "1280x720",
+        "bit_rate": 2782649
+      },
+      "audio_present": true,
+      "audio": {
+        "codec": "aac LC",
+        "sample_rate": 48000,
+        "channels": 2,
+        "channel_layout": "stereo",
+        "bit_rate": 128000
+      },
+      "mean_volume_db": -22.2,
+      "peak_volume_db": 0,
+      "samples_at_0db": 207,
+      "analysis_wav": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "duration_s": 4999.189,
+        "mean_volume_db": -22.5,
+        "peak_volume_db": -1.3,
+        "sha256": "f3ae751122e01814ce0f49e9fe044c60fe9e9561a1c07112c2114ec49d5130a5",
+        "chain": "AAC -> mono FLAC 48 kHz (lossless) -> decoded -> concatenated -> resampled to 16 kHz mono PCM"
+      },
+      "source_sha256": "29d40cd38c5ebe9e06bf5f7a0de7a52c5773e8a7306ce2e960e27925f483bd07",
+      "exported_clips_audio": "exported F10 clips carry AAC 48 kHz stereo ~128 kb/s; they are compilations, not used for scoring",
+      "usable_for_audio_eval": true
+    },
+    {
+      "match": "F12",
+      "fixture": "COGS vs UCA (Fecha 12)",
+      "size_bytes": 3778614860,
+      "container": "mp4",
+      "duration_s": 3775.438,
+      "video": {
+        "codec": "h264 High",
+        "resolution": "1280x720",
+        "bit_rate": 8003874
+      },
+      "audio_present": false,
+      "audio": null,
+      "exported_clips_audio": "none of the exported F12 clips has an audio stream",
+      "usable_for_audio_eval": false
+    },
+    {
+      "match": "F13",
+      "fixture": "COGS vs Old Girls (Fecha 13)",
+      "size_bytes": 3280634621,
+      "container": "mp4",
+      "duration_s": 3277.207,
+      "video": {
+        "codec": "h264 High",
+        "resolution": "1280x720",
+        "bit_rate": 8005304
+      },
+      "audio_present": false,
+      "audio": null,
+      "exported_clips_audio": "none of the exported F13 clips has an audio stream",
+      "usable_for_audio_eval": false
+    }
+  ],
+  "summary": "1 of 5 hand-tagged PC matches (F10, 8 PCs) has an audio track. F3, F4, F12, F13 are video-only.",
+  "source_files_modified": false
+}

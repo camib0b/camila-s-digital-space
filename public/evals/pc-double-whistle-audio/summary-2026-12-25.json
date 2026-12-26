@@ -1,0 +1,879 @@
+{
+  "suite": "pc-audio-whistle-eval-1225",
+  "title": "PC double-whistle audio signal (domain-derived secondary signal for AVA penalty-corner detection)",
+  "date": "2026-12-25 America/Santiago",
+  "preregistration": {
+    "file": "hypothesis-2026-12-25.md",
+    "sha256": "b1a9f1696991364f45310aa30609ea7f5d2fef7fe3f9e52b967621924187fc72",
+    "registered": "2026-12-26 02:17 UTC / 2026-12-25 23:17 America/Santiago (UTC-3)",
+    "registered_before_detection": true
+  },
+  "audio_availability": {
+    "tagged_matches": 5,
+    "with_audio": 1,
+    "with_audio_matches": [
+      "F10"
+    ],
+    "without_audio": [
+      "F3",
+      "F4",
+      "F12",
+      "F13"
+    ],
+    "scored_pcs": 8,
+    "tagged_pcs_total": 37
+  },
+  "scored_match": "F10 PWCC vs COGS",
+  "ground_truth": {
+    "file": "F10.json",
+    "sha256": "931a1d72dd515c034c1bc6711cdb3170ae69a3195382bd1737074e6faaebfdaa",
+    "n_pcs": 8,
+    "anchor": "start_s"
+  },
+  "primary_settings": {
+    "threshold_key": "tonal20_band30",
+    "tonal_ratio_db": 20,
+    "band_fraction": 0.3,
+    "gap_window_primary_s": [
+      30,
+      60
+    ],
+    "quiet_filter_primary": true,
+    "pair_timestamp": "onset of second whistle (w2)",
+    "tolerance_primary_s": 15,
+    "matching": "one-to-one greedy by absolute time difference"
+  },
+  "primary_results": {
+    "single_whistle": {
+      "tol_5s": {
+        "n_pred": 446,
+        "tp": 8,
+        "fp": 438,
+        "fn": 0,
+        "precision": 0.0179,
+        "recall": 1.0,
+        "f1": 0.0352,
+        "median_abs_timing_error_s": 0.886,
+        "chance_precision": 0.016
+      },
+      "tol_10s": {
+        "n_pred": 446,
+        "tp": 8,
+        "fp": 438,
+        "fn": 0,
+        "precision": 0.0179,
+        "recall": 1.0,
+        "f1": 0.0352,
+        "median_abs_timing_error_s": 0.886,
+        "chance_precision": 0.032
+      },
+      "tol_15s": {
+        "n_pred": 446,
+        "tp": 8,
+        "fp": 438,
+        "fn": 0,
+        "precision": 0.0179,
+        "recall": 1.0,
+        "f1": 0.0352,
+        "median_abs_timing_error_s": 0.886,
+        "chance_precision": 0.0476
+      },
+      "tol_30s": {
+        "n_pred": 446,
+        "tp": 8,
+        "fp": 438,
+        "fn": 0,
+        "precision": 0.0179,
+        "recall": 1.0,
+        "f1": 0.0352,
+        "median_abs_timing_error_s": 0.886,
+        "chance_precision": 0.0896
+      }
+    },
+    "double_30_60_quiet": {
+      "tol_5s": {
+        "n_pred": 13,
+        "tp": 1,
+        "fp": 12,
+        "fn": 7,
+        "precision": 0.0769,
+        "recall": 0.125,
+        "f1": 0.0952,
+        "median_abs_timing_error_s": 1.856,
+        "chance_precision": 0.016
+      },
+      "tol_10s": {
+        "n_pred": 13,
+        "tp": 1,
+        "fp": 12,
+        "fn": 7,
+        "precision": 0.0769,
+        "recall": 0.125,
+        "f1": 0.0952,
+        "median_abs_timing_error_s": 1.856,
+        "chance_precision": 0.032
+      },
+      "tol_15s": {
+        "n_pred": 13,
+        "tp": 1,
+        "fp": 12,
+        "fn": 7,
+        "precision": 0.0769,
+        "recall": 0.125,
+        "f1": 0.0952,
+        "median_abs_timing_error_s": 1.856,
+        "chance_precision": 0.0476
+      },
+      "tol_30s": {
+        "n_pred": 13,
+        "tp": 2,
+        "fp": 11,
+        "fn": 6,
+        "precision": 0.1538,
+        "recall": 0.25,
+        "f1": 0.1905,
+        "median_abs_timing_error_s": 9.495,
+        "chance_precision": 0.0896
+      }
+    },
+    "double_30_60_gaponly": {
+      "tol_5s": {
+        "n_pred": 31,
+        "tp": 1,
+        "fp": 30,
+        "fn": 7,
+        "precision": 0.0323,
+        "recall": 0.125,
+        "f1": 0.0513,
+        "median_abs_timing_error_s": 1.856,
+        "chance_precision": 0.016
+      },
+      "tol_10s": {
+        "n_pred": 31,
+        "tp": 1,
+        "fp": 30,
+        "fn": 7,
+        "precision": 0.0323,
+        "recall": 0.125,
+        "f1": 0.0513,
+        "median_abs_timing_error_s": 1.856,
+        "chance_precision": 0.032
+      },
+      "tol_15s": {
+        "n_pred": 31,
+        "tp": 1,
+        "fp": 30,
+        "fn": 7,
+        "precision": 0.0323,
+        "recall": 0.125,
+        "f1": 0.0513,
+        "median_abs_timing_error_s": 1.856,
+        "chance_precision": 0.0476
+      },
+      "tol_30s": {
+        "n_pred": 31,
+        "tp": 3,
+        "fp": 28,
+        "fn": 5,
+        "precision": 0.0968,
+        "recall": 0.375,
+        "f1": 0.1538,
+        "median_abs_timing_error_s": 17.135,
+        "chance_precision": 0.0896
+      }
+    },
+    "double_20_75_quiet": {
+      "tol_5s": {
+        "n_pred": 39,
+        "tp": 3,
+        "fp": 36,
+        "fn": 5,
+        "precision": 0.0769,
+        "recall": 0.375,
+        "f1": 0.1277,
+        "median_abs_timing_error_s": 1.856,
+        "chance_precision": 0.016
+      },
+      "tol_10s": {
+        "n_pred": 39,
+        "tp": 3,
+        "fp": 36,
+        "fn": 5,
+        "precision": 0.0769,
+        "recall": 0.375,
+        "f1": 0.1277,
+        "median_abs_timing_error_s": 1.856,
+        "chance_precision": 0.032
+      },
+      "tol_15s": {
+        "n_pred": 39,
+        "tp": 4,
+        "fp": 35,
+        "fn": 4,
+        "precision": 0.1026,
+        "recall": 0.5,
+        "f1": 0.1702,
+        "median_abs_timing_error_s": 2.294,
+        "chance_precision": 0.0476
+      },
+      "tol_30s": {
+        "n_pred": 39,
+        "tp": 5,
+        "fp": 34,
+        "fn": 3,
+        "precision": 0.1282,
+        "recall": 0.625,
+        "f1": 0.2128,
+        "median_abs_timing_error_s": 2.733,
+        "chance_precision": 0.0896
+      }
+    },
+    "double_20_75_gaponly": {
+      "tol_5s": {
+        "n_pred": 79,
+        "tp": 3,
+        "fp": 76,
+        "fn": 5,
+        "precision": 0.038,
+        "recall": 0.375,
+        "f1": 0.069,
+        "median_abs_timing_error_s": 1.856,
+        "chance_precision": 0.016
+      },
+      "tol_10s": {
+        "n_pred": 79,
+        "tp": 4,
+        "fp": 75,
+        "fn": 4,
+        "precision": 0.0506,
+        "recall": 0.5,
+        "f1": 0.092,
+        "median_abs_timing_error_s": 2.294,
+        "chance_precision": 0.032
+      },
+      "tol_15s": {
+        "n_pred": 79,
+        "tp": 5,
+        "fp": 74,
+        "fn": 3,
+        "precision": 0.0633,
+        "recall": 0.625,
+        "f1": 0.1149,
+        "median_abs_timing_error_s": 2.733,
+        "chance_precision": 0.0476
+      },
+      "tol_30s": {
+        "n_pred": 79,
+        "tp": 6,
+        "fp": 73,
+        "fn": 2,
+        "precision": 0.0759,
+        "recall": 0.75,
+        "f1": 0.1379,
+        "median_abs_timing_error_s": 6.36,
+        "chance_precision": 0.0896
+      }
+    },
+    "double_15_90_quiet": {
+      "tol_5s": {
+        "n_pred": 53,
+        "tp": 3,
+        "fp": 50,
+        "fn": 5,
+        "precision": 0.0566,
+        "recall": 0.375,
+        "f1": 0.0984,
+        "median_abs_timing_error_s": 1.856,
+        "chance_precision": 0.016
+      },
+      "tol_10s": {
+        "n_pred": 53,
+        "tp": 4,
+        "fp": 49,
+        "fn": 4,
+        "precision": 0.0755,
+        "recall": 0.5,
+        "f1": 0.1311,
+        "median_abs_timing_error_s": 2.294,
+        "chance_precision": 0.032
+      },
+      "tol_15s": {
+        "n_pred": 53,
+        "tp": 5,
+        "fp": 48,
+        "fn": 3,
+        "precision": 0.0943,
+        "recall": 0.625,
+        "f1": 0.1639,
+        "median_abs_timing_error_s": 2.733,
+        "chance_precision": 0.0476
+      },
+      "tol_30s": {
+        "n_pred": 53,
+        "tp": 6,
+        "fp": 47,
+        "fn": 2,
+        "precision": 0.1132,
+        "recall": 0.75,
+        "f1": 0.1967,
+        "median_abs_timing_error_s": 5.533,
+        "chance_precision": 0.0896
+      }
+    },
+    "double_15_90_gaponly": {
+      "tol_5s": {
+        "n_pred": 111,
+        "tp": 3,
+        "fp": 108,
+        "fn": 5,
+        "precision": 0.027,
+        "recall": 0.375,
+        "f1": 0.0504,
+        "median_abs_timing_error_s": 1.856,
+        "chance_precision": 0.016
+      },
+      "tol_10s": {
+        "n_pred": 111,
+        "tp": 5,
+        "fp": 106,
+        "fn": 3,
+        "precision": 0.045,
+        "recall": 0.625,
+        "f1": 0.084,
+        "median_abs_timing_error_s": 2.733,
+        "chance_precision": 0.032
+      },
+      "tol_15s": {
+        "n_pred": 111,
+        "tp": 6,
+        "fp": 105,
+        "fn": 2,
+        "precision": 0.0541,
+        "recall": 0.75,
+        "f1": 0.1008,
+        "median_abs_timing_error_s": 5.533,
+        "chance_precision": 0.0476
+      },
+      "tol_30s": {
+        "n_pred": 111,
+        "tp": 8,
+        "fp": 103,
+        "fn": 0,
+        "precision": 0.0721,
+        "recall": 1.0,
+        "f1": 0.1345,
+        "median_abs_timing_error_s": 9.16,
+        "chance_precision": 0.0896
+      }
+    }
+  },
+  "sensitivity_band_fraction_0_45": {
+    "single_whistle": {
+      "tol_5s": {
+        "n_pred": 235,
+        "tp": 8,
+        "fp": 227,
+        "fn": 0,
+        "precision": 0.034,
+        "recall": 1.0,
+        "f1": 0.0658,
+        "median_abs_timing_error_s": 0.736,
+        "chance_precision": 0.016
+      },
+      "tol_10s": {
+        "n_pred": 235,
+        "tp": 8,
+        "fp": 227,
+        "fn": 0,
+        "precision": 0.034,
+        "recall": 1.0,
+        "f1": 0.0658,
+        "median_abs_timing_error_s": 0.736,
+        "chance_precision": 0.032
+      },
+      "tol_15s": {
+        "n_pred": 235,
+        "tp": 8,
+        "fp": 227,
+        "fn": 0,
+        "precision": 0.034,
+        "recall": 1.0,
+        "f1": 0.0658,
+        "median_abs_timing_error_s": 0.736,
+        "chance_precision": 0.0476
+      },
+      "tol_30s": {
+        "n_pred": 235,
+        "tp": 8,
+        "fp": 227,
+        "fn": 0,
+        "precision": 0.034,
+        "recall": 1.0,
+        "f1": 0.0658,
+        "median_abs_timing_error_s": 0.736,
+        "chance_precision": 0.0896
+      }
+    },
+    "double_30_60_quiet": {
+      "tol_5s": {
+        "n_pred": 24,
+        "tp": 4,
+        "fp": 20,
+        "fn": 4,
+        "precision": 0.1667,
+        "recall": 0.5,
+        "f1": 0.25,
+        "median_abs_timing_error_s": 1.534,
+        "chance_precision": 0.016
+      },
+      "tol_10s": {
+        "n_pred": 24,
+        "tp": 4,
+        "fp": 20,
+        "fn": 4,
+        "precision": 0.1667,
+        "recall": 0.5,
+        "f1": 0.25,
+        "median_abs_timing_error_s": 1.534,
+        "chance_precision": 0.032
+      },
+      "tol_15s": {
+        "n_pred": 24,
+        "tp": 5,
+        "fp": 19,
+        "fn": 3,
+        "precision": 0.2083,
+        "recall": 0.625,
+        "f1": 0.3125,
+        "median_abs_timing_error_s": 1.816,
+        "chance_precision": 0.0476
+      },
+      "tol_30s": {
+        "n_pred": 24,
+        "tp": 6,
+        "fp": 18,
+        "fn": 2,
+        "precision": 0.25,
+        "recall": 0.75,
+        "f1": 0.375,
+        "median_abs_timing_error_s": 2.755,
+        "chance_precision": 0.0896
+      }
+    },
+    "double_30_60_gaponly": {
+      "tol_5s": {
+        "n_pred": 40,
+        "tp": 4,
+        "fp": 36,
+        "fn": 4,
+        "precision": 0.1,
+        "recall": 0.5,
+        "f1": 0.1667,
+        "median_abs_timing_error_s": 1.534,
+        "chance_precision": 0.016
+      },
+      "tol_10s": {
+        "n_pred": 40,
+        "tp": 4,
+        "fp": 36,
+        "fn": 4,
+        "precision": 0.1,
+        "recall": 0.5,
+        "f1": 0.1667,
+        "median_abs_timing_error_s": 1.534,
+        "chance_precision": 0.032
+      },
+      "tol_15s": {
+        "n_pred": 40,
+        "tp": 5,
+        "fp": 35,
+        "fn": 3,
+        "precision": 0.125,
+        "recall": 0.625,
+        "f1": 0.2083,
+        "median_abs_timing_error_s": 1.816,
+        "chance_precision": 0.0476
+      },
+      "tol_30s": {
+        "n_pred": 40,
+        "tp": 6,
+        "fp": 34,
+        "fn": 2,
+        "precision": 0.15,
+        "recall": 0.75,
+        "f1": 0.25,
+        "median_abs_timing_error_s": 2.755,
+        "chance_precision": 0.0896
+      }
+    },
+    "double_20_75_quiet": {
+      "tol_5s": {
+        "n_pred": 50,
+        "tp": 6,
+        "fp": 44,
+        "fn": 2,
+        "precision": 0.12,
+        "recall": 0.75,
+        "f1": 0.2069,
+        "median_abs_timing_error_s": 1.534,
+        "chance_precision": 0.016
+      },
+      "tol_10s": {
+        "n_pred": 50,
+        "tp": 6,
+        "fp": 44,
+        "fn": 2,
+        "precision": 0.12,
+        "recall": 0.75,
+        "f1": 0.2069,
+        "median_abs_timing_error_s": 1.534,
+        "chance_precision": 0.032
+      },
+      "tol_15s": {
+        "n_pred": 50,
+        "tp": 7,
+        "fp": 43,
+        "fn": 1,
+        "precision": 0.14,
+        "recall": 0.875,
+        "f1": 0.2414,
+        "median_abs_timing_error_s": 1.816,
+        "chance_precision": 0.0476
+      },
+      "tol_30s": {
+        "n_pred": 50,
+        "tp": 7,
+        "fp": 43,
+        "fn": 1,
+        "precision": 0.14,
+        "recall": 0.875,
+        "f1": 0.2414,
+        "median_abs_timing_error_s": 1.816,
+        "chance_precision": 0.0896
+      }
+    },
+    "double_20_75_gaponly": {
+      "tol_5s": {
+        "n_pred": 82,
+        "tp": 6,
+        "fp": 76,
+        "fn": 2,
+        "precision": 0.0732,
+        "recall": 0.75,
+        "f1": 0.1333,
+        "median_abs_timing_error_s": 1.534,
+        "chance_precision": 0.016
+      },
+      "tol_10s": {
+        "n_pred": 82,
+        "tp": 7,
+        "fp": 75,
+        "fn": 1,
+        "precision": 0.0854,
+        "recall": 0.875,
+        "f1": 0.1556,
+        "median_abs_timing_error_s": 1.816,
+        "chance_precision": 0.032
+      },
+      "tol_15s": {
+        "n_pred": 82,
+        "tp": 8,
+        "fp": 74,
+        "fn": 0,
+        "precision": 0.0976,
+        "recall": 1.0,
+        "f1": 0.1778,
+        "median_abs_timing_error_s": 1.818,
+        "chance_precision": 0.0476
+      },
+      "tol_30s": {
+        "n_pred": 82,
+        "tp": 8,
+        "fp": 74,
+        "fn": 0,
+        "precision": 0.0976,
+        "recall": 1.0,
+        "f1": 0.1778,
+        "median_abs_timing_error_s": 1.818,
+        "chance_precision": 0.0896
+      }
+    },
+    "double_15_90_quiet": {
+      "tol_5s": {
+        "n_pred": 64,
+        "tp": 6,
+        "fp": 58,
+        "fn": 2,
+        "precision": 0.0938,
+        "recall": 0.75,
+        "f1": 0.1667,
+        "median_abs_timing_error_s": 1.534,
+        "chance_precision": 0.016
+      },
+      "tol_10s": {
+        "n_pred": 64,
+        "tp": 6,
+        "fp": 58,
+        "fn": 2,
+        "precision": 0.0938,
+        "recall": 0.75,
+        "f1": 0.1667,
+        "median_abs_timing_error_s": 1.534,
+        "chance_precision": 0.032
+      },
+      "tol_15s": {
+        "n_pred": 64,
+        "tp": 7,
+        "fp": 57,
+        "fn": 1,
+        "precision": 0.1094,
+        "recall": 0.875,
+        "f1": 0.1944,
+        "median_abs_timing_error_s": 1.816,
+        "chance_precision": 0.0476
+      },
+      "tol_30s": {
+        "n_pred": 64,
+        "tp": 7,
+        "fp": 57,
+        "fn": 1,
+        "precision": 0.1094,
+        "recall": 0.875,
+        "f1": 0.1944,
+        "median_abs_timing_error_s": 1.816,
+        "chance_precision": 0.0896
+      }
+    },
+    "double_15_90_gaponly": {
+      "tol_5s": {
+        "n_pred": 108,
+        "tp": 6,
+        "fp": 102,
+        "fn": 2,
+        "precision": 0.0556,
+        "recall": 0.75,
+        "f1": 0.1034,
+        "median_abs_timing_error_s": 1.534,
+        "chance_precision": 0.016
+      },
+      "tol_10s": {
+        "n_pred": 108,
+        "tp": 7,
+        "fp": 101,
+        "fn": 1,
+        "precision": 0.0648,
+        "recall": 0.875,
+        "f1": 0.1207,
+        "median_abs_timing_error_s": 1.816,
+        "chance_precision": 0.032
+      },
+      "tol_15s": {
+        "n_pred": 108,
+        "tp": 8,
+        "fp": 100,
+        "fn": 0,
+        "precision": 0.0741,
+        "recall": 1.0,
+        "f1": 0.1379,
+        "median_abs_timing_error_s": 1.818,
+        "chance_precision": 0.0476
+      },
+      "tol_30s": {
+        "n_pred": 108,
+        "tp": 8,
+        "fp": 100,
+        "fn": 0,
+        "precision": 0.0741,
+        "recall": 1.0,
+        "f1": 0.1379,
+        "median_abs_timing_error_s": 1.818,
+        "chance_precision": 0.0896
+      }
+    }
+  },
+  "all_threshold_sweep_csv": "summary-2026-12-25.csv",
+  "single_whistle_timing_vs_random": {
+    "tonal20_band30": {
+      "nearest_single_abs_err_s": [
+        0.233,
+        1.404,
+        0.393,
+        0.767,
+        1.841,
+        1.425,
+        0.432,
+        1.004
+      ],
+      "median": 0.8855000000003201,
+      "null_median_of_median": 3.9139210973175977,
+      "null_p5": 1.7196224637843414,
+      "null_recall5_mean": 0.5941875
+    },
+    "tonal20_band45": {
+      "nearest_single_abs_err_s": [
+        0.223,
+        1.476,
+        0.393,
+        0.767,
+        1.821,
+        0.705,
+        0.422,
+        1.004
+      ],
+      "median": 0.7359999999998763,
+      "null_median_of_median": 7.474411975480422,
+      "null_p5": 3.08842662575164,
+      "null_recall5_mean": 0.372875
+    }
+  },
+  "runtime": {
+    "primary_total_s_median": 18.195,
+    "primary_runs": [
+      {
+        "read_s": 0.575,
+        "features_s": 16.698,
+        "detect_and_pair_primary_s": 0.922,
+        "total_s": 18.195
+      },
+      {
+        "read_s": 0.4,
+        "features_s": 16.627,
+        "detect_and_pair_primary_s": 0.923,
+        "total_s": 17.95
+      },
+      {
+        "read_s": 0.255,
+        "features_s": 17.072,
+        "detect_and_pair_primary_s": 0.906,
+        "total_s": 18.233
+      }
+    ],
+    "all_9_threshold_combos_wall_s": 35.894,
+    "note": "includes WAV read + STFT features + detection + pairing; excludes audio extraction from the source video"
+  },
+  "cost_usd": 0,
+  "api_calls": 0,
+  "hypothesis_outcomes": {
+    "H1": {
+      "outcome": "supported",
+      "evidence": "single whistle: PC recall 8/8 = 1.00 at every tolerance incl. \u00b15 s; precision 0.0179 (8/446) at \u00b115 s; median |timing error| 0.886 s vs 3.91 s for the same number of uniformly random times (null 5th percentile 1.72 s)"
+    },
+    "H2": {
+      "outcome": "not supported at pre-registered primary settings",
+      "evidence": "double 30-60 quiet at \u00b115 s: precision 0.0769 (1/13) = 4.3x single-whistle precision 0.0179, but PC recall 1/8 = 0.125 < 0.50. Median timing error of the single matched PC 1.856 s. Sensitivity 20-75 quiet at \u00b115 s: precision 0.1026 (4/39), recall 4/8 = 0.50, median error 2.294 s."
+    },
+    "H3": {
+      "outcome": "partially supported (necessary conditions only; fusion not tested)",
+      "evidence": "runtime ~18 s per 83-min match, $0. At \u00b130 s, 20-75 quiet recall 5/8 = 0.625 >= 0.50 with precision 0.1282 > single 0.0179. But only 1 of 5 tagged matches has audio, and standalone precision stays low."
+    }
+  },
+  "post_hoc_diagnostics": {
+    "pattern_present": "For all 8 GT PCs there is a candidate pair with w1 about 52-59 s before the GT start and w2 within ~4 s of it (gap ~52-58 s), usually with a quieter gap. See pair_diagnostics_primary.json.",
+    "why_primary_missed": "The pre-registered rule \"no intermediate detected whistle\" rejected those pairs because the primary detector fires on 1-10 weaker tonal events inside the setup gap (446 events in 83 min, ~5.4/min). Only GT 4812.056 had a clean pair (w1 4757.7, w2 4810.2, gap 52.5 s, 0 intermediate).",
+    "relaxed_intermediate_rule": "Allowing intermediate events (post hoc) at 30-60 quiet gives recall 8/8 but 239 predictions, precision 0.0335 at \u00b115 s.",
+    "stricter_detector": "band_fraction >= 0.45 (pre-registered sweep point, 235 events): 30-60 quiet at \u00b115 s precision 0.2083 (5/24), recall 5/8 = 0.625; 20-75 quiet precision 0.14 (7/50), recall 7/8 = 0.875. Selected after seeing results, so it is exploratory, not a confirmed setting."
+  },
+  "vision_detections_available": false,
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.5.5",
+    "scipy": "not installed; numpy FFT used",
+    "cpu_count": 8
+  },
+  "hashes": {
+    "whistle_eval.py": "77032ea8c65e75a983139bcff9ebb74bea2d980fb29c1cd271ed4390401a1203",
+    "score_eval.py": "e852486fc9236f797bfbd0fe57fed57b4ec7cad5e277694da8bd5a0c04060def",
+    "analysis_wav": "f3ae751122e01814ce0f49e9fe044c60fe9e9561a1c07112c2114ec49d5130a5",
+    "source_video_F10": "29d40cd38c5ebe9e06bf5f7a0de7a52c5773e8a7306ce2e960e27925f483bd07"
+  },
+  "per_pc": [
+    {
+      "xml_instance_id": "27",
+      "gt_start_s": "730.413",
+      "awarded_to": "PWC",
+      "nearest_single_onset_s": "730.18",
+      "nearest_single_err_s": "-0.233",
+      "gap30-60_quiet__nearest_w2_s": "998.84",
+      "gap30-60_quiet__err_s": "268.427",
+      "gap20-75_quiet__nearest_w2_s": "548.57",
+      "gap20-75_quiet__err_s": "-181.843"
+    },
+    {
+      "xml_instance_id": "70",
+      "gt_start_s": "1745.944",
+      "awarded_to": "PWC",
+      "nearest_single_onset_s": "1744.54",
+      "nearest_single_err_s": "-1.404",
+      "gap30-60_quiet__nearest_w2_s": "1975.96",
+      "gap30-60_quiet__err_s": "230.016",
+      "gap20-75_quiet__nearest_w2_s": "1825.71",
+      "gap20-75_quiet__err_s": "79.766"
+    },
+    {
+      "xml_instance_id": "76",
+      "gt_start_s": "1828.443",
+      "awarded_to": "PWC",
+      "nearest_single_onset_s": "1828.05",
+      "nearest_single_err_s": "-0.393",
+      "gap30-60_quiet__nearest_w2_s": "1975.96",
+      "gap30-60_quiet__err_s": "147.517",
+      "gap20-75_quiet__nearest_w2_s": "1825.71",
+      "gap20-75_quiet__err_s": "-2.733"
+    },
+    {
+      "xml_instance_id": "99",
+      "gt_start_s": "2884.017",
+      "awarded_to": "PWC",
+      "nearest_single_onset_s": "2883.25",
+      "nearest_single_err_s": "-0.767",
+      "gap30-60_quiet__nearest_w2_s": "2808.83",
+      "gap30-60_quiet__err_s": "-75.187",
+      "gap20-75_quiet__nearest_w2_s": "2910.31",
+      "gap20-75_quiet__err_s": "26.293"
+    },
+    {
+      "xml_instance_id": "101",
+      "gt_start_s": "2912.151",
+      "awarded_to": "PWC",
+      "nearest_single_onset_s": "2910.31",
+      "nearest_single_err_s": "-1.841",
+      "gap30-60_quiet__nearest_w2_s": "2808.83",
+      "gap30-60_quiet__err_s": "-103.321",
+      "gap20-75_quiet__nearest_w2_s": "2910.31",
+      "gap20-75_quiet__err_s": "-1.841"
+    },
+    {
+      "xml_instance_id": "127",
+      "gt_start_s": "3292.245",
+      "awarded_to": "COG",
+      "nearest_single_onset_s": "3293.67",
+      "nearest_single_err_s": "1.425",
+      "gap30-60_quiet__nearest_w2_s": "3275.11",
+      "gap30-60_quiet__err_s": "-17.135",
+      "gap20-75_quiet__nearest_w2_s": "3275.11",
+      "gap20-75_quiet__err_s": "-17.135"
+    },
+    {
+      "xml_instance_id": "141",
+      "gt_start_s": "3506.602",
+      "awarded_to": "PWC",
+      "nearest_single_onset_s": "3506.17",
+      "nearest_single_err_s": "-0.432",
+      "gap30-60_quiet__nearest_w2_s": "3275.11",
+      "gap30-60_quiet__err_s": "-231.492",
+      "gap20-75_quiet__nearest_w2_s": "3495.95",
+      "gap20-75_quiet__err_s": "-10.652"
+    },
+    {
+      "xml_instance_id": "200",
+      "gt_start_s": "4812.056",
+      "awarded_to": "PWC",
+      "nearest_single_onset_s": "4813.06",
+      "nearest_single_err_s": "1.004",
+      "gap30-60_quiet__nearest_w2_s": "4810.2",
+      "gap30-60_quiet__err_s": "-1.856",
+      "gap20-75_quiet__nearest_w2_s": "4810.2",
+      "gap20-75_quiet__err_s": "-1.856"
+    }
+  ]
+}
