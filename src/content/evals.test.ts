@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   AVA_GAME_METADATA_SLUG,
+  PC_DOUBLE_WHISTLE_AUDIO_SLUG,
   avaGameMetadataArtifacts,
   avaGameMetadataComparison,
   avaGameMetadataHashes,
@@ -11,12 +12,19 @@ import {
   evalSuitePath,
   evalSuites,
   findEvalSuite,
+  pcDoubleWhistleArtifacts,
+  pcDoubleWhistleComparison,
+  pcDoubleWhistleHashes,
+  pcDoubleWhistlePerPc,
+  pcDoubleWhistleSpectrograms,
 } from "@/content/evals";
 import { AVA_EVALS_HREF, personalProjects } from "@/content/personalProjects";
 import en from "@/i18n/en";
 import es from "@/i18n/es";
 
 const publicRoot = join(process.cwd(), "public/evals/ava-game-metadata");
+const whistlePublicRoot = join(process.cwd(), "public/evals/pc-double-whistle-audio");
+const sanitizationNeedles = [/\/workspace\//, /\/Users\//, /Downloads\//, /~\//];
 
 const bannedPhrases = [
   "multimodal",
@@ -39,11 +47,16 @@ function evalCopy(source: Record<string, string>): string {
 }
 
 describe("evals content", () => {
-  it("lists one live suite and keeps future suites appendable", () => {
-    expect(evalSuites).toHaveLength(1);
-    expect(evalSuites[0]?.slug).toBe(AVA_GAME_METADATA_SLUG);
+  it("lists the live suites and keeps future suites appendable", () => {
+    expect(evalSuites).toHaveLength(2);
+    expect(evalSuites.map((suite) => suite.slug)).toEqual([
+      AVA_GAME_METADATA_SLUG,
+      PC_DOUBLE_WHISTLE_AUDIO_SLUG,
+    ]);
     expect(evalSuitePath(AVA_GAME_METADATA_SLUG)).toBe("/evals/ava-game-metadata");
-    expect(findEvalSuite("ava-game-metadata")?.teamAccuracy).toBe("14/16");
+    expect(evalSuitePath(PC_DOUBLE_WHISTLE_AUDIO_SLUG)).toBe("/evals/pc-double-whistle-audio");
+    expect(findEvalSuite("ava-game-metadata")?.metricKeys).toContain("evals.suite.teamAccuracy");
+    expect(findEvalSuite("pc-double-whistle-audio")?.verdict).toBe("conditional");
     expect(findEvalSuite("missing")).toBeUndefined();
   });
 
@@ -88,6 +101,23 @@ describe("evals content", () => {
     expect(es["personalProjects.videoAnalysis.evals"]).toBe("Evals de modelos");
     expect(en["evals.verdict.hold"]).toBe("Hold");
     expect(es["evals.verdict.hold"]).toBe("En pausa");
+    expect(en["evals.verdict.conditional"]).toBe("Do not use standalone");
+    expect(es["evals.verdict.conditional"]).toBe("No usar solo");
+    expect(en["evals.whistle.verdict.badge"]).toBe(
+      "Do not use standalone (conditional secondary signal only)",
+    );
+    expect(es["evals.whistle.verdict.badge"]).toBe("No usar solo (solo señal secundaria condicional)");
+    expect(en["evals.whistle.verdict"]).toContain("Only 1 of 5 hand-tagged matches");
+    expect(es["evals.whistle.verdict"]).toContain("Solo 1 de 5 partidos etiquetados a mano");
+    expect(en["evals.whistle.method.hash.hypothesis"]).toBe("Hypothesis SHA-256");
+    expect(en["evals.whistle.failure.pcf.body"]).toContain("PC-causing foul");
+    expect(en["evals.whistle.failure.pcf.body"]).toContain("4754.2 s");
+    expect(en["evals.whistle.failure.pcf.body"]).toContain("SPC");
+    expect(en["evals.whistle.failure.pcf.body"]).toContain("unconfirmed");
+    expect(es["evals.whistle.failure.pcf.body"]).toContain("falta que causa el PC");
+    expect(es["evals.whistle.method.pcfNote"]).toContain("SPC sigue sin confirmar");
+    expect(en["evals.whistle.spectrogram.title"]).toBe("Contrasting frequency graphs");
+    expect(es["evals.whistle.spectrogram.title"]).toBe("Gráficos de frecuencia contrastantes");
     expect(en["evals.model.typesafeJev116"]).toBe("TypeSafe AI (jev-1.16.0)");
     expect(en["evals.detail.verdict"]).toContain("Hold on upgrading AVA's metadata parser");
     expect(es["evals.detail.verdict"]).toContain("Postergar la actualización del parser de metadatos de AVA");
@@ -139,5 +169,86 @@ describe("evals content", () => {
     expect(perItemCsv.trim().split("\n")).toHaveLength(17);
     expect(perItemCsv).toContain("Old Reds");
     expect(perItemCsv).toContain("CDA");
+  });
+
+  it("keeps the verified PC double-whistle metrics and pre-registration hash", () => {
+    expect(pcDoubleWhistleComparison.map((row) => row.predictions)).toEqual([
+      "446",
+      "13",
+      "39",
+      "53",
+      "—",
+      "24",
+    ]);
+    expect(pcDoubleWhistleComparison.find((row) => row.id === "single-whistle")?.prf15).toBe(
+      "0.018 / 1.000 / 0.035",
+    );
+    expect(pcDoubleWhistleComparison.find((row) => row.id === "double-30-60-quiet")?.prf15).toBe(
+      "0.077 / 0.125 / 0.095",
+    );
+    expect(pcDoubleWhistleComparison.find((row) => row.id === "double-20-75-quiet")?.medianError).toBe(
+      "2.29 s",
+    );
+    expect(pcDoubleWhistleComparison.find((row) => row.id === "chance")?.prf15).toBe("0.048");
+    expect(pcDoubleWhistleComparison.find((row) => row.id === "exploratory-band-045")?.exploratory).toBe(
+      true,
+    );
+    expect(pcDoubleWhistlePerPc).toHaveLength(8);
+    expect(pcDoubleWhistlePerPc.map((row) => row.clubCode)).toEqual([
+      "PWC",
+      "PWC",
+      "PWC",
+      "PWC",
+      "PWC",
+      "COG",
+      "PWC",
+      "PWC",
+    ]);
+    expect(pcDoubleWhistleHashes.hypothesis).toBe(
+      "b1a9f1696991364f45310aa30609ea7f5d2fef7fe3f9e52b967621924187fc72",
+    );
+    expect(pcDoubleWhistleSpectrograms.map((item) => item.src)).toEqual([
+      "/evals/pc-double-whistle-audio/F10_pc08_4812s.png",
+      "/evals/pc-double-whistle-audio/F10_pc01_730s.png",
+    ]);
+    expect(pcDoubleWhistleSpectrograms.map((item) => item.titleKey)).toEqual([
+      "evals.whistle.spectrogram.hit.title",
+      "evals.whistle.spectrogram.miss.title",
+    ]);
+    expect(pcDoubleWhistleSpectrograms.every((item) => item.width === 1280 && item.height === 480)).toBe(
+      true,
+    );
+  });
+
+  it("publishes sanitized PC double-whistle artifacts", () => {
+    expect(pcDoubleWhistleArtifacts.map((artifact) => artifact.fileName)).toEqual([
+      "summary-2026-12-25.json",
+      "summary-2026-12-25.csv",
+      "per-pc-matches-2026-12-25.csv",
+      "audio-inventory-2026-12-25.json",
+    ]);
+
+    for (const artifact of pcDoubleWhistleArtifacts) {
+      const contents = readFileSync(join(whistlePublicRoot, artifact.fileName), "utf8");
+      for (const needle of sanitizationNeedles) {
+        expect(contents).not.toMatch(needle);
+      }
+    }
+
+    const summaryJson = readFileSync(join(whistlePublicRoot, "summary-2026-12-25.json"), "utf8");
+    expect(summaryJson).toContain("b1a9f1696991364f45310aa30609ea7f5d2fef7fe3f9e52b967621924187fc72");
+    expect(summaryJson).toContain("\"n_pred\": 13");
+    expect(summaryJson).toContain("PWCC");
+    expect(summaryJson).toContain("COGS");
+
+    const inventoryJson = readFileSync(join(whistlePublicRoot, "audio-inventory-2026-12-25.json"), "utf8");
+    expect(inventoryJson).toContain("F10");
+    expect(inventoryJson).toContain("F3");
+    expect(inventoryJson).toContain("video-only");
+
+    const perPcCsv = readFileSync(join(whistlePublicRoot, "per-pc-matches-2026-12-25.csv"), "utf8");
+    expect(perPcCsv.trim().split("\n")).toHaveLength(9);
+    expect(perPcCsv).toContain("4812.056");
+    expect(perPcCsv).toContain("COG");
   });
 });

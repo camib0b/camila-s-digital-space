@@ -3,19 +3,18 @@ import type { TranslationKey } from "@/i18n/types";
 export const EVALS_INDEX_PATH = "/evals";
 export const AVA_PRODUCT_PATH = "/ava";
 export const AVA_GAME_METADATA_SLUG = "ava-game-metadata";
+export const PC_DOUBLE_WHISTLE_AUDIO_SLUG = "pc-double-whistle-audio";
 
-export type EvalVerdict = "hold";
+export type EvalVerdict = "hold" | "conditional";
 
 export type EvalSuiteSummary = {
   slug: string;
   titleKey: TranslationKey;
   dateKey: TranslationKey;
+  documentTitleKey: TranslationKey;
   verdict: EvalVerdict;
   verdictKey: TranslationKey;
-  sampleSize: number;
-  teamAccuracy: string;
-  medianLatencyMs: string;
-  runCostLabel: string;
+  metricKeys: readonly [TranslationKey, TranslationKey, TranslationKey, TranslationKey];
 };
 
 export type EvalComparisonColumn = {
@@ -66,12 +65,29 @@ export const evalSuites: EvalSuiteSummary[] = [
     slug: AVA_GAME_METADATA_SLUG,
     titleKey: "evals.suite.avaGameMetadata.title",
     dateKey: "evals.suite.avaGameMetadata.date",
+    documentTitleKey: "evals.detail.document.title",
     verdict: "hold",
     verdictKey: "evals.verdict.hold",
-    sampleSize: 16,
-    teamAccuracy: "14/16",
-    medianLatencyMs: "114.5 ms",
-    runCostLabel: "$0.00072–$0.00143",
+    metricKeys: [
+      "evals.suite.sampleSize",
+      "evals.suite.teamAccuracy",
+      "evals.suite.medianLatency",
+      "evals.suite.runCost",
+    ],
+  },
+  {
+    slug: PC_DOUBLE_WHISTLE_AUDIO_SLUG,
+    titleKey: "evals.suite.pcDoubleWhistle.title",
+    dateKey: "evals.suite.pcDoubleWhistle.date",
+    documentTitleKey: "evals.whistle.document.title",
+    verdict: "conditional",
+    verdictKey: "evals.verdict.conditional",
+    metricKeys: [
+      "evals.suite.pcDoubleWhistle.sampleSize",
+      "evals.suite.pcDoubleWhistle.primaryRecall",
+      "evals.suite.pcDoubleWhistle.runtime",
+      "evals.suite.pcDoubleWhistle.runCost",
+    ],
   },
 ];
 
@@ -397,6 +413,239 @@ export const avaGameMetadataArtifacts: EvalArtifact[] = [
     fileName: "per-item-jev-raw-2026-12-25.csv",
     href: "/evals/ava-game-metadata/per-item-jev-raw-2026-12-25.csv",
     labelKey: "evals.detail.artifacts.perItemCsv",
+  },
+];
+
+export type EvalWhistleComparisonRow = {
+  id:
+    | "single-whistle"
+    | "double-30-60-quiet"
+    | "double-20-75-quiet"
+    | "double-15-90-quiet"
+    | "chance"
+    | "exploratory-band-045";
+  systemKey: TranslationKey;
+  predictions: string;
+  prf10: string;
+  prf15: string;
+  prf30: string;
+  medianError: string;
+  runtime: string;
+  cost: string;
+  exploratory: boolean;
+};
+
+export type EvalWhistlePerPcRow = {
+  startSeconds: string;
+  clubCode: "PWC" | "COG";
+  nearestSingle: string;
+  nearestPrimaryPair: string;
+  nearestSensitivityPair: string;
+  causeKey: TranslationKey;
+};
+
+export type EvalWhistleSpectrogram = {
+  id: "hit" | "miss";
+  src: string;
+  width: number;
+  height: number;
+  titleKey: TranslationKey;
+  altKey: TranslationKey;
+  captionKey: TranslationKey;
+};
+
+export const pcDoubleWhistleComparison: EvalWhistleComparisonRow[] = [
+  {
+    id: "single-whistle",
+    systemKey: "evals.whistle.comparison.single",
+    predictions: "446",
+    prf10: "0.018 / 1.000 / 0.035",
+    prf15: "0.018 / 1.000 / 0.035",
+    prf30: "0.018 / 1.000 / 0.035",
+    medianError: "0.89 s",
+    runtime: "~18 s",
+    cost: "$0",
+    exploratory: false,
+  },
+  {
+    id: "double-30-60-quiet",
+    systemKey: "evals.whistle.comparison.primary",
+    predictions: "13",
+    prf10: "0.077 / 0.125 / 0.095",
+    prf15: "0.077 / 0.125 / 0.095",
+    prf30: "0.154 / 0.250 / 0.191",
+    medianError: "1.86 s",
+    runtime: "~18 s",
+    cost: "$0",
+    exploratory: false,
+  },
+  {
+    id: "double-20-75-quiet",
+    systemKey: "evals.whistle.comparison.sensitivity2075",
+    predictions: "39",
+    prf10: "0.077 / 0.375 / 0.128",
+    prf15: "0.103 / 0.500 / 0.170",
+    prf30: "0.128 / 0.625 / 0.213",
+    medianError: "2.29 s",
+    runtime: "~18 s",
+    cost: "$0",
+    exploratory: false,
+  },
+  {
+    id: "double-15-90-quiet",
+    systemKey: "evals.whistle.comparison.sensitivity1590",
+    predictions: "53",
+    prf10: "0.076 / 0.500 / 0.131",
+    prf15: "0.094 / 0.625 / 0.164",
+    prf30: "0.113 / 0.750 / 0.197",
+    medianError: "2.73 s",
+    runtime: "~18 s",
+    cost: "$0",
+    exploratory: false,
+  },
+  {
+    id: "chance",
+    systemKey: "evals.whistle.comparison.chance",
+    predictions: "—",
+    prf10: "0.032",
+    prf15: "0.048",
+    prf30: "0.090",
+    medianError: "—",
+    runtime: "—",
+    cost: "—",
+    exploratory: false,
+  },
+  {
+    id: "exploratory-band-045",
+    systemKey: "evals.whistle.comparison.exploratory",
+    predictions: "24",
+    prf10: "0.1667 / 0.500 / 0.250",
+    prf15: "0.2083 / 0.625 / 0.3125",
+    prf30: "0.250 / 0.750 / 0.375",
+    medianError: "1.816 s",
+    runtime: "~18 s",
+    cost: "$0",
+    exploratory: true,
+  },
+];
+
+export const pcDoubleWhistlePerPc: EvalWhistlePerPcRow[] = [
+  {
+    startSeconds: "730.413",
+    clubCode: "PWC",
+    nearestSingle: "730.18 (−0.23 s)",
+    nearestPrimaryPair: "998.84 (miss)",
+    nearestSensitivityPair: "548.57 (miss)",
+    causeKey: "evals.whistle.pc.cause.730",
+  },
+  {
+    startSeconds: "1745.944",
+    clubCode: "PWC",
+    nearestSingle: "1744.54 (−1.40 s)",
+    nearestPrimaryPair: "1975.96 (miss)",
+    nearestSensitivityPair: "1825.71 (miss)",
+    causeKey: "evals.whistle.pc.cause.1745",
+  },
+  {
+    startSeconds: "1828.443",
+    clubCode: "PWC",
+    nearestSingle: "1828.05 (−0.39 s)",
+    nearestPrimaryPair: "1975.96 (miss)",
+    nearestSensitivityPair: "1825.71 (−2.73 s, hit)",
+    causeKey: "evals.whistle.pc.cause.1828",
+  },
+  {
+    startSeconds: "2884.017",
+    clubCode: "PWC",
+    nearestSingle: "2883.25 (−0.77 s)",
+    nearestPrimaryPair: "2808.83 (miss)",
+    nearestSensitivityPair: "2910.31 (miss)",
+    causeKey: "evals.whistle.pc.cause.2884",
+  },
+  {
+    startSeconds: "2912.151",
+    clubCode: "PWC",
+    nearestSingle: "2910.31 (−1.84 s)",
+    nearestPrimaryPair: "2808.83 (miss)",
+    nearestSensitivityPair: "2910.31 (−1.84 s, hit)",
+    causeKey: "evals.whistle.pc.cause.2912",
+  },
+  {
+    startSeconds: "3292.245",
+    clubCode: "COG",
+    nearestSingle: "3293.67 (+1.43 s)",
+    nearestPrimaryPair: "3275.11 (−17.1 s, miss at ±15)",
+    nearestSensitivityPair: "3275.11 (−17.1 s, miss at ±15)",
+    causeKey: "evals.whistle.pc.cause.3292",
+  },
+  {
+    startSeconds: "3506.602",
+    clubCode: "PWC",
+    nearestSingle: "3506.17 (−0.43 s)",
+    nearestPrimaryPair: "3275.11 (miss)",
+    nearestSensitivityPair: "3495.95 (−10.65 s, hit)",
+    causeKey: "evals.whistle.pc.cause.3506",
+  },
+  {
+    startSeconds: "4812.056",
+    clubCode: "PWC",
+    nearestSingle: "4813.06 (+1.00 s)",
+    nearestPrimaryPair: "4810.20 (−1.86 s, hit)",
+    nearestSensitivityPair: "4810.20 (−1.86 s, hit)",
+    causeKey: "evals.whistle.pc.cause.4812",
+  },
+];
+
+export const pcDoubleWhistleSpectrograms: EvalWhistleSpectrogram[] = [
+  {
+    id: "hit",
+    src: "/evals/pc-double-whistle-audio/F10_pc08_4812s.png",
+    width: 1280,
+    height: 480,
+    titleKey: "evals.whistle.spectrogram.hit.title",
+    altKey: "evals.whistle.spectrogram.hit.alt",
+    captionKey: "evals.whistle.spectrogram.hit.caption",
+  },
+  {
+    id: "miss",
+    src: "/evals/pc-double-whistle-audio/F10_pc01_730s.png",
+    width: 1280,
+    height: 480,
+    titleKey: "evals.whistle.spectrogram.miss.title",
+    altKey: "evals.whistle.spectrogram.miss.alt",
+    captionKey: "evals.whistle.spectrogram.miss.caption",
+  },
+];
+
+export const pcDoubleWhistleHashes = {
+  hypothesis: "b1a9f1696991364f45310aa30609ea7f5d2fef7fe3f9e52b967621924187fc72",
+  groundTruth: "931a1d72dd515c034c1bc6711cdb3170ae69a3195382bd1737074e6faaebfdaa",
+  detector: "77032ea8c65e75a983139bcff9ebb74bea2d980fb29c1cd271ed4390401a1203",
+  scorer: "e852486fc9236f797bfbd0fe57fed57b4ec7cad5e277694da8bd5a0c04060def",
+  analysisWav: "f3ae751122e01814ce0f49e9fe044c60fe9e9561a1c07112c2114ec49d5130a5",
+  sourceVideo: "29d40cd38c5ebe9e06bf5f7a0de7a52c5773e8a7306ce2e960e27925f483bd07",
+} as const;
+
+export const pcDoubleWhistleArtifacts: EvalArtifact[] = [
+  {
+    fileName: "summary-2026-12-25.json",
+    href: "/evals/pc-double-whistle-audio/summary-2026-12-25.json",
+    labelKey: "evals.detail.artifacts.summaryJson",
+  },
+  {
+    fileName: "summary-2026-12-25.csv",
+    href: "/evals/pc-double-whistle-audio/summary-2026-12-25.csv",
+    labelKey: "evals.detail.artifacts.summaryCsv",
+  },
+  {
+    fileName: "per-pc-matches-2026-12-25.csv",
+    href: "/evals/pc-double-whistle-audio/per-pc-matches-2026-12-25.csv",
+    labelKey: "evals.whistle.artifacts.perPcCsv",
+  },
+  {
+    fileName: "audio-inventory-2026-12-25.json",
+    href: "/evals/pc-double-whistle-audio/audio-inventory-2026-12-25.json",
+    labelKey: "evals.whistle.artifacts.inventoryJson",
   },
 ];
 

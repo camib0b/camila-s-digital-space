@@ -660,6 +660,143 @@ const es: Record<TranslationKey, string> = {
     "evals.detail.artifacts.summaryJson": "summary-2026-12-25.json",
     "evals.detail.artifacts.summaryCsv": "summary-2026-12-25.csv",
     "evals.detail.artifacts.perItemCsv": "per-item-jev-raw-2026-12-25.csv",
+
+    "evals.suite.pcDoubleWhistle.title": "Audio de doble silbato de PC",
+    "evals.suite.pcDoubleWhistle.date": "25 dic 2026",
+    "evals.verdict.conditional": "No usar solo",
+    "evals.suite.pcDoubleWhistle.sampleSize": "n = 1 partido / 8 PC",
+    "evals.suite.pcDoubleWhistle.primaryRecall": "1/8 de recall primario",
+    "evals.suite.pcDoubleWhistle.runtime": "~18 s por partido",
+    "evals.suite.pcDoubleWhistle.runCost": "$0 de costo de API",
+    "evals.whistle.document.title": "Audio de doble silbato de PC · Camila Escudero",
+    "evals.whistle.subtitle": "Señal de audio pre-registrada para detectar penalty corners en AVA",
+    "evals.whistle.verdict.badge": "No usar solo (solo señal secundaria condicional)",
+    "evals.whistle.verdict":
+      "Decisión: No usar solo (solo señal secundaria condicional). Solo 1 de 5 partidos etiquetados a mano (F10, 8 PC) tiene pista de audio; F3, F4, F12 y F13 son solo video. El patrón de doble silbato está presente en los 8 PC, pero el filtro primario pre-registrado (hueco silencioso de 30–60 s + cero silbatos intermedios) recuperó solo 1/8 con 7.7% de precisión.",
+    "evals.whistle.scope":
+      "Puntuado solo en F10 PWCC vs COGS. Detector primario: 2.5–4.5 kHz, razón tonal ≥ 20 dB, fracción de banda ≥ 0.30. La marca temporal del par es el segundo silbato. El tiempo de ejecución es ~18 s por partido de 83 minutos, con $0 de costo de API.",
+    "evals.whistle.comparison.caption":
+      "F10, ajustes primarios, emparejamiento voraz uno a uno contra los tiempos de inicio de la verdad de terreno. P / R / F1 a ±10 s, ±15 s y ±30 s. El error mediano de tiempo es sobre los ítems emparejados a ±15 s.",
+    "evals.whistle.comparison.system": "Sistema",
+    "evals.whistle.comparison.predictions": "Predicciones",
+    "evals.whistle.comparison.prf10": "P / R / F1 @ ±10 s",
+    "evals.whistle.comparison.prf15": "P / R / F1 @ ±15 s",
+    "evals.whistle.comparison.prf30": "P / R / F1 @ ±30 s",
+    "evals.whistle.comparison.medianError": "Error mediano de tiempo",
+    "evals.whistle.comparison.runtime": "Tiempo / partido",
+    "evals.whistle.comparison.cost": "Costo",
+    "evals.whistle.comparison.single": "Silbato único (2.5–4.5 kHz)",
+    "evals.whistle.comparison.primary": "Doble silbato, 30–60 s + silencio (primario)",
+    "evals.whistle.comparison.sensitivity2075": "Doble silbato, 20–75 s + silencio (sensibilidad pre-registrada)",
+    "evals.whistle.comparison.sensitivity1590": "Doble silbato, 15–90 s + silencio (sensibilidad pre-registrada)",
+    "evals.whistle.comparison.chance": "Línea base de precisión por azar",
+    "evals.whistle.comparison.exploratory":
+      "Exploratorio (post hoc): fracción de banda más estricta ≥ 0.45, 30–60 s + silencio",
+    "evals.whistle.comparison.exploratoryNote":
+      "Post hoc. Requiere partidos retenidos con audio.",
+    "evals.whistle.spectrogram.title": "Gráficos de frecuencia contrastantes",
+    "evals.whistle.spectrogram.intro":
+      "Estos dos espectrogramas son los gráficos de frecuencia del único acierto del filtro primario y de un fallo típico. Cada gráfico cubre 100 s antes hasta 20 s después del inicio de PC en la verdad de terreno. En una pantalla estrecha, desplaza el gráfico de lado para leer los ejes de frecuencia y tiempo.",
+    "evals.whistle.spectrogram.legend.start":
+      "Línea verde: inicio de PC etiquetado.",
+    "evals.whistle.spectrogram.legend.detections":
+      "Triángulos: eventos tonales detectados. Marcas blancas: fracción de banda de al menos 0.9.",
+    "evals.whistle.spectrogram.legend.pairs":
+      "Flechas: pares de doble silbato conservados. El rojo es la ventana silenciosa de 30–60 s. El naranja es la ventana silenciosa de 20–75 s.",
+    "evals.whistle.spectrogram.panHint":
+      "Los gráficos se mantienen a un ancho legible. Abre la imagen a tamaño completo si quieres el gráfico nativo de 1280 × 480.",
+    "evals.whistle.spectrogram.openFull": "Abrir el gráfico de frecuencia a tamaño completo",
+    "evals.whistle.spectrogram.hit.title": "Acierto: PC de F10 a los 4812.1 s",
+    "evals.whistle.spectrogram.hit.alt":
+      "Gráfico de frecuencia del PC limpio de F10 a los 4812 s, con un hueco silencioso de 52.5 s y cero detecciones intermedias",
+    "evals.whistle.spectrogram.hit.caption":
+      "Silbato de cobro a los 4757.7 s, hueco de preparación silencioso de 52.5 s, cero detecciones intermedias, silbato de reanudación a los 4810.2 s. Es el único acierto del filtro primario.",
+    "evals.whistle.spectrogram.miss.title": "Fallo: PC de F10 a los 730.4 s",
+    "evals.whistle.spectrogram.miss.alt":
+      "Gráfico de frecuencia del PC de F10 a los 730 s, con el patrón de doble silbato visible y detecciones de ruido de preparación en el hueco",
+    "evals.whistle.spectrogram.miss.caption":
+      "El patrón de doble silbato está presente a la vista, pero la regla estricta de cero silbatos intermedios lo rechazó porque 7–10 detecciones tonales más débiles de ruido de preparación quedaron dentro del hueco.",
+    "evals.whistle.pc.title": "Análisis de fallos por PC",
+    "evals.whistle.pc.caption":
+      "Ocho PC de verdad de terreno en F10. Los códigos de club son las abreviaturas públicas de carpeta.cl PWC y COG. Las columnas de pares muestran el tiempo del segundo silbato conservado más cercano.",
+    "evals.whistle.pc.start": "Inicio VT (s)",
+    "evals.whistle.pc.club": "Club",
+    "evals.whistle.pc.single": "Silbato único más cercano",
+    "evals.whistle.pc.primary": "Par 30–60 s más cercano",
+    "evals.whistle.pc.sensitivity": "Par 20–75 s más cercano",
+    "evals.whistle.pc.cause": "Por qué se perdió el par 30–60 s",
+    "evals.whistle.pc.cause.730":
+      "Los pares candidatos con el primer silbato unos 55–62 s antes del inicio tenían 7–10 detecciones intermedias.",
+    "evals.whistle.pc.cause.1745":
+      "Los pares candidatos con el primer silbato unos 56–59 s antes del inicio tenían 7–10 detecciones intermedias.",
+    "evals.whistle.pc.cause.1828":
+      "Los candidatos con el primer silbato unos 58–61 s antes del inicio tenían 1–2 detecciones intermedias.",
+    "evals.whistle.pc.cause.2884":
+      "Primer silbato candidato 54.3 s antes, hueco de 53.6 s, con 3 detecciones intermedias.",
+    "evals.whistle.pc.cause.2912":
+      "PC consecutivo 28 s después del anterior; los candidatos tenían 2–4 detecciones intermedias.",
+    "evals.whistle.pc.cause.3292":
+      "El par conservado termina en un evento anterior a los 3275.11 s, 17.1 s antes del inicio etiquetado.",
+    "evals.whistle.pc.cause.3506":
+      "Los candidatos con el primer silbato unos 48–54 s antes del inicio tenían 2–5 detecciones intermedias.",
+    "evals.whistle.pc.cause.4812":
+      "Par limpio: primer silbato 4757.70 s, hueco 52.5 s, 0 detecciones intermedias.",
+    "evals.whistle.failure.title": "Modos de fallo",
+    "evals.whistle.failure.gap.title": "Sobre-detección dentro del hueco de preparación",
+    "evals.whistle.failure.gap.body":
+      "El detector primario emite 446 eventos en 83 min. La regla de ningún silbato intermedio asume que el hueco está libre de silbatos detectados, así que unos pocos eventos tonales más débiles por minuto rompen la mayoría de los pares verdaderos. Relajar esa regla después de ver resultados recupera recall 8/8 pero deja 239 predicciones (precisión 0.034).",
+    "evals.whistle.failure.precision.title": "Baja precisión del silbato único, con tiempos no aleatorios",
+    "evals.whistle.failure.precision.body":
+      "La precisión del silbato único es 1.8% (8 de 446), cerca del azar. Lo claramente no aleatorio es el tiempo: cada inicio de PC tiene un silbato detectado dentro de 1.9 s, con error mediano 0.89 s frente a 3.91 s en tiempos aleatorios.",
+    "evals.whistle.failure.consecutive.title": "PC consecutivos a 28 s",
+    "evals.whistle.failure.consecutive.body":
+      "Los PC a los 2884 s y 2912 s están a 28 s, menos que el límite inferior de 30 s, así que un patrón atado a la reanudación anterior no cabe en la ventana de 30–60 s.",
+    "evals.whistle.failure.pcf.title": "Marcas confirmadas de la falta que causa el PC",
+    "evals.whistle.failure.pcf.body":
+      "Camila confirmó que PCF en el XML de F10 marca la falta que causa el PC. Las cinco marcas temporales PCF quedan entonces confirmadas como marcas de la falta de cobro: 1685.0 s (60.9 s antes del PC a los 1745.9 s), 2814.6 s (69.4 s antes del PC a los 2884.0 s), 3235.7 s (56.5 s antes del PC a los 3292.2 s), 3448.1 s (58.5 s antes del PC a los 3506.6 s) y 4754.2 s (57.9 s antes del PC a los 4812.1 s). Cada una coincide con una detección fuerte de silbato a los 1691.3, 2819.6, 3236.8, 3452.7 y 4757.7 s. Cuatro de las cinco caen 54–61 s antes del inicio de PC etiquetado. El significado de SPC en el mismo XML sigue sin confirmar. El puntaje sigue usando los tiempos start_s etiquetados.",
+    "evals.whistle.method.preregistered":
+      "Esta suite se pre-registró antes de calcular cualquier rasgo o detección. El hash del archivo de hipótesis y la hora de registro están abajo.",
+    "evals.whistle.method.hash.hypothesis": "SHA-256 de la hipótesis",
+    "evals.whistle.method.registeredAt": "Registrada",
+    "evals.whistle.method.registeredAtValue": "2026-12-25 23:17 UTC-3",
+    "evals.whistle.method.h1":
+      "H1: un detector de 2.5–4.5 kHz tiene alto recall cerca de los inicios de PC y baja precisión — respaldada. Recall 8/8, precisión 1.8%.",
+    "evals.whistle.method.h2":
+      "H2: los pares de 30–60 s con hueco silencioso suben la precisión y mantienen recall útil — no respaldada en los ajustes primarios. Precisión 7.7% (4.3× el silbato único), recall 1/8.",
+    "evals.whistle.method.h3":
+      "H3: los pares son una señal secundaria rápida y de $0 — parcialmente respaldada, solo condiciones necesarias. ~18 s por partido a $0. No se probó la fusión con detecciones de video.",
+    "evals.whistle.method.process.audit":
+      "Auditoría del inventario de audio en los 5 partidos etiquetados a mano. Solo F10 tiene pista de audio.",
+    "evals.whistle.method.process.preregister":
+      "Pre-registro de hipótesis, parámetros del detector, reglas de pares, emparejamiento y criterios de éxito, con marca temporal y SHA-256, antes de cualquier rasgo o detección.",
+    "evals.whistle.method.process.detector":
+      "Detector STFT local en numpy a 16 kHz: Hann 1024 / hop 160, eventos a partir de tramas umbraladas, pares por hueco de inicio, chequeo de eventos intermedios y prueba de hueco silencioso.",
+    "evals.whistle.method.process.score":
+      "Puntaje voraz uno a uno contra los inicios de verdad de terreno de F10 a ±5, ±10, ±15 y ±30 s. Tolerancia primaria ±15 s.",
+    "evals.whistle.method.process.diagnostics":
+      "Diagnósticos post hoc, etiquetados como tales: línea base de tiempos aleatorios, chequeo intermedio relajado, barrido de fracción de banda más estricta y espectrogramas.",
+    "evals.whistle.method.hash.groundTruth": "SHA-256 de la verdad de terreno",
+    "evals.whistle.method.hash.detector": "SHA-256 del detector",
+    "evals.whistle.method.hash.analysisWav": "SHA-256 del WAV de análisis",
+    "evals.whistle.method.hash.sourceVideo": "SHA-256 del video fuente de F10",
+    "evals.whistle.method.resultsBody":
+      "H1 respaldada. H2 no respaldada en los ajustes primarios. H3 parcialmente respaldada solo en condiciones necesarias. La ventana de sensibilidad 20–75 s alcanzó recall 4/8 a ±15 s con precisión 10.3%. La fila exploratoria de fracción de banda ≥ 0.45 es post hoc.",
+    "evals.whistle.method.pcfNote":
+      "Después de la corrida pre-registrada, Camila confirmó que PCF marca la falta que causa el PC. Esas cinco marcas temporales son marcas confirmadas de la falta de cobro para la revisión de fallos. No se usaron como verdad de terreno para el puntaje. SPC sigue sin confirmar.",
+    "evals.whistle.limits.n":
+      "n = 1 partido / 8 PC, un solo montaje de grabación. No hay validación entre partidos hasta que existan más partidos etiquetados con audio.",
+    "evals.whistle.limits.silent":
+      "4 de 5 partidos etiquetados no tienen pista de audio, así que cualquier señal de audio solo puede ser una señal secundaria condicional.",
+    "evals.whistle.limits.alignment":
+      "El start_s de la verdad de terreno es el inicio del clip de PC en AVA; no se ha confirmado su alineación con el silbato de reanudación.",
+    "evals.whistle.limits.listen":
+      "Los eventos tonales de banda estrecha no se escucharon uno por uno. “Silbato” aquí significa una detección tonal de 2.5–4.5 kHz.",
+    "evals.whistle.limits.exploratory":
+      "El barrido de fracción de banda más estricta se eligió después de ver resultados y requiere partidos retenidos con audio.",
+    "evals.whistle.limits.fusion":
+      "No había detecciones de video, así que la fusión con un detector de video no está probada.",
+    "evals.whistle.artifacts.perPcCsv": "per-pc-matches-2026-12-25.csv",
+    "evals.whistle.artifacts.inventoryJson": "audio-inventory-2026-12-25.json",
   };
 
 export default es;
