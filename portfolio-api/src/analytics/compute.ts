@@ -41,8 +41,14 @@ export interface InstrumentListing {
   currency: string;
   distributionPolicy: "distributing" | "accumulating" | "none";
   isin: string | null;
-  kind: "stock" | "equity-fund" | "bond-fund";
+  kind: "stock" | "equity-fund" | "bond-fund" | "mutual-fund";
   identificationNote: string;
+  /** Public CMF RUN, present on Chilean mutual funds. */
+  cmfRun?: string;
+  cmfFundId?: string;
+  cmfSeriesDefault?: string;
+  cmfSeriesRename?: { date: string; series: string };
+  bciSleeve?: string;
 }
 
 export interface PriceBar {
@@ -216,6 +222,7 @@ type ExposureBlock =
       bondWeight: number;
       cashWeight: number;
       unattributedWeight: number;
+      bciSleeve: { id: string; name: string; weight: number }[];
       snapshotCoverage: { fundTicker: string; asOf: string; source: string; coverage: number }[];
     };
 
@@ -233,28 +240,117 @@ function priceKey(ticker: string, date: string): string {
 interface IndexedMarketData {
   rawClose: Map<string, { close: number; currency: string }>;
   adjustedClose: Map<string, number>;
+  rawDatesByTicker: Map<string, string[]>;
+  adjustedDatesByTicker: Map<string, string[]>;
   fx: Map<string, number>;
+  fxDatesByCurrency: Map<string, string[]>;
   dates: string[];
+  vooDates: string[];
+}
+
+function pushSortedDate(index: Map<string, string[]>, key: string, date: string): void {
+  const dates = index.get(key);
+  if (dates === undefined) {
+    index.set(key, [date]);
+    return;
+  }
+  dates.push(date);
 }
 
 function indexMarketData(input: AnalyticsInput): IndexedMarketData {
   const rawClose = new Map<string, { close: number; currency: string }>();
   const adjustedClose = new Map<string, number>();
+  const rawDatesByTicker = new Map<string, string[]>();
+  const adjustedDatesByTicker = new Map<string, string[]>();
   const dates = new Set<string>();
+  const vooDates = new Set<string>();
   for (const bar of input.prices) {
     dates.add(bar.date);
+    if (bar.ticker === "VOO" && bar.rawClose !== null && Number.isFinite(bar.rawClose)) {
+      vooDates.add(bar.date);
+    }
     if (bar.rawClose !== null && Number.isFinite(bar.rawClose)) {
       rawClose.set(priceKey(bar.ticker, bar.date), { close: bar.rawClose, currency: bar.currency });
+      pushSortedDate(rawDatesByTicker, bar.ticker, bar.date);
     }
     if (bar.adjustedClose !== null && Number.isFinite(bar.adjustedClose)) {
       adjustedClose.set(priceKey(bar.ticker, bar.date), bar.adjustedClose);
+      pushSortedDate(adjustedDatesByTicker, bar.ticker, bar.date);
     }
   }
   const fx = new Map<string, number>();
+  const fxDatesByCurrency = new Map<string, string[]>();
   for (const rate of input.fxRates) {
     fx.set(priceKey(rate.currency, rate.date), rate.usdPerUnit);
+    pushSortedDate(fxDatesByCurrency, rate.currency, rate.date);
   }
-  return { rawClose, adjustedClose, fx, dates: [...dates].sort() };
+  for (const tickerDates of rawDatesByTicker.values()) {
+    tickerDates.sort();
+  }
+  for (const tickerDates of adjustedDatesByTicker.values()) {
+    tickerDates.sort();
+  }
+  for (const currencyDates of fxDatesByCurrency.values()) {
+    currencyDates.sort();
+  }
+  return {
+    rawClose,
+    adjustedClose,
+    rawDatesByTicker,
+    adjustedDatesByTicker,
+    fx,
+    fxDatesByCurrency,
+    dates: [...dates].sort(),
+    vooDates: [...vooDates].sort(),
+  };
+}
+
+function dateOnOrBefore(dates: readonly string[] | undefined, date: string): string | null {
+  if (dates === undefined) {
+    return null;
+  }
+  let matched: string | null = null;
+  for (const candidate of dates) {
+    if (candidate <= date) {
+      matched = candidate;
+    } else {
+      break;
+    }
+  }
+  return matched;
+}
+
+function rawCloseOnDate(
+  market: IndexedMarketData,
+  ticker: string,
+  date: string,
+  allowCarryForward: boolean,
+): { close: number; currency: string } | undefined {
+  const exact = market.rawClose.get(priceKey(ticker, date));
+  if (exact !== undefined || !allowCarryForward) {
+    return exact;
+  }
+  const priorDate = dateOnOrBefore(market.rawDatesByTicker.get(ticker), date);
+  if (priorDate === null) {
+    return undefined;
+  }
+  return market.rawClose.get(priceKey(ticker, priorDate));
+}
+
+function fxOnDate(
+  market: IndexedMarketData,
+  currency: string,
+  date: string,
+): number | undefined {
+  const exact = market.fx.get(priceKey(currency, date));
+  if (exact !== undefined) {
+    return exact;
+  }
+  const priorDate = dateOnOrBefore(market.fxDatesByCurrency.get(currency), date);
+  if (priorDate === null) {
+    return undefined;
+  }
+  return market.fx.get(priceKey(currency, priorDate));
 }
 
 function listingMap(listings: readonly InstrumentListing[]): Map<string, InstrumentListing> {
@@ -296,7 +392,7 @@ function valueOnDate(
       date,
       input.splits.filter((split) => split.ticker === ticker),
     );
-    const price = market.rawClose.get(priceKey(ticker, date));
+    const price = rawCloseOnDate(market, ticker, date, listing.currency !== "USD");
     if (price === undefined) {
       return { ok: false, reason: `Raw close for ${ticker} is missing on ${date}.` };
     }
@@ -308,7 +404,7 @@ function valueOnDate(
     }
     let usdPerUnit = 1;
     if (listing.currency !== "USD") {
-      const fxRate = market.fx.get(priceKey(listing.currency, date));
+      const fxRate = fxOnDate(market, listing.currency, date);
       if (fxRate === undefined) {
         return { ok: false, reason: `USD FX rate for ${listing.currency} is missing on ${date}.` };
       }
@@ -331,24 +427,43 @@ function valueOnDate(
   };
 }
 
-function adjustedCloseMap(market: IndexedMarketData, ticker: string): Map<string, number> {
+function adjustedCloseMap(
+  market: IndexedMarketData,
+  ticker: string,
+  listings: Map<string, InstrumentListing>,
+): Map<string, number> {
   const closes = new Map<string, number>();
   const prefix = `${ticker}|`;
+  const listing = listings.get(ticker);
   for (const [key, close] of market.adjustedClose) {
-    if (key.startsWith(prefix)) {
-      closes.set(key.slice(prefix.length), close);
+    if (!key.startsWith(prefix)) {
+      continue;
     }
+    const date = key.slice(prefix.length);
+    if (listing !== undefined && listing.currency !== "USD") {
+      const usdPerUnit = fxOnDate(market, listing.currency, date);
+      if (usdPerUnit === undefined) {
+        continue;
+      }
+      closes.set(date, close * usdPerUnit);
+      continue;
+    }
+    closes.set(date, close);
   }
   return closes;
 }
 
-function totalReturnMap(market: IndexedMarketData, ticker: string): Map<string, number> {
-  return adjustedCloseMap(market, ticker);
+function totalReturnMap(
+  market: IndexedMarketData,
+  ticker: string,
+  listings: Map<string, InstrumentListing>,
+): Map<string, number> {
+  return adjustedCloseMap(market, ticker, listings);
 }
 
 export function computeAnalytics(input: AnalyticsInput): AnalyticsReport {
   const listings = listingMap(input.listings);
-  const ledger = buildLedger(input.transactions, input.splits);
+  const ledger = buildLedger(input.transactions, input.splits, input.fxRates);
   const market = indexMarketData(input);
   const dividendCaveat = ledger.dividendRecordCount === 0 ? DIVIDEND_CAVEAT : null;
   const ledgerSection = {
@@ -383,7 +498,8 @@ export function computeAnalytics(input: AnalyticsInput): AnalyticsReport {
     };
   }
 
-  const candidateDates = market.dates.filter((date) => date >= firstTradeDate);
+  const valuationCalendar = market.vooDates.length > 0 ? market.vooDates : market.dates;
+  const candidateDates = valuationCalendar.filter((date) => date >= firstTradeDate);
   const valuedDays: ValuedDay[] = [];
   let skippedValuationDates = 0;
   let previousValuationDate: string | null = null;
@@ -405,12 +521,20 @@ export function computeAnalytics(input: AnalyticsInput): AnalyticsReport {
     previousValuationDate = date;
   }
 
-  const performance = buildPerformance(valuedDays, ledger, market, input.priceSource, skippedValuationDates, firstSkipReason);
+  const performance = buildPerformance(
+    valuedDays,
+    ledger,
+    market,
+    listings,
+    input.priceSource,
+    skippedValuationDates,
+    firstSkipReason,
+  );
   const lastDay = valuedDays[valuedDays.length - 1];
   const risk = lastDay === undefined
     ? unavailable("missing_price", firstSkipReason ?? "No portfolio valuation date had a complete set of raw closes.", 0)
-    : buildRisk(lastDay, market, input);
-  const sharpe = buildSharpe(performance, risk, input);
+    : buildRisk(lastDay, market, input, listings);
+  const sharpe = buildSharpe(performance, risk, input, listings);
   const exposure = lastDay === undefined
     ? unavailable("missing_price", "Exposure needs a complete portfolio valuation.", 0)
     : buildExposure(lastDay, listings, input.fundSnapshots);
@@ -422,6 +546,7 @@ function buildPerformance(
   valuedDays: readonly ValuedDay[],
   ledger: LedgerBuild,
   market: IndexedMarketData,
+  listings: Map<string, InstrumentListing>,
   priceSource: string,
   skippedValuationDates: number,
   firstSkipReason: string | null,
@@ -451,7 +576,7 @@ function buildPerformance(
 
   const netInvested = externalFlowThroughDate(ledger.states, null, last.date);
   const simpleReturn = netInvested > 0 ? (last.portfolioValue - netInvested) / netInvested : null;
-  const totalReturn = totalReturnMap(market, "VOO");
+  const totalReturn = totalReturnMap(market, "VOO", listings);
   const firstFlowDate = ledger.states.find((state) => state.externalFlow !== 0)?.date ?? first.date;
   const benchmarkReturn = benchmarkTotalReturn(totalReturn, firstFlowDate, last.date);
   const benchmarkDayCount = calendarDaysBetween(firstFlowDate, last.date);
@@ -531,7 +656,12 @@ function buildPerformance(
   };
 }
 
-function buildRisk(lastDay: ValuedDay, market: IndexedMarketData, input: AnalyticsInput): RiskBlock {
+function buildRisk(
+  lastDay: ValuedDay,
+  market: IndexedMarketData,
+  input: AnalyticsInput,
+  listings: Map<string, InstrumentListing>,
+): RiskBlock {
   const risky = lastDay.holdings.filter((holding) => holding.marketValue > 0);
   const invested = risky.reduce((total, holding) => total + holding.marketValue, 0);
   if (!(invested > 0)) {
@@ -539,7 +669,7 @@ function buildRisk(lastDay: ValuedDay, market: IndexedMarketData, input: Analyti
   }
   const tickers = risky.map((holding) => holding.ticker).sort();
   const weeklyByTicker = new Map(
-    tickers.map((ticker) => [ticker, fridayToFridayReturns(adjustedCloseMap(market, ticker))]),
+    tickers.map((ticker) => [ticker, fridayToFridayReturns(adjustedCloseMap(market, ticker, listings))]),
   );
   const common = trailingCommonWeeks(weeklyByTicker, tickers);
   if (common === null) {
@@ -606,9 +736,10 @@ function buildSharpe(
   performance: PerformanceBlock,
   risk: RiskBlock,
   input: AnalyticsInput,
+  listings: Map<string, InstrumentListing>,
 ): SharpeBlock {
   const sortedRates = [...input.riskFreeRates].sort((left, right) => left.date.localeCompare(right.date));
-  const holdings = buildHoldingsSharpe(risk, input, sortedRates);
+  const holdings = buildHoldingsSharpe(risk, input, sortedRates, listings);
   const realized = buildRealizedSharpe(performance, sortedRates, input.riskFreeSource);
   return { holdings, realized };
 }
@@ -617,6 +748,7 @@ function buildHoldingsSharpe(
   risk: RiskBlock,
   input: AnalyticsInput,
   riskFreeRates: readonly RiskFreeObservation[],
+  listings: Map<string, InstrumentListing>,
 ): SharpeBlock["holdings"] {
   if (risk.status !== "ok") {
     return unavailable(risk.reasonCode, `Holdings-based Sharpe uses the weekly risk sample. ${risk.reason}`, risk.sampleSize);
@@ -625,9 +757,9 @@ function buildHoldingsSharpe(
   const tickers = risk.contributions.map((contribution) => contribution.ticker);
   const weights = risk.contributions.map((contribution) => contribution.weight);
   const weeklyByTicker = new Map(
-    tickers.map((ticker) => [ticker, fridayToFridayReturns(adjustedCloseMap(market, ticker))]),
+    tickers.map((ticker) => [ticker, fridayToFridayReturns(adjustedCloseMap(market, ticker, listings))]),
   );
-  const vooWeeks = fridayToFridayReturns(adjustedCloseMap(market, "VOO"));
+  const vooWeeks = fridayToFridayReturns(adjustedCloseMap(market, "VOO", listings));
   weeklyByTicker.set("VOO", vooWeeks);
   const common = trailingCommonWeeks(weeklyByTicker, tickers);
   if (common === null || common.weekEndingDates.length < MINIMUM_WEEKLY_OBSERVATIONS) {
@@ -778,6 +910,7 @@ function buildExposure(
       isin: listing.isin,
       assetClass: listing.kind,
       name: listing.name,
+      bciSleeve: listing.bciSleeve,
     });
   }
   const lookThrough = computeLookThrough(positions, snapshots);
@@ -797,6 +930,7 @@ function buildExposure(
     bondWeight: lookThrough.bondWeight,
     cashWeight: lastDay.cash / lastDay.portfolioValue,
     unattributedWeight: lookThrough.unattributedWeight,
+    bciSleeve: lookThrough.bciSleeve,
     snapshotCoverage: lookThrough.snapshotCoverage,
   };
 }

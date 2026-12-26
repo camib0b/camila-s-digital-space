@@ -1,6 +1,6 @@
 export const SHARE_DUST = 1e-8;
 
-export type TransactionType = "BUY" | "SELL" | "DIVIDEND" | "DEPOSIT" | "WITHDRAWAL" | "FEE";
+export type TransactionType = "BUY" | "SELL" | "DIVIDEND" | "DEPOSIT" | "WITHDRAWAL" | "FEE" | "REINVESTMENT";
 
 export interface LedgerTransaction {
   transactionId: number;
@@ -10,6 +10,13 @@ export interface LedgerTransaction {
   quantity: number;
   transactionType: TransactionType;
   totalAmount: number;
+  currency?: string;
+}
+
+export interface LedgerFxRate {
+  currency: string;
+  date: string;
+  usdPerUnit: number;
 }
 
 export interface SplitEvent {
@@ -41,10 +48,53 @@ function compareTransactions(left: LedgerTransaction, right: LedgerTransaction):
   return left.tradeDate < right.tradeDate ? -1 : 1;
 }
 
-function sumAmounts(transactions: readonly LedgerTransaction[]): number {
+export function usdPerUnitOnOrBefore(
+  fxRates: readonly LedgerFxRate[],
+  currency: string,
+  date: string,
+): number | null {
+  if (currency === "USD") {
+    return 1;
+  }
+  let matched: number | null = null;
+  let matchedDate = "";
+  for (const rate of fxRates) {
+    if (rate.currency !== currency || rate.date > date || !(rate.usdPerUnit > 0)) {
+      continue;
+    }
+    if (matched === null || rate.date > matchedDate) {
+      matched = rate.usdPerUnit;
+      matchedDate = rate.date;
+    }
+  }
+  return matched;
+}
+
+function amountInUsd(
+  transaction: LedgerTransaction,
+  fxRates: readonly LedgerFxRate[],
+  warnings: string[],
+): number {
+  const currency = transaction.currency ?? "USD";
+  if (currency === "USD") {
+    return transaction.totalAmount;
+  }
+  const usdPerUnit = usdPerUnitOnOrBefore(fxRates, currency, transaction.tradeDate);
+  if (usdPerUnit === null) {
+    warnings.push(`USD FX rate for ${currency} is missing on ${transaction.tradeDate}.`);
+    return transaction.totalAmount;
+  }
+  return transaction.totalAmount * usdPerUnit;
+}
+
+function sumAmounts(
+  transactions: readonly LedgerTransaction[],
+  fxRates: readonly LedgerFxRate[],
+  warnings: string[],
+): number {
   let total = 0;
   for (const transaction of transactions) {
-    total += transaction.totalAmount;
+    total += amountInUsd(transaction, fxRates, warnings);
   }
   return total;
 }
@@ -64,6 +114,7 @@ function cloneShares(shares: ReadonlyMap<string, number>): Map<string, number> {
 export function buildLedger(
   transactions: readonly LedgerTransaction[],
   splits: readonly SplitEvent[],
+  fxRates: readonly LedgerFxRate[] = [],
 ): LedgerBuild {
   const sorted = [...transactions].sort(compareTransactions);
   const hasExplicitDeposits = sorted.some((transaction) => transaction.transactionType === "DEPOSIT");
@@ -95,6 +146,7 @@ export function buildLedger(
 
     const dayTransactions = sorted.filter((transaction) => transaction.tradeDate === date);
     const sells = dayTransactions.filter((transaction) => transaction.transactionType === "SELL");
+    const reinvestments = dayTransactions.filter((transaction) => transaction.transactionType === "REINVESTMENT");
     const dividends = dayTransactions.filter((transaction) => transaction.transactionType === "DIVIDEND");
     const deposits = dayTransactions.filter((transaction) => transaction.transactionType === "DEPOSIT");
     const fees = dayTransactions.filter((transaction) => transaction.transactionType === "FEE");
@@ -104,11 +156,15 @@ export function buildLedger(
     for (const sale of sells) {
       const currentShares = shares.get(sale.ticker) ?? 0;
       shares.set(sale.ticker, currentShares - sale.quantity);
-      cash += sale.totalAmount;
+      cash += amountInUsd(sale, fxRates, warnings);
     }
-    cash += sumAmounts(dividends);
-    cash += sumAmounts(deposits);
-    const feeTotal = sumAmounts(fees);
+    for (const reinvestment of reinvestments) {
+      const currentShares = shares.get(reinvestment.ticker) ?? 0;
+      shares.set(reinvestment.ticker, currentShares + reinvestment.quantity);
+    }
+    cash += sumAmounts(dividends, fxRates, warnings);
+    cash += sumAmounts(deposits, fxRates, warnings);
+    const feeTotal = sumAmounts(fees, fxRates, warnings);
     cash -= feeTotal;
 
     for (const purchase of buys) {
@@ -116,10 +172,10 @@ export function buildLedger(
       shares.set(purchase.ticker, currentShares + purchase.quantity);
     }
 
-    const buyCost = sumAmounts(buys);
+    const buyCost = sumAmounts(buys, fxRates, warnings);
     let externalFlow = 0;
     if (hasExplicitDeposits) {
-      externalFlow += sumAmounts(deposits);
+      externalFlow += sumAmounts(deposits, fxRates, warnings);
       cash -= buyCost;
       if (cash < -1e-6 && buyCost > 0) {
         warnings.push(
@@ -137,7 +193,7 @@ export function buildLedger(
       }
     }
 
-    const withdrawalTotal = sumAmounts(withdrawals);
+    const withdrawalTotal = sumAmounts(withdrawals, fxRates, warnings);
     externalFlow -= withdrawalTotal;
     cash -= withdrawalTotal;
 
@@ -161,7 +217,7 @@ export function buildLedger(
     dividendRecordCount: sorted.filter((transaction) => transaction.transactionType === "DIVIDEND").length,
     feeTotal: sorted
       .filter((transaction) => transaction.transactionType === "FEE")
-      .reduce((total, transaction) => total + transaction.totalAmount, 0),
+      .reduce((total, transaction) => total + amountInUsd(transaction, fxRates, warnings), 0),
     warnings,
   };
 }

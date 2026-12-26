@@ -59,6 +59,16 @@ export function toPublicPortfolioResponse(
  * Strip absolute dollar amounts and anything that reconstructs invested capital
  * from the public analytics JSON. Math stays in compute(); this is response-only.
  */
+const PRIVATE_WARNING_PATTERN = /\b\d+(?:[.,]\d+)?\b/;
+
+function publicWarnings(warnings: readonly string[]): string[] {
+  return warnings.map((warning) =>
+    PRIVATE_WARNING_PATTERN.test(warning) && /amount|cuota|folio|clp|usd|cash|quantity/i.test(warning)
+      ? "A ledger warning was omitted because it referenced a private magnitude."
+      : warning,
+  );
+}
+
 export function toPublicAnalyticsReport(report: AnalyticsReport): unknown {
   const performance =
     report.performance.status === "ok"
@@ -115,7 +125,7 @@ export function toPublicAnalyticsReport(report: AnalyticsReport): unknown {
       dividendRecordCount: report.ledger.dividendRecordCount,
       dividendCaveat: report.ledger.dividendCaveat,
       externalFlowMethod: report.ledger.externalFlowMethod,
-      warnings: report.ledger.warnings,
+      warnings: publicWarnings(report.ledger.warnings),
       listings: report.ledger.listings,
     },
     performance,

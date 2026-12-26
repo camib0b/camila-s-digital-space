@@ -1,8 +1,16 @@
 import dgs3moSnapshot from "../data/dgs3mo.json";
 import { listingConsistency } from "./analytics/listingCheck";
-import { INSTRUMENT_LISTINGS, listingByTicker } from "./analytics/listings";
+import {
+  BCI_HISTORY_START,
+  INSTRUMENT_LISTINGS,
+  bciListings,
+  cmfSeriesForDate,
+  isBciTicker,
+  listingByTicker,
+} from "./analytics/listings";
 import type { PriceBar } from "./analytics/compute";
 import type { SplitEvent } from "./analytics/ledger";
+import { cmfExcelUrl, parseCmfWorkbook, selectCmfSeriesNav } from "./cmfNav";
 
 const YAHOO_CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart";
 const FRED_DGS3MO_URLS = [
@@ -310,6 +318,9 @@ export async function seriesForListing(
   if (listing === undefined) {
     return { error: `No listing is configured for ${ticker}, so no price symbol was guessed.` };
   }
+  if (listing.kind === "mutual-fund") {
+    return { error: `${ticker} is a CMF mutual fund and is not priced by Finnhub or Yahoo.` };
+  }
   let selected: { bars: StoredPriceBar[]; splits: StoredSplit[] } | null = null;
   if (finnhubApiKey) {
     const finnhub = await fetchFinnhubHistory(listing.ticker, startDate, endDate, finnhubApiKey);
@@ -375,6 +386,10 @@ export async function syncMarketData(env: Env): Promise<string> {
   const endDate = new Date().toISOString().slice(0, 10);
   const notes: string[] = [];
   for (const ticker of [...tickers].sort()) {
+    if (isBciTicker(ticker)) {
+      notes.push(`${ticker}: skipped Finnhub and Yahoo; CMF NAV is synced separately.`);
+      continue;
+    }
     if (!INSTRUMENT_LISTINGS.some((listing) => listing.ticker === ticker)) {
       notes.push(`${ticker}: skipped, no configured listing.`);
       continue;
@@ -397,16 +412,19 @@ export async function syncMarketData(env: Env): Promise<string> {
       notes.push(`${ticker}: ${series.error}`);
       continue;
     }
-    await env.DB.prepare("DELETE FROM daily_closes WHERE ticker = ?").bind(ticker).run();
-    await env.DB.prepare("DELETE FROM share_splits WHERE ticker = ?").bind(ticker).run();
     if (series.rejectedReason !== null) {
       notes.push(series.rejectedReason);
       continue;
     }
+    await env.DB.prepare("DELETE FROM daily_closes WHERE ticker = ?").bind(ticker).run();
+    await env.DB.prepare("DELETE FROM share_splits WHERE ticker = ?").bind(ticker).run();
     await insertPrices(env, series.bars);
     await insertSplits(env, series.splits);
     notes.push(`${ticker}: stored ${series.bars.length} closes from ${series.bars[0]?.date ?? "n/a"} (${series.source}).`);
   }
+
+  notes.push(await syncFxRates(env, BCI_HISTORY_START, endDate));
+  notes.push(...await syncBciNavs(env, BCI_HISTORY_START, endDate));
 
   const yields = await fetchFredDgs3mo();
   if ("error" in yields) {
@@ -429,6 +447,96 @@ export async function syncMarketData(env: Env): Promise<string> {
   ).bind(syncedAt, detail).run();
   console.log(JSON.stringify({ event: "market_data_sync", syncedAt, detail }));
   return detail;
+}
+
+export async function fetchCmfNavHistory(
+  fundId: string,
+  startDate: string,
+  endDate: string,
+): Promise<Uint8Array | { error: string }> {
+  const url = cmfExcelUrl(fundId, startDate, endDate);
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      headers: { "User-Agent": "portfolio-api/1.0 (camilaescudero.cl)", Accept: "application/vnd.ms-excel,*/*" },
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "network error";
+    return { error: `CMF request failed for ${fundId}: ${message}` };
+  }
+  if (!response.ok) {
+    return { error: `CMF history for ${fundId} returned HTTP ${response.status}.` };
+  }
+  return new Uint8Array(await response.arrayBuffer());
+}
+
+async function syncFxRates(env: Env, startDate: string, endDate: string): Promise<string> {
+  const yahoo = await fetchYahooHistory("CLP=X", startDate, endDate);
+  if ("error" in yahoo) {
+    return `CLP FX: ${yahoo.error}`;
+  }
+  const rows = yahoo.bars
+    .filter((bar) => bar.rawClose !== null && bar.rawClose > 0)
+    .map((bar) => ({
+      date: bar.date,
+      usdPerUnit: 1 / (bar.rawClose as number),
+    }));
+  const chunkSize = 40;
+  for (let offset = 0; offset < rows.length; offset += chunkSize) {
+    const chunk = rows.slice(offset, offset + chunkSize);
+    await env.DB.batch(
+      chunk.map((row) =>
+        env.DB.prepare(
+          `INSERT INTO fx_rates (currency, rate_date, usd_per_unit, source)
+           VALUES ('CLP', ?, ?, ?)
+           ON CONFLICT(currency, rate_date) DO UPDATE SET
+             usd_per_unit = excluded.usd_per_unit,
+             source = excluded.source`,
+        ).bind(row.date, row.usdPerUnit, "Yahoo Finance CLP=X; stored as USD per 1 CLP"),
+      ),
+    );
+  }
+  const last = rows[rows.length - 1];
+  return `CLP FX: stored ${rows.length} prints through ${last?.date ?? "n/a"}.`;
+}
+
+async function syncBciNavs(env: Env, startDate: string, endDate: string): Promise<string[]> {
+  const notes: string[] = [];
+  for (const listing of bciListings()) {
+    if (listing.cmfFundId === undefined || listing.cmfRun === undefined) {
+      notes.push(`${listing.ticker}: missing CMF RUN.`);
+      continue;
+    }
+    const workbook = await fetchCmfNavHistory(listing.cmfFundId, startDate, endDate);
+    if ("error" in workbook) {
+      notes.push(`${listing.ticker}: ${workbook.error}`);
+      continue;
+    }
+    let parsed;
+    try {
+      parsed = parseCmfWorkbook(workbook);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "parse error";
+      notes.push(`${listing.ticker}: CMF workbook could not be parsed (${message}). Existing closes were kept.`);
+      continue;
+    }
+    const selected = selectCmfSeriesNav(parsed, listing.cmfRun, (date) => cmfSeriesForDate(listing, date));
+    if (selected.length === 0) {
+      notes.push(`${listing.ticker}: CMF workbook had no matching series rows. Existing closes were kept.`);
+      continue;
+    }
+    const bars: StoredPriceBar[] = selected.map((row) => ({
+      ticker: listing.ticker,
+      date: row.date,
+      rawClose: row.valorCuota,
+      adjustedClose: row.valorCuota,
+      currency: "CLP",
+      source: "CMF",
+    }));
+    await insertPrices(env, bars);
+    notes.push(`${listing.ticker}: stored ${bars.length} CMF closes from ${bars[0]?.date ?? "n/a"}.`);
+  }
+  return notes;
 }
 
 async function insertPrices(env: Env, bars: readonly StoredPriceBar[]): Promise<void> {

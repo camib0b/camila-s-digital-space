@@ -22,8 +22,9 @@ export interface ExposurePosition {
   /** Weight of total portfolio value, including cash in the denominator. */
   weight: number;
   isin: string | null;
-  assetClass: "stock" | "equity-fund" | "bond-fund";
+  assetClass: "stock" | "equity-fund" | "bond-fund" | "mutual-fund";
   name: string;
+  bciSleeve?: string;
 }
 
 export interface ExposureContribution {
@@ -45,8 +46,20 @@ export interface ExposureComputation {
   effectiveCompany: { name: string; isin: string; weight: number } | null;
   bondWeight: number;
   unattributedWeight: number;
+  bciSleeve: { id: string; name: string; weight: number }[];
   snapshotCoverage: { fundTicker: string; asOf: string; source: string; coverage: number }[];
 }
+
+const BCI_SLEEVE_NAMES: Record<string, string> = {
+  asia: "Asia",
+  europa: "Europa",
+  "emergente-global": "Emergente Global",
+  "acciones-chilenas": "Acciones Chilenas",
+  "cartera-dinamica-chile": "Cartera Dinámica Chile",
+  "cartera-dinamica-activa": "Cartera Dinámica Activa",
+  "estados-unidos": "Estados Unidos",
+  "global-titan": "Global Titan",
+};
 
 export function pairwiseOverlap(
   leftHoldings: readonly SecurityWeight[],
@@ -89,6 +102,7 @@ export function computeLookThrough(
   const rowsByIsin = new Map<string, LookThroughRow>();
   let bondWeight = 0;
   let unattributedWeight = 0;
+  const sleeveWeights = new Map<string, number>();
   const snapshotCoverage: ExposureComputation["snapshotCoverage"] = [];
   const equityFunds: { ticker: string; holdings: SecurityWeight[] }[] = [];
 
@@ -118,6 +132,11 @@ export function computeLookThrough(
   for (const position of positions) {
     if (position.assetClass === "bond-fund") {
       bondWeight += position.weight;
+      continue;
+    }
+    if (position.assetClass === "mutual-fund") {
+      const sleeveId = position.bciSleeve ?? position.ticker;
+      sleeveWeights.set(sleeveId, (sleeveWeights.get(sleeveId) ?? 0) + position.weight);
       continue;
     }
     if (position.assetClass === "stock") {
@@ -188,6 +207,13 @@ export function computeLookThrough(
         : { name: effective.name, isin: effective.isin, weight: effective.weight },
     bondWeight,
     unattributedWeight,
+    bciSleeve: [...sleeveWeights.entries()]
+      .map(([id, weight]) => ({
+        id,
+        name: BCI_SLEEVE_NAMES[id] ?? id,
+        weight,
+      }))
+      .sort((left, right) => right.weight - left.weight),
     snapshotCoverage,
   };
 }

@@ -17,8 +17,8 @@ interface TickerLabelProps {
   isin?: string;
   name?: string;
   className?: string;
-  /** Exposure rows show company names; holdings and risk keep tickers. */
-  display?: "ticker" | "company";
+  /** Exposure rows show company names; holdings and risk keep tickers. Mutual funds show the fund name. */
+  display?: "ticker" | "company" | "holding";
 }
 
 interface TooltipPosition {
@@ -64,7 +64,9 @@ const TickerLabel = ({ ticker, isin, name, className, display = "ticker" }: Tick
   const label =
     display === "company"
       ? companyName || resolvedTicker || ""
-      : (resolvedTicker ?? (companyName || name || ""));
+      : display === "holding" && instrument?.kind === "mutual-fund"
+        ? instrument.name
+        : (resolvedTicker ?? (companyName || name || ""));
   const tooltipId = useId();
   const detailsButtonId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);

@@ -7,7 +7,7 @@ import type { TranslationKey } from "@/i18n/types";
  */
 export type HoldingRole = "core" | "conviction" | "diversification" | "diversified-conviction";
 
-export type InstrumentKind = "stock" | "equity-fund" | "bond-fund";
+export type InstrumentKind = "stock" | "equity-fund" | "bond-fund" | "mutual-fund";
 
 export interface DirectInstrument {
   ticker: string;
@@ -21,6 +21,8 @@ export interface DirectInstrument {
   /** Official index an ETF tracks. Stocks omit this. */
   tracks?: string;
   sectorKey?: TranslationKey;
+  /** Public CMF RUN for Chilean mutual funds. */
+  run?: string;
 }
 
 /** Portfolio weight in the Details panel is a percent. Dollar amounts stay hidden. */
@@ -37,6 +39,7 @@ export const KIND_LABEL_KEY: Record<InstrumentKind, TranslationKey> = {
   stock: "portfolio.ticker.kind.stock",
   "equity-fund": "portfolio.ticker.kind.equityFund",
   "bond-fund": "portfolio.ticker.kind.bondFund",
+  "mutual-fund": "portfolio.ticker.kind.mutualFund",
 };
 
 export const DIRECT_INSTRUMENTS: readonly DirectInstrument[] = [
@@ -114,6 +117,94 @@ export const DIRECT_INSTRUMENTS: readonly DirectInstrument[] = [
     roleApproved: true,
     tracks: "ROBO Global Robotics and Automation Index",
   },
+  {
+    ticker: "BCI-ACC-CL",
+    name: "BCI Acciones Chilenas",
+    isin: "",
+    exchange: "CMF",
+    issuer: "BCI Asset Management",
+    kind: "mutual-fund",
+    role: "diversification",
+    roleApproved: true,
+    run: "8430-1",
+  },
+  {
+    ticker: "BCI-EMERG",
+    name: "BCI Emergente Global",
+    isin: "",
+    exchange: "CMF",
+    issuer: "BCI Asset Management",
+    kind: "mutual-fund",
+    role: "diversification",
+    roleApproved: true,
+    run: "8625-8",
+  },
+  {
+    ticker: "BCI-CDA",
+    name: "BCI Cartera Dinámica Activa",
+    isin: "",
+    exchange: "CMF",
+    issuer: "BCI Asset Management",
+    kind: "mutual-fund",
+    role: "diversification",
+    roleApproved: true,
+    run: "8640-1",
+  },
+  {
+    ticker: "BCI-EEUU",
+    name: "BCI Estados Unidos",
+    isin: "",
+    exchange: "CMF",
+    issuer: "BCI Asset Management",
+    kind: "mutual-fund",
+    role: "diversification",
+    roleApproved: true,
+    run: "8712-2",
+  },
+  {
+    ticker: "BCI-TITAN",
+    name: "BCI Global Titan",
+    isin: "",
+    exchange: "CMF",
+    issuer: "BCI Asset Management",
+    kind: "mutual-fund",
+    role: "diversification",
+    roleApproved: true,
+    run: "8710-6",
+  },
+  {
+    ticker: "BCI-ASIA",
+    name: "BCI Asia",
+    isin: "",
+    exchange: "CMF",
+    issuer: "BCI Asset Management",
+    kind: "mutual-fund",
+    role: "diversification",
+    roleApproved: true,
+    run: "8514-6",
+  },
+  {
+    ticker: "BCI-EUROPA",
+    name: "BCI Europa",
+    isin: "",
+    exchange: "CMF",
+    issuer: "BCI Asset Management",
+    kind: "mutual-fund",
+    role: "diversification",
+    roleApproved: true,
+    run: "8513-8",
+  },
+  {
+    ticker: "BCI-CDCHILE",
+    name: "BCI Cartera Dinámica Chile",
+    isin: "",
+    exchange: "CMF",
+    issuer: "BCI Asset Management",
+    kind: "mutual-fund",
+    role: "diversification",
+    roleApproved: true,
+    run: "9511-7",
+  },
 ];
 
 const FORMER_NAMES: Record<string, string> = {
@@ -123,11 +214,13 @@ const FORMER_NAMES: Record<string, string> = {
 };
 
 const instrumentsByTicker = new Map(DIRECT_INSTRUMENTS.map((instrument) => [instrument.ticker, instrument]));
-const instrumentsByIsin = new Map(DIRECT_INSTRUMENTS.map((instrument) => [instrument.isin, instrument]));
+const instrumentsByIsin = new Map(
+  DIRECT_INSTRUMENTS.filter((instrument) => instrument.isin.length > 0).map((instrument) => [instrument.isin, instrument]),
+);
 
 /** Direct-holding ISINs resolve to the listed ticker so details can still open. */
 export const ISIN_TO_TICKER: Readonly<Record<string, string>> = Object.fromEntries(
-  DIRECT_INSTRUMENTS.map((instrument) => [instrument.isin, instrument.ticker]),
+  DIRECT_INSTRUMENTS.filter((instrument) => instrument.isin.length > 0).map((instrument) => [instrument.isin, instrument.ticker]),
 );
 
 const CORPORATE_SUFFIX = "(?:Inc|Corp|Ltd|LLC|PLC|Co|AG|NV|SA|SE|LP|N\\.V\\.|S\\.A\\.)";
@@ -168,4 +261,8 @@ export function companyDisplayName(isin: string, name: string): string {
 
 export function fundNameForTicker(ticker: string): string | undefined {
   return instrumentByTicker(ticker)?.name ?? FORMER_NAMES[ticker.toUpperCase()];
+}
+
+export function isMutualFundTicker(ticker: string): boolean {
+  return instrumentByTicker(ticker)?.kind === "mutual-fund";
 }
