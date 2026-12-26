@@ -1,0 +1,11 @@
+run,role,requested_model,returned_models,both_exact,both_normalized,home_normalized,away_normalized,swapped,date_exact,date_pm1,date_exact_when_full_date_in_name,both_normalized_and_date_exact,errors,latency_median_ms,latency_min_ms,latency_max_ms,latency_total_ms,input_tokens,output_tokens,cost_usd
+grok-4.20-0309-non-reasoning,baseline 27 Oct 2026 (AVA default),grok-4.20-0309-non-reasoning,grok-4.20-0309-non-reasoning,3,10,10,13,1,6,6,6/9,5,0,664.0,477,863,10809,6706,402,0.0054899
+jev-1.14.0 / jev-raw,baseline 27 Oct 2026,jev-latest,jev-1.14.0,14,14,14,14,2,8,9,8/9,8,0,113.0,82,154,1848,34146,14012,0.0014341
+jev-1.16.0 / jev-raw,new run 25 Dec 2026,jev-1.16.0,jev-1.16.0,14,14,14,14,2,8,8,8/9,8,0,114.5,100,179,1912,34146,14012,0.0007171
+jev-1.14.0 / jev-raw-reversed,baseline 27 Oct 2026,jev-latest,jev-1.14.0,14,14,14,14,2,8,9,8/9,8,0,111.0,88,184,1921,34146,14012,0.0014341
+jev-1.16.0 / jev-raw-reversed,new run 25 Dec 2026,jev-1.16.0,jev-1.16.0,14,14,14,14,2,8,8,8/9,8,0,120.0,103,239,2104,34146,14012,0.0007171
+jev-1.14.0 / jev-raw-noaliases,baseline 27 Oct 2026,jev-latest,jev-1.14.0,3,3,8,7,0,8,9,8/9,2,0,102.0,84,180,1820,24642,13982,0.001035
+jev-1.16.0 / jev-raw-noaliases,new run 25 Dec 2026,jev-1.16.0,jev-1.16.0,8,8,12,9,0,8,8,8/9,4,0,116.0,96,128,1841,24642,13990,0.0005175
+jev-1.14.0 / jev-preprocessed,baseline 27 Oct 2026,jev-latest,jev-1.14.0,14,14,14,14,2,8,9,8/9,8,0,125.0,80,242,2118,34101,14012,0.0014322
+jev-1.16.0 / jev-preprocessed,new run 25 Dec 2026,jev-1.16.0,jev-1.16.0,14,14,14,14,2,8,8,8/9,8,0,119.5,102,134,1892,34101,14012,0.0007161
+grok-4.7,new run 25 Dec 2026 — NOT RUN (HTTP 404 model not found / no access),grok-4.7,,,,,,,,,,,,,,,,,

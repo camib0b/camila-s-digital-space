@@ -28,12 +28,18 @@ const Footer = () => {
             <nav aria-labelledby="site-footer-name" className="flex max-w-full flex-wrap items-center gap-2">
               <Link
                 to="/cv/growth"
-                className="inline-flex min-h-11 min-w-11 shrink-0 items-center px-1 text-sm text-foreground"
+                className="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center px-1 text-sm text-foreground"
               >
                 <span className="site-footer-cv inline-flex items-center gap-1.5">
                   <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                   {t("footer.cv")}
                 </span>
+              </Link>
+              <Link
+                to="/evals"
+                className="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center px-1 text-sm text-foreground"
+              >
+                <span className="site-footer-cv inline-flex items-center">{t("footer.evals")}</span>
               </Link>
 
               <ul className="site-footer-contacts">

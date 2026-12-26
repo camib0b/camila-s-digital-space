@@ -1,7 +1,8 @@
 import type { TranslationKey } from "@/i18n/types";
 
-/** Existing AVA interest form. Not a sized waitlist. */
+/** Existing AVA contact form. Not a sized waitlist. */
 export const AVA_WAITLIST_HREF = "/ava#ava-contact";
+export const AVA_EVALS_HREF = "/evals";
 
 export type PersonalProjectDestinationKey =
   | "personalProjects.videoAnalysis.destination"
@@ -28,12 +29,18 @@ export type ProjectWaitlist = {
   href: string;
 };
 
+export type ProjectSecondaryLink = {
+  labelKey: TranslationKey;
+  href: string;
+};
+
 export type LinkedPersonalProject = PersonalProjectBase & {
   category: "project" | "small-tool";
   descriptionKey?: TranslationKey;
   narrative?: ProjectNarrative;
   destinationKey?: PersonalProjectDestinationKey;
   waitlist?: ProjectWaitlist;
+  secondaryLink?: ProjectSecondaryLink;
   link:
     | { kind: "internal"; path: string; fullPage?: boolean }
     | { kind: "external"; url: string }
@@ -86,6 +93,10 @@ export const personalProjects: PersonalProject[] = [
       statusKey: "personalProjects.videoAnalysis.waitlistStatus",
       labelKey: "personalProjects.videoAnalysis.waitlist",
       href: AVA_WAITLIST_HREF,
+    },
+    secondaryLink: {
+      labelKey: "personalProjects.videoAnalysis.evals",
+      href: AVA_EVALS_HREF,
     },
     link: { kind: "internal", path: "/ava" },
   },

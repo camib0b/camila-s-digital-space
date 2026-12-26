@@ -85,6 +85,7 @@ const es: Record<TranslationKey, string> = {
       "El procesamiento bajó de 30 minutos a 5 por partido, en 23 partidos y 175 clips.",
     "personalProjects.videoAnalysis.waitlistStatus": "Lista de espera abierta.",
     "personalProjects.videoAnalysis.waitlist": "Únete a la lista de espera de AVA",
+    "personalProjects.videoAnalysis.evals": "Evals de modelos",
     "personalProjects.videoAnalysis.destination": "camilaescudero.cl/ava, app de hockey",
     "personalProjects.scoreboard": "Prototipo de hardware de marcador de goles",
     "personalProjects.clipLibrary.title": "carpeta.cl",
@@ -212,6 +213,7 @@ const es: Record<TranslationKey, string> = {
 
     // Footer
     "footer.cv": "CV",
+    "footer.evals": "Evals",
 
     // Not found
     "notFound.label": "404",
@@ -554,6 +556,110 @@ const es: Record<TranslationKey, string> = {
     "concat.download": "Descargar el archivo unido",
     "concat.error.failed": "No se pudieron unir las partes en este navegador.",
     "concat.toast.dismiss": "Cerrar",
+
+    // Evals
+    "evals.document.title": "Evals de modelos · Camila Escudero",
+    "evals.detail.document.title": "AVA game-metadata · Camila Escudero",
+    "evals.back.home": "inicio",
+    "evals.back.index": "Evals",
+    "evals.eyebrow": "Evals",
+    "evals.title": "Evals de modelos",
+    "evals.subtitle":
+      "Cómo evalúo modelos antes de llevar IA a AVA: regresiones, calibración y costo/latencia.",
+    "evals.productContext": "Página de producto de AVA",
+    "evals.suite.avaGameMetadata.title": "AVA game-metadata",
+    "evals.suite.avaGameMetadata.date": "25 dic 2026",
+    "evals.verdict.hold": "En pausa",
+    "evals.suite.sampleSize": "n = 16",
+    "evals.suite.teamAccuracy": "14/16 de precisión de equipos",
+    "evals.suite.medianLatency": "114.5 ms de latencia mediana",
+    "evals.suite.runCost": "$0.00072–$0.00143 por 16 llamadas",
+    "evals.model.typesafeJev116": "TypeSafe AI (jev-1.16.0)",
+    "evals.model.typesafeJev114": "TypeSafe AI (jev-1.14.0)",
+    "evals.model.xaiGrok420": "xAI (grok-4.20-0309-non-reasoning)",
+    "evals.detail.subtitle": "Control de regresión para actualización de modelo",
+    "evals.detail.verdict":
+      "Decisión: Postergar la actualización del parser de metadatos de AVA de jev-1.14.0 a jev-1.16.0. Misma precisión de equipos (14/16) a menor o igual costo y ~115 ms de latencia, pero una regresión al parsear años (24.04.26 -> 2024-04-26) y errores con confianza 1.00 rompieron el umbral de confianza.",
+    "evals.detail.scope":
+      "Se consultó grok-4.7 y devolvió HTTP 404 (no habilitado en la clave xAI disponible), así que no se ejecutó ni se sustituyó.",
+    "evals.detail.role.newRun": "corrida nueva, 25 dic 2026",
+    "evals.detail.role.baseline": "línea base, 27 oct 2026",
+    "evals.detail.role.avaDefault": "línea base por defecto de AVA, 27 oct 2026",
+    "evals.detail.comparison.title": "Comparación lado a lado",
+    "evals.detail.comparison.metric": "Métrica",
+    "evals.detail.metric.homeAwayNormalized": "Local+visita normalizado",
+    "evals.detail.metric.homeAwayExact": "Local+visita exacto",
+    "evals.detail.metric.dateExact": "Fecha exacta",
+    "evals.detail.metric.dateExactDated": "Fecha exacta en nombres con fecha",
+    "evals.detail.metric.datePm1": "Fecha ±1 día",
+    "evals.detail.metric.latency": "Latencia mediana",
+    "evals.detail.metric.runCost": "Costo de la corrida",
+    "evals.detail.metric.unitCost": "Costo unitario por partido",
+    "evals.detail.metric.errors": "Errores",
+    "evals.detail.sensitivity.title": "Sensibilidad de variantes Jev",
+    "evals.detail.sensitivity.variant": "Variante",
+    "evals.detail.sensitivity.baseline": "jev-1.14.0",
+    "evals.detail.sensitivity.candidate": "jev-1.16.0",
+    "evals.detail.sensitivity.unchanged": "La precisión de equipos no cambió.",
+    "evals.detail.sensitivity.noaliases": "5 incorrecto→correcto, 0 correcto→incorrecto.",
+    "evals.detail.findings.title": "Taxonomía de fallos y hallazgos",
+    "evals.detail.findings.calibration.title": "Quiebre de calibración de confianza (jev-1.16.0)",
+    "evals.detail.findings.calibration.body":
+      "La confianza media de local/visita subió de 0.953 a 0.999 (mín. 0.70 -> 0.99). Los dos errores de equipos invertidos se respondieron con confianza 1.00 (frente a 0.87 y 0.98 en 1.14.0), así que los umbrales ajustados en 1.14.0 ya no pueden marcar errores.",
+    "evals.detail.findings.year.title": "Regresión del año de la fecha (jev-1.16.0)",
+    "evals.detail.findings.year.body":
+      "En F3 COGS vs PWCC 24.04.26.mov (verdad de terreno 2026-04-25), 1.14.0 predijo 2026-04-26 (prob. de año 2026 = 0.81), mientras que 1.16.0 predijo 2024-04-26 (prob. de año 2024 = 0.91), y la fecha ±1 bajó de 9/16 a 8/16.",
+    "evals.detail.findings.swap.title": "Local/visita invertidos (2 ítems en ambas versiones de Jev)",
+    "evals.detail.findings.swap.body":
+      "F11 CDA VS O. REDS 2026.mp4 (el nombre lista CDA primero; D1 dice Old Reds de local) y MA vs UCB.mov (marcado truth_conflict: el nombre/XML ponen MA primero; D1 dice UC Primera B de local).",
+    "evals.detail.findings.grok.title": "Fugas de texto libre en la línea base Grok (grok-4.20)",
+    "evals.detail.findings.grok.body":
+      "Copia prefijos de fecha en los nombres de equipo (F3 COGS, F10 PWCC, F11 CDA, F12 UC B), devuelve null en Old reds - UC B.MP4 y erra 3 fechas.",
+    "evals.detail.findings.colour":
+      "Sonda de validez de color (1 fotograma proxy, sin verdad de terreno): jev-1.14.0 devolvió blue / white en ambos prompts; jev-1.16.0 devolvió unknown / unknown cuando se incluían los nombres de equipo y blue / white sin nombres.",
+    "evals.detail.method.title": "Metodología",
+    "evals.detail.method.hypothesis": "Hipótesis",
+    "evals.detail.method.h1":
+      "H1: equipos Jev ≥ 14/16, sin regresiones entre variantes — respaldada.",
+    "evals.detail.method.h2":
+      "H2: fechas Jev iguales o mejores que 8/16 exactas y 9/16 ±1 — parcialmente refutada; ±1 bajó a 8/16.",
+    "evals.detail.method.h3": "H3: sin alias mejora — respaldada, 3/16 -> 8/16.",
+    "evals.detail.method.h4":
+      "H4: la calibración de confianza cambia — respaldada, media 0.953 -> 0.999.",
+    "evals.detail.method.h5":
+      "H5: grok-4.7 supera a grok-4.20 — no probada por HTTP 404.",
+    "evals.detail.method.process": "Proceso",
+    "evals.detail.method.processBody":
+      "Dataset n = 16 nombres reales de partido (14 partidos publicados en carpeta.cl, 9 con fecha completa, 7 sin ella; 1 truth_conflict). La verdad de terreno es D1. El puntaje usa coincidencia exacta frente a alias normalizados. Commit del pipeline de AVA: 1fe2676.",
+    "evals.detail.method.hash.dataset": "SHA-256 del dataset",
+    "evals.detail.method.hash.scorer": "SHA-256 del scorer",
+    "evals.detail.method.hash.grokPrompt": "SHA-256 del prompt de Grok",
+    "evals.detail.method.hash.jevPrompt": "SHA-256 del prompt de Jev",
+    "evals.detail.method.results": "Resultados",
+    "evals.detail.method.resultsBody":
+      "Los 16 ítems jev-raw de abajo conservan abreviaturas públicas de clubes (COGS, PWCC, UCB, MA, OG, CDA, Old Reds). Cada fila lista la verdad, la salida de cada modelo y el cambio de confianza.",
+    "evals.detail.items.filename": "Nombre de archivo",
+    "evals.detail.items.truth": "Verdad",
+    "evals.detail.items.jev114": "jev-1.14.0",
+    "evals.detail.items.jev116": "jev-1.16.0",
+    "evals.detail.items.grok": "grok-4.20",
+    "evals.detail.items.confidence": "Cambio de confianza",
+    "evals.detail.items.home": "Local",
+    "evals.detail.items.away": "Visita",
+    "evals.detail.items.expand": "Inspeccionar ítem",
+    "evals.detail.limits.title": "Límites",
+    "evals.detail.limits.n":
+      "n = 16, una corrida por modelo (los deltas de un solo ítem caben en la varianza no medida entre corridas).",
+    "evals.detail.limits.format":
+      "Diferencia de formato entre lista cerrada y texto libre (Jev elige de una lista cerrada de 10 equipos; Grok genera texto libre).",
+    "evals.detail.limits.colour":
+      "La sonda de color tiene n = 2 llamadas sobre 1 fotograma y no tiene verdad de terreno.",
+    "evals.detail.limits.hypotheses":
+      "Las hipótesis se documentaron después de la corrida; las suites futuras se pre-registran antes de ejecutarlas.",
+    "evals.detail.artifacts.title": "Artefactos sanitizados descargables",
+    "evals.detail.artifacts.summaryJson": "summary-2026-12-25.json",
+    "evals.detail.artifacts.summaryCsv": "summary-2026-12-25.csv",
+    "evals.detail.artifacts.perItemCsv": "per-item-jev-raw-2026-12-25.csv",
   };
 
 export default es;

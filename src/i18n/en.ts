@@ -83,6 +83,7 @@ const en = {
       "Processing went from 30 minutes to 5 per match, across 23 matches and 175 clips.",
     "personalProjects.videoAnalysis.waitlistStatus": "Waitlist open.",
     "personalProjects.videoAnalysis.waitlist": "Join the AVA waitlist",
+    "personalProjects.videoAnalysis.evals": "Model evals",
     "personalProjects.videoAnalysis.destination": "camilaescudero.cl/ava, field hockey app",
     "personalProjects.scoreboard": "Goal scoreboard hardware prototype",
     "personalProjects.clipLibrary.title": "carpeta.cl",
@@ -210,6 +211,7 @@ const en = {
 
     // Footer
     "footer.cv": "CV",
+    "footer.evals": "Evals",
 
     // Not found
     "notFound.label": "404",
@@ -552,6 +554,110 @@ const en = {
     "concat.download": "Download joined file",
     "concat.error.failed": "The parts could not be joined in this browser.",
     "concat.toast.dismiss": "Close",
+
+    // Evals
+    "evals.document.title": "Model evals · Camila Escudero",
+    "evals.detail.document.title": "AVA game-metadata · Camila Escudero",
+    "evals.back.home": "home",
+    "evals.back.index": "Evals",
+    "evals.eyebrow": "Evals",
+    "evals.title": "Model evals",
+    "evals.subtitle":
+      "How I test models before shipping AI into AVA: regression gates, calibration, and cost/latency trade-offs.",
+    "evals.productContext": "AVA product page",
+    "evals.suite.avaGameMetadata.title": "AVA game-metadata",
+    "evals.suite.avaGameMetadata.date": "25 Dec 2026",
+    "evals.verdict.hold": "Hold",
+    "evals.suite.sampleSize": "n = 16",
+    "evals.suite.teamAccuracy": "14/16 team accuracy",
+    "evals.suite.medianLatency": "114.5 ms median latency",
+    "evals.suite.runCost": "$0.00072–$0.00143 per 16 calls",
+    "evals.model.typesafeJev116": "TypeSafe AI (jev-1.16.0)",
+    "evals.model.typesafeJev114": "TypeSafe AI (jev-1.14.0)",
+    "evals.model.xaiGrok420": "xAI (grok-4.20-0309-non-reasoning)",
+    "evals.detail.subtitle": "Production model-upgrade regression gate",
+    "evals.detail.verdict":
+      "Decision: Hold on upgrading AVA's metadata parser from jev-1.14.0 to jev-1.16.0. Same team accuracy (14/16) at equal or lower cost and ~115 ms latency, but a year-parsing regression (24.04.26 -> 2024-04-26) and overconfident errors (1.00 confidence on wrong answers) broke confidence-threshold gating.",
+    "evals.detail.scope":
+      "grok-4.7 was probed and returned HTTP 404 (not enabled on the available xAI key), so it was not run or substituted.",
+    "evals.detail.role.newRun": "new run, 25 Dec 2026",
+    "evals.detail.role.baseline": "baseline, 27 Oct 2026",
+    "evals.detail.role.avaDefault": "AVA default baseline, 27 Oct 2026",
+    "evals.detail.comparison.title": "Side-by-side comparison",
+    "evals.detail.comparison.metric": "Metric",
+    "evals.detail.metric.homeAwayNormalized": "Home+away normalized",
+    "evals.detail.metric.homeAwayExact": "Home+away exact",
+    "evals.detail.metric.dateExact": "Date exact",
+    "evals.detail.metric.dateExactDated": "Date exact on dated filenames",
+    "evals.detail.metric.datePm1": "Date ±1 day",
+    "evals.detail.metric.latency": "Median latency",
+    "evals.detail.metric.runCost": "Run cost",
+    "evals.detail.metric.unitCost": "Unit cost per match",
+    "evals.detail.metric.errors": "Errors",
+    "evals.detail.sensitivity.title": "Jev variant sensitivity",
+    "evals.detail.sensitivity.variant": "Variant",
+    "evals.detail.sensitivity.baseline": "jev-1.14.0",
+    "evals.detail.sensitivity.candidate": "jev-1.16.0",
+    "evals.detail.sensitivity.unchanged": "Team accuracy unchanged.",
+    "evals.detail.sensitivity.noaliases": "5 wrong→right, 0 right→wrong.",
+    "evals.detail.findings.title": "Failure taxonomy and key findings",
+    "evals.detail.findings.calibration.title": "Confidence calibration break (jev-1.16.0)",
+    "evals.detail.findings.calibration.body":
+      "Mean home/away confidence rose from 0.953 to 0.999 (min 0.70 -> 0.99). Both swapped-team errors were answered at 1.00 confidence (vs 0.87 and 0.98 on 1.14.0), so thresholds tuned on 1.14.0 can no longer flag errors.",
+    "evals.detail.findings.year.title": "Date-year regression (jev-1.16.0)",
+    "evals.detail.findings.year.body":
+      "On F3 COGS vs PWCC 24.04.26.mov (ground truth 2026-04-25), 1.14.0 predicted 2026-04-26 (year prob 2026 = 0.81), while 1.16.0 predicted 2024-04-26 (year prob 2024 = 0.91), dropping date ±1 from 9/16 to 8/16.",
+    "evals.detail.findings.swap.title": "Swapped home/away (2 items on both Jev versions)",
+    "evals.detail.findings.swap.body":
+      "F11 CDA VS O. REDS 2026.mp4 (filename lists CDA first, D1 says Old Reds home) and MA vs UCB.mov (flagged truth_conflict: filename/XML put MA first, D1 says UC Primera B home).",
+    "evals.detail.findings.grok.title": "Free-text leaks on Grok baseline (grok-4.20)",
+    "evals.detail.findings.grok.body":
+      "Copies round prefixes into team names (F3 COGS, F10 PWCC, F11 CDA, F12 UC B), returns null on Old reds - UC B.MP4, and gets 3 dates wrong.",
+    "evals.detail.findings.colour":
+      "Colour validity probe (1 proxy frame, no ground truth): jev-1.14.0 returned blue / white on both prompts; jev-1.16.0 returned unknown / unknown when team names were included and blue / white without team names.",
+    "evals.detail.method.title": "Methodology",
+    "evals.detail.method.hypothesis": "Hypothesis",
+    "evals.detail.method.h1":
+      "H1: Jev teams ≥ 14/16, no regressions across variants — supported.",
+    "evals.detail.method.h2":
+      "H2: Jev dates match or improve 8/16 exact and 9/16 ±1 — partly refuted; ±1 dropped to 8/16.",
+    "evals.detail.method.h3": "H3: alias-free improves — supported, 3/16 -> 8/16.",
+    "evals.detail.method.h4":
+      "H4: confidence calibration shifts — supported, mean 0.953 -> 0.999.",
+    "evals.detail.method.h5":
+      "H5: grok-4.7 beats grok-4.20 — untested due to HTTP 404.",
+    "evals.detail.method.process": "Process",
+    "evals.detail.method.processBody":
+      "Dataset n = 16 real match filenames (14 published carpeta.cl matches, 9 with full dates, 7 without; 1 truth_conflict). Ground truth is D1. Scoring uses exact vs normalized alias matching. AVA pipeline commit 1fe2676.",
+    "evals.detail.method.hash.dataset": "Dataset SHA-256",
+    "evals.detail.method.hash.scorer": "Scorer SHA-256",
+    "evals.detail.method.hash.grokPrompt": "Grok prompt SHA-256",
+    "evals.detail.method.hash.jevPrompt": "Jev prompt SHA-256",
+    "evals.detail.method.results": "Results",
+    "evals.detail.method.resultsBody":
+      "The 16 jev-raw items below keep public club abbreviations (COGS, PWCC, UCB, MA, OG, CDA, Old Reds). Each row lists truth, each model output, and the confidence shift.",
+    "evals.detail.items.filename": "Filename",
+    "evals.detail.items.truth": "Truth",
+    "evals.detail.items.jev114": "jev-1.14.0",
+    "evals.detail.items.jev116": "jev-1.16.0",
+    "evals.detail.items.grok": "grok-4.20",
+    "evals.detail.items.confidence": "Confidence shift",
+    "evals.detail.items.home": "Home",
+    "evals.detail.items.away": "Away",
+    "evals.detail.items.expand": "Inspect item",
+    "evals.detail.limits.title": "Limits",
+    "evals.detail.limits.n":
+      "n = 16, single run per model (single-item deltas are within unmeasured run-to-run variance).",
+    "evals.detail.limits.format":
+      "Closed-list vs free-text format difference (Jev picks from a 10-team closed list; Grok generates free text).",
+    "evals.detail.limits.colour":
+      "Colour probe has n = 2 calls on 1 frame and no ground truth.",
+    "evals.detail.limits.hypotheses":
+      "Hypotheses were documented post-run; future suites are pre-registered before execution.",
+    "evals.detail.artifacts.title": "Downloadable sanitized artifacts",
+    "evals.detail.artifacts.summaryJson": "summary-2026-12-25.json",
+    "evals.detail.artifacts.summaryCsv": "summary-2026-12-25.csv",
+    "evals.detail.artifacts.perItemCsv": "per-item-jev-raw-2026-12-25.csv",
   } as const;
 
 export default en;
