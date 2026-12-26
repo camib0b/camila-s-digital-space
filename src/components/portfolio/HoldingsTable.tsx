@@ -1,6 +1,7 @@
 import TickerLabel from "@/components/portfolio/TickerLabel";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { numberTone } from "@/lib/analyticsFormat";
+import { isMutualFundTicker } from "@/lib/tickerCatalog";
 import type { HoldingWithMetrics } from "@/types/portfolio";
 
 interface HoldingsTableProps {
@@ -32,25 +33,28 @@ const HoldingsTable = ({ holdings }: HoldingsTableProps) => {
         {t("portfolio.holdings.title")}
       </h2>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[16rem] border-collapse">
+        <table className="w-full min-w-0 border-collapse">
           <thead>
             <tr className="border-b border-border text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-              <th className="pb-2 pr-2 text-left font-medium">{t("portfolio.holdings.ticker")}</th>
-              <th className="px-2 pb-2 text-right font-medium">{t("portfolio.holdings.weight")}</th>
-              <th className="pb-2 pl-2 text-right font-medium">{t("portfolio.holdings.return")}</th>
+              <th className="min-w-0 pb-2 pr-2 text-left font-medium">{t("portfolio.holdings.ticker")}</th>
+              <th className="w-16 whitespace-nowrap px-2 pb-2 text-right font-medium">{t("portfolio.holdings.weight")}</th>
+              <th className="w-[4.75rem] whitespace-nowrap pb-2 pl-2 text-right font-medium">{t("portfolio.holdings.return")}</th>
             </tr>
           </thead>
           <tbody>
             {holdings.map((holding) => {
               const gainPercent = parseFloat(holding.gainPercent);
-              const showLastTradePrice = holding.stale === true && Number.isFinite(holding.currentPrice);
+              const showLastTradePrice =
+                holding.stale === true &&
+                Number.isFinite(holding.currentPrice) &&
+                !isMutualFundTicker(holding.ticker);
               return (
                 <tr
                   key={holding.ticker}
                   className="group border-b border-border transition-colors duration-hover ease-hover last:border-b-0 hover:bg-muted/40 active:bg-muted/40"
                 >
                   <td className="min-w-0 py-2 pr-2 align-top">
-                    <TickerLabel ticker={holding.ticker} className="font-mono text-xs" />
+                    <TickerLabel ticker={holding.ticker} display="holding" className="max-w-full font-mono text-xs" />
                     {showLastTradePrice ? (
                       <p className="mt-1 max-w-full break-words font-mono text-[10px] uppercase leading-4 tracking-[0.12em] text-muted-foreground transition-colors duration-hover ease-hover group-hover:text-foreground group-active:text-foreground">
                         {t("portfolio.holdings.lastTradePrice")}{" "}
@@ -60,11 +64,11 @@ const HoldingsTable = ({ holdings }: HoldingsTableProps) => {
                       </p>
                     ) : null}
                   </td>
-                  <td className="whitespace-nowrap px-2 py-2 text-right align-top font-mono text-xs tabular-nums">
+                  <td className="w-16 whitespace-nowrap px-2 py-2 text-right align-top font-mono text-xs tabular-nums">
                     {formatPercentCell(holding.allocation, false)}
                   </td>
                   <td
-                    className={`whitespace-nowrap py-2 pl-2 text-right align-top font-mono text-xs tabular-nums ${Number.isFinite(gainPercent) ? numberTone(gainPercent) : ""}`}
+                    className={`w-[4.75rem] whitespace-nowrap py-2 pl-2 text-right align-top font-mono text-xs tabular-nums ${Number.isFinite(gainPercent) ? numberTone(gainPercent) : ""}`}
                   >
                     {formatPercentCell(holding.gainPercent, true)}
                   </td>

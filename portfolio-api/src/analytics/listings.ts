@@ -109,15 +109,158 @@ export const INSTRUMENT_LISTINGS: readonly InstrumentListing[] = [
     kind: "equity-fund",
     identificationNote: "Former holding. US-listed iShares Semiconductor ETF, needed to value history before it was sold.",
   },
+  {
+    ticker: "BCI-ACC-CL",
+    name: "BCI Acciones Chilenas",
+    exchange: "CMF",
+    currency: "CLP",
+    distributionPolicy: "distributing",
+    isin: null,
+    kind: "mutual-fund",
+    cmfRun: "8430-1",
+    cmfFundId: "8430",
+    cmfSeriesDefault: "CLASI",
+    bciSleeve: "acciones-chilenas",
+    identificationNote:
+      "BCI Asset Management Acciones Chilenas. CMF RUN 8430-1. Serie CLASI. Dividends are paid as reinvested cuotas.",
+  },
+  {
+    ticker: "BCI-EMERG",
+    name: "BCI Emergente Global",
+    exchange: "CMF",
+    currency: "CLP",
+    distributionPolicy: "accumulating",
+    isin: null,
+    kind: "mutual-fund",
+    cmfRun: "8625-8",
+    cmfFundId: "8625",
+    cmfSeriesDefault: "CLASI",
+    cmfSeriesRename: { date: "2026-09-24", series: "INVERSIONI" },
+    bciSleeve: "emergente-global",
+    identificationNote:
+      "BCI Asset Management Emergente Global. CMF RUN 8625-8. Serie CLASI through 2026-09-23, then INVERSIONI from 2026-09-24.",
+  },
+  {
+    ticker: "BCI-CDA",
+    name: "BCI Cartera Dinámica Activa",
+    exchange: "CMF",
+    currency: "CLP",
+    distributionPolicy: "accumulating",
+    isin: null,
+    kind: "mutual-fund",
+    cmfRun: "8640-1",
+    cmfFundId: "8640",
+    cmfSeriesDefault: "CLASI",
+    bciSleeve: "cartera-dinamica-activa",
+    identificationNote:
+      "BCI Asset Management Cartera Dinámica Activa. CMF RUN 8640-1. Serie CLASI. Cuenta 0 and cuenta 600 share this ticker.",
+  },
+  {
+    ticker: "BCI-EEUU",
+    name: "BCI Estados Unidos",
+    exchange: "CMF",
+    currency: "CLP",
+    distributionPolicy: "accumulating",
+    isin: null,
+    kind: "mutual-fund",
+    cmfRun: "8712-2",
+    cmfFundId: "8712",
+    cmfSeriesDefault: "CLASI",
+    cmfSeriesRename: { date: "2026-07-08", series: "INVERSIONI" },
+    bciSleeve: "estados-unidos",
+    identificationNote:
+      "BCI Asset Management Estados Unidos. CMF RUN 8712-2. Serie CLASI through 2026-07-07, then INVERSIONI from 2026-07-08. Same RUN; the two labels are one series.",
+  },
+  {
+    ticker: "BCI-TITAN",
+    name: "BCI Global Titan",
+    exchange: "CMF",
+    currency: "CLP",
+    distributionPolicy: "accumulating",
+    isin: null,
+    kind: "mutual-fund",
+    cmfRun: "8710-6",
+    cmfFundId: "8710",
+    cmfSeriesDefault: "CLASI",
+    cmfSeriesRename: { date: "2026-09-24", series: "INVERSIONI" },
+    bciSleeve: "global-titan",
+    identificationNote:
+      "BCI Asset Management Global Titan. CMF RUN 8710-6. Serie CLASI through 2026-09-23, then INVERSIONI from 2026-09-24.",
+  },
+  {
+    ticker: "BCI-ASIA",
+    name: "BCI Asia",
+    exchange: "CMF",
+    currency: "CLP",
+    distributionPolicy: "accumulating",
+    isin: null,
+    kind: "mutual-fund",
+    cmfRun: "8514-6",
+    cmfFundId: "8514",
+    cmfSeriesDefault: "CLASI",
+    cmfSeriesRename: { date: "2026-09-24", series: "INVERSIONI" },
+    bciSleeve: "asia",
+    identificationNote:
+      "BCI Asset Management Asia. CMF RUN 8514-6. Serie CLASI through 2026-09-23, then INVERSIONI from 2026-09-24.",
+  },
+  {
+    ticker: "BCI-EUROPA",
+    name: "BCI Europa",
+    exchange: "CMF",
+    currency: "CLP",
+    distributionPolicy: "accumulating",
+    isin: null,
+    kind: "mutual-fund",
+    cmfRun: "8513-8",
+    cmfFundId: "8513",
+    cmfSeriesDefault: "CLASI",
+    cmfSeriesRename: { date: "2026-09-24", series: "INVERSIONI" },
+    bciSleeve: "europa",
+    identificationNote:
+      "BCI Asset Management Europa. CMF RUN 8513-8. Serie CLASI through 2026-09-23, then INVERSIONI from 2026-09-24.",
+  },
+  {
+    ticker: "BCI-CDCHILE",
+    name: "BCI Cartera Dinámica Chile",
+    exchange: "CMF",
+    currency: "CLP",
+    distributionPolicy: "accumulating",
+    isin: null,
+    kind: "mutual-fund",
+    cmfRun: "9511-7",
+    cmfFundId: "9511",
+    cmfSeriesDefault: "CLASI",
+    bciSleeve: "cartera-dinamica-chile",
+    identificationNote: "BCI Asset Management Cartera Dinámica Chile. CMF RUN 9511-7. Serie CLASI.",
+  },
 ];
+
+export const BCI_ADMIN_RUT = "96530900";
+export const BCI_HISTORY_START = "2025-01-01";
+export const BCI_TRANSACTION_ID_OFFSET = 1_000_000;
 
 export function listingByTicker(ticker: string): InstrumentListing | undefined {
   return INSTRUMENT_LISTINGS.find((listing) => listing.ticker === ticker);
 }
 
+export function isBciTicker(ticker: string): boolean {
+  return listingByTicker(ticker)?.kind === "mutual-fund";
+}
+
+export function bciListings(): InstrumentListing[] {
+  return INSTRUMENT_LISTINGS.filter((listing) => listing.kind === "mutual-fund");
+}
+
+export function cmfSeriesForDate(listing: InstrumentListing, date: string): string {
+  if (listing.cmfSeriesRename !== undefined && date >= listing.cmfSeriesRename.date) {
+    return listing.cmfSeriesRename.series;
+  }
+  return listing.cmfSeriesDefault ?? "CLASI";
+}
+
 export function yahooSymbolForTicker(ticker: string): string | null {
   const listing = listingByTicker(ticker);
-  if (listing === undefined) {
+  if (listing === undefined || listing.kind === "mutual-fund") {
     return null;
   }
   return listing.ticker;

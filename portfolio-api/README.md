@@ -26,11 +26,13 @@ npx wrangler secret put GITHUB_TOKEN
 
 `/api/analytics` does not add a new secret. Live quotes still use `FINNHUB_API_KEY`. The weekday cron at 22:30 UTC (after the US cash close) stores daily closes in D1. It tries Finnhub candles first and uses the Yahoo Finance chart API when that history does not cover the window. The 3-month T-bill yield is the public FRED `DGS3MO` series. Fund holdings are committed JSON snapshots from issuer N-PORT filings (`data/holdings/`), refreshed with `node scripts/refresh-fund-holdings.mjs`, not scraped on the request path.
 
-Apply the market-data migration before the first sync:
+Apply the market-data and BCI migrations before the first sync:
 
 ```bash
 npx wrangler d1 migrations apply portfolio-holdings --remote
 ```
+
+BCI mutual-fund rows live in `bci_transactions`, not in `transactions`. Reloading `data/ledger-seed.sql` must not delete them. Do not commit BCI cuota counts, CLP amounts, or folios. After deploy, the weekday sync writes CMF valor cuota into `daily_closes` (`source = 'CMF'`) and Yahoo `CLP=X` into `fx_rates` as USD per CLP, backfilling from 2025-01-01.
 
 Local analytics also needs the ledger. `data/ledger-seed.sql` matches the production `transactions` table at the time it was exported:
 

@@ -28,7 +28,7 @@ export function RiskSection({ report }: { report: AnalyticsReport }) {
           <p className="mb-3 text-xs text-muted-foreground">
             {t("portfolio.analytics.cashExcluded")} {formatSignedPercent(risk.cashWeightOfPortfolio)}
           </p>
-          <div className="h-[280px] w-full">
+          <div className="w-full" style={{ height: Math.max(280, risk.contributions.length * 28) }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 layout="vertical"
@@ -50,8 +50,9 @@ export function RiskSection({ report }: { report: AnalyticsReport }) {
                 <YAxis
                   type="category"
                   dataKey="ticker"
-                  width={64}
-                  tick={<TickerAxisTick labelWidth={60} />}
+                  width={88}
+                  interval={0}
+                  tick={<TickerAxisTick labelWidth={84} />}
                   tickLine={false}
                   axisLine={false}
                 />

@@ -1,4 +1,5 @@
 import { computeHoldings, latestTradePriceByTicker, type Transaction } from "./holdings";
+import { isBciTicker } from "./analytics/listings";
 import { fetchDailyCloses, fetchQuote, resolveHoldingQuote } from "./quotes";
 
 export interface PortfolioHistoryPoint {
@@ -13,7 +14,8 @@ export interface MonthlyReturnPoint {
 }
 
 function buildTradePriceHistory(transactions: Transaction[]): PortfolioHistoryPoint[] {
-  const sortedTransactions = [...transactions].sort((left, right) => {
+  const stockTransactions = transactions.filter((transaction) => !isBciTicker(transaction.ticker));
+  const sortedTransactions = [...stockTransactions].sort((left, right) => {
     if (left.trade_date === right.trade_date) {
       return left.transaction_id - right.transaction_id;
     }
@@ -96,7 +98,9 @@ export async function buildPortfolioHistory(
   const firstDate = transactions[0].trade_date;
   const fromUnix = Math.floor(new Date(`${firstDate}T00:00:00Z`).getTime() / 1000);
   const toUnix = Math.floor(Date.now() / 1000);
-  const tickers = [...new Set(transactions.map((transaction) => transaction.ticker))];
+  const tickers = [...new Set(transactions.map((transaction) => transaction.ticker))].filter(
+    (ticker) => !isBciTicker(ticker),
+  );
 
   const dailyClosesByTicker: Record<string, Map<string, number>> = {};
   for (const ticker of tickers) {
@@ -117,7 +121,10 @@ export async function buildPortfolioHistory(
       continue;
     }
 
-    const holdings = computeHoldings(transactions, date);
+    const holdings = computeHoldings(
+      transactions.filter((transaction) => !isBciTicker(transaction.ticker)),
+      date,
+    );
     if (holdings.size === 0) {
       continue;
     }
@@ -152,11 +159,15 @@ export async function buildPortfolioHistory(
   const lastPoint = portfolioHistory[portfolioHistory.length - 1];
   if (!lastPoint || lastPoint.date !== today) {
     let liveValue = 0;
-    const holdings = computeHoldings(transactions);
-    const lastTradePriceByTicker = latestTradePriceByTicker(transactions);
+    const stockTransactions = transactions.filter((transaction) => !isBciTicker(transaction.ticker));
+    const holdings = computeHoldings(stockTransactions);
+    const lastTradePriceByTicker = latestTradePriceByTicker(stockTransactions);
     let liveCost = 0;
     for (const [ticker, holding] of holdings) {
       liveCost += holding.totalCost;
+      if (isBciTicker(ticker)) {
+        continue;
+      }
       const quote = await fetchQuote(ticker, env.FINNHUB_API_KEY);
       const resolvedQuote = resolveHoldingQuote(quote, lastTradePriceByTicker.get(ticker));
       liveValue += holding.shares * resolvedQuote.currentPrice;

@@ -124,6 +124,7 @@ export interface ExposureBlock {
   bondWeight: number;
   cashWeight: number;
   unattributedWeight: number;
+  bciSleeve?: { id: string; name: string; weight: number }[];
   snapshotCoverage: { fundTicker: string; asOf: string; source: string; coverage: number }[];
 }
 

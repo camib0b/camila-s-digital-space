@@ -84,13 +84,15 @@ const TickerDetailsPanel = () => {
   const weight = details.weightsByTicker[ticker] ?? "";
   const rows = details.exposure?.topExposures ?? [];
   const contributions = instrument.kind === "stock" ? stockContributions(instrument.isin, rows) : [];
-  const constituents = instrument.kind === "stock" ? [] : fundConstituents(ticker, rows);
+  const constituents = instrument.kind === "equity-fund" ? fundConstituents(ticker, rows) : [];
   const fields = [
     { label: t("portfolio.ticker.role"), value: t(ROLE_LABEL_KEY[instrument.role]) },
     { label: t("portfolio.ticker.type"), value: t(KIND_LABEL_KEY[instrument.kind]) },
     { label: t("portfolio.ticker.exchange"), value: instrument.exchange },
     { label: t("portfolio.ticker.issuer"), value: instrument.issuer },
-    { label: t("portfolio.ticker.isin"), value: instrument.isin },
+    instrument.run
+      ? { label: t("portfolio.ticker.run"), value: instrument.run }
+      : { label: t("portfolio.ticker.isin"), value: instrument.isin },
     instrument.tracks ? { label: t("portfolio.ticker.tracks"), value: instrument.tracks } : null,
     instrument.sectorKey ? { label: t("portfolio.ticker.sector"), value: t(instrument.sectorKey) } : null,
     showHoldingWeightInDetails && weight.length > 0

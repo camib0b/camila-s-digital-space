@@ -235,6 +235,28 @@ export function ExposureSection({ report }: { report: AnalyticsReport }) {
           },
         ]}
       />
+      {(exposure.bciSleeve ?? []).length > 0 ? (
+        <div className="mt-4">
+          <h3 className="mb-2 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+            {t("portfolio.analytics.bciSleeve")}
+          </h3>
+          <ul className="border border-border">
+            {(exposure.bciSleeve ?? []).map((sleeve) => (
+              <li
+                key={sleeve.id}
+                className="flex items-baseline justify-between gap-3 border-b border-border px-3 py-2 last:border-b-0"
+              >
+                <span className="min-w-0 break-words text-xs text-foreground">
+                  {sleeve.name.trim().length > 0 ? sleeve.name : sleeve.id}
+                </span>
+                <span className="shrink-0 font-mono text-xs tabular-nums text-foreground">
+                  {formatPercent(sleeve.weight)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       <dl className="mt-4 grid grid-cols-3 gap-px border border-border bg-border">
         {[
           [t("portfolio.analytics.bonds"), formatPercent(exposure.bondWeight)],
