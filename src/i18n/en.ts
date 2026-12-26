@@ -810,6 +810,101 @@ const en = {
       "No video detections were available, so fusion with a video detector is untested.",
     "evals.whistle.artifacts.perPcCsv": "per-pc-matches-2026-12-25.csv",
     "evals.whistle.artifacts.inventoryJson": "audio-inventory-2026-12-25.json",
+    "evals.whistle.v2.title": "Exploratory follow-up (v2 tuning pass on F10)",
+    "evals.whistle.v2.badge": "Exploratory — high overfit risk until validated",
+    "evals.whistle.v2.caveat":
+      "Every v2 number below is *exploratory* (tuned and scored on the same single match F10, n = 8 PCs — high overfit risk until pre-registered and validated on unseen matches with audio). These figures are an upper-bound description of what the levers can do on F10, not an estimate of performance on other matches. The v1 pre-registered verdict, metrics, SHA-256, spectrograms, and downloads above are unchanged.",
+    "evals.whistle.v2.intro":
+      "v1 recovered 1/8 PCs at the pre-registered primary setting. This follow-up inspects why the pair rule failed, then reports a locked candidate chosen after seeing F10.",
+    "evals.whistle.v2.hypothesis.title": "Exploratory hypothesis",
+    "evals.whistle.v2.hypothesis.body":
+      "*Hypothesis*: v1 failed mainly because the event list was polluted by short tonal blips and by a loud harmonic buzzer, so the *assumption* of no intermediate detected event rejected true award→restart pairs. Cleaning the event list, and widening the gap window for long setups and back-to-back PCs, should recover the missed PCs without a new pairing rule.",
+    "evals.whistle.v2.buzzer.title": "Harmonic buzzer discovery",
+    "evals.whistle.v2.buzzer.body":
+      "Inspection of the −2 s to 0 s burst before some PC starts showed it is not crowd noise or clipping (peak amplitude < 0.75). It is a ~2 s harmonic buzzer (1.6–1.7 kHz fundamental, median sideband contrast −3 to −0.5 dB), present on 5/8 PCs and on 7 non-PC moments, so it is not PC-specific. The real restart is a 3.7–4.2 kHz narrowband whistle with +9.5 to +25 dB sideband contrast.",
+    "evals.whistle.v2.buzzer.gate":
+      "A sideband-contrast gate (≥ 6 dB) drops the buzzer without losing true restart whistles. On PC #8 it moves w2 from the buzzer onset at 4810.20 s in v1 to the narrowband restart whistle at 4813.06 s.",
+    "evals.whistle.v2.spectrogram.title": "v1 → v2 frequency graphs",
+    "evals.whistle.v2.spectrogram.intro":
+      "Each graph stacks the v1 primary detector on top and the v2 locked candidate below. These plots are *exploratory*. On a narrow screen, scroll sideways to read the axes.",
+    "evals.whistle.v2.spectrogram.pc01.title": "PC #1 at 730.4 s: v1 miss recovered by the locked candidate",
+    "evals.whistle.v2.spectrogram.pc01.alt":
+      "Stacked frequency graphs of F10 PC 1 at 730 seconds. Top: v1 primary miss. Bottom: v2 locked candidate pair from 673.40 s to 729.16 s.",
+    "evals.whistle.v2.spectrogram.pc01.caption":
+      "Top: v1 primary miss. Bottom: v2 locked candidate hit, w1 673.40 s, w2 729.16 s, gap 55.76 s.",
+    "evals.whistle.v2.spectrogram.pc08.title": "PC #8 at 4812.1 s: buzzer rejected, restart whistle kept",
+    "evals.whistle.v2.spectrogram.pc08.alt":
+      "Stacked frequency graphs of F10 PC 8 at 4812 seconds. The v2 sideband-contrast gate drops the harmonic buzzer and moves w2 from 4810.20 s to 4813.06 s.",
+    "evals.whistle.v2.spectrogram.pc08.caption":
+      "The sideband-contrast gate drops the harmonic buzzer and moves w2 from the buzzer onset 4810.20 s in v1 to the narrowband restart whistle 4813.06 s.",
+    "evals.whistle.v2.comparison.title": "Locked candidate vs v1 primary and two-tier alternative",
+    "evals.whistle.v2.comparison.caption":
+      "F10, ±15 s unless noted. Every v2 row is *exploratory* (tuned and scored on the same single match F10, n = 8 PCs — high overfit risk until pre-registered and validated on unseen matches with audio).",
+    "evals.whistle.v2.comparison.system": "System",
+    "evals.whistle.v2.comparison.settings": "Settings",
+    "evals.whistle.v2.comparison.predictions": "Predictions",
+    "evals.whistle.v2.comparison.precision": "Precision",
+    "evals.whistle.v2.comparison.recall": "Recall",
+    "evals.whistle.v2.comparison.f1": "F1",
+    "evals.whistle.v2.comparison.medianError": "Median |w2 − GT|",
+    "evals.whistle.v2.comparison.runtime": "Runtime / match",
+    "evals.whistle.v2.comparison.cost": "Cost",
+    "evals.whistle.v2.comparison.v1": "v1 pre-registered primary",
+    "evals.whistle.v2.comparison.v1.settings":
+      "bf 0.30, dur ≥ 0.08 s, contrast off, v1 rule, 30–60 s",
+    "evals.whistle.v2.comparison.locked": "v2 locked candidate (exploratory)",
+    "evals.whistle.v2.comparison.locked.settings":
+      "dur ≥ 0.20 s, sideband contrast ≥ 6 dB, 20–75 s gap, v1 band_fraction 0.30 and any-intermediate rule",
+    "evals.whistle.v2.comparison.twoTier": "v2 two-tier ≥ 0.55 alternative (exploratory)",
+    "evals.whistle.v2.comparison.twoTier.settings":
+      "Same detector + two-tier ≥ 0.55, 20–75 s",
+    "evals.whistle.v2.comparison.toleranceNote":
+      "For the locked candidate, P / R / F1 are identical at ±5, ±10, ±15, and ±30 s. Median |w2 − GT| is 0.89 s. End-to-end runtime is ~34 s/match at $0 API cost.",
+    "evals.whistle.v2.pc.title": "Per-PC recovery and PCF alignment",
+    "evals.whistle.v2.pc.caption":
+      "All 8 PCs recover from 1/8 (v1 primary) to 8/8 (v2 locked candidate). Every v2 cell is *exploratory*. Club codes are the public carpeta.cl abbreviations PWC and COG.",
+    "evals.whistle.v2.pc.index": "PC",
+    "evals.whistle.v2.pc.start": "GT start (s)",
+    "evals.whistle.v2.pc.club": "Club",
+    "evals.whistle.v2.pc.v1": "v1",
+    "evals.whistle.v2.pc.v2": "v2 locked",
+    "evals.whistle.v2.pc.w1": "v2 w1 (s)",
+    "evals.whistle.v2.pc.w2": "v2 w2 (s)",
+    "evals.whistle.v2.pc.w2Error": "w2 − GT (s)",
+    "evals.whistle.v2.pc.gap": "Gap (s)",
+    "evals.whistle.v2.pc.pcf": "PCF start (s)",
+    "evals.whistle.v2.pc.w1Pcf": "w1 − PCF start (s)",
+    "evals.whistle.v2.pc.note": "Alignment note",
+    "evals.whistle.v2.pc.hit": "hit",
+    "evals.whistle.v2.pc.miss": "miss",
+    "evals.whistle.v2.pc.note.1": "No preceding PCF tag. Recovered miss: w1 673.40 s, w2 729.16 s.",
+    "evals.whistle.v2.pc.note.2": "w1 sits 6.984 s after PCF start, inside the PCF clip.",
+    "evals.whistle.v2.pc.note.3":
+      "Locked-candidate w1 is not the award whistle (39.340 s after PCF start). Two-tier ≥ 0.55 picks w1 at 1767.76 s (+4.7 s).",
+    "evals.whistle.v2.pc.note.4":
+      "Locked-candidate w1 stays at 2829.70 s; the award whistle at 2819.62 s is detected.",
+    "evals.whistle.v2.pc.note.5": "No preceding PCF tag. Back-to-back PC, gap 20.08 s after PC #4.",
+    "evals.whistle.v2.pc.note.6": "w1 sits 1.094 s after PCF start, inside the PCF clip.",
+    "evals.whistle.v2.pc.note.7":
+      "Locked-candidate w1 is not the award whistle (27.231 s after PCF start). Two-tier ≥ 0.55 picks w1 at 3458.67 s (+10.6 s).",
+    "evals.whistle.v2.pc.note.8":
+      "v1 already hit. v2 moves w2 from the buzzer onset 4810.20 s to the restart whistle 4813.06 s.",
+    "evals.whistle.v2.pcf.title": "PCF foul alignment",
+    "evals.whistle.v2.pcf.body":
+      "The F10 XML contains 6 PCF+ tags. Camila confirmed that PCF marks the PC-causing foul. PC #1 and PC #5 have no preceding PCF tag. Two-tier ≥ 0.55 anchors w1 closer to PCF on PC #3 and PC #7, with tighter w1–PCF alignment (5.84 s vs 11.04 s median |w1 − PCF start|, 4/6 vs 3/6 inside the PCF clip). Precision stays ~22% because 29/37 locked-candidate predictions are false positives, so this remains a candidate generator / secondary feature rather than a standalone detector.",
+    "evals.whistle.v2.limits.title": "v2 limitations",
+    "evals.whistle.v2.limits.overfit":
+      "Tuned and scored on the same 8 PCs of one match. Thresholds 0.20 s, 6 dB, and 20–75 s were chosen after seeing F10. Overfit risk is high until this candidate is pre-registered and validated on unseen matches with audio.",
+    "evals.whistle.v2.limits.audio":
+      "Only F10 has audio. F3, F4, F12, and F13 are video-only, so no held-out audio match is available yet.",
+    "evals.whistle.v2.limits.pcf":
+      "PCF timing uses the clip start, which is an annotation boundary, not necessarily the whistle instant.",
+    "evals.whistle.v2.limits.w1":
+      "w1 is not reliably the award whistle for the locked candidate (PC #3, #4, #7).",
+    "evals.whistle.v2.artifacts.heading": "Exploratory v2 downloads",
+    "evals.whistle.v2.artifacts.ablationCsv": "v2-ablation-summary-2026-12-26.csv (exploratory)",
+    "evals.whistle.v2.artifacts.perPcCsv": "v2-per-pc-2026-12-26.csv (exploratory)",
+    "evals.whistle.v2.artifacts.configJson": "v2-locked-candidate-config-2026-12-26.json (exploratory)",
 
     "evals.suite.clefPc.title": "Clef PC vision detection",
     "evals.suite.clefPc.date": "25 Dec 2026",

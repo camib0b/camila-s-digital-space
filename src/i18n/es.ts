@@ -812,6 +812,101 @@ const es: Record<TranslationKey, string> = {
       "No había detecciones de video, así que la fusión con un detector de video no está probada.",
     "evals.whistle.artifacts.perPcCsv": "per-pc-matches-2026-12-25.csv",
     "evals.whistle.artifacts.inventoryJson": "audio-inventory-2026-12-25.json",
+    "evals.whistle.v2.title": "Seguimiento exploratorio (ajuste v2 en F10)",
+    "evals.whistle.v2.badge": "Exploratorio — alto riesgo de sobreajuste hasta validar",
+    "evals.whistle.v2.caveat":
+      "Cada cifra v2 de abajo es *exploratoria* (ajustada y puntuada en el mismo único partido F10, n = 8 PC — alto riesgo de sobreajuste hasta pre-registrarla y validarla en partidos no vistos con audio). Estas cifras describen un techo de lo que las palancas pueden hacer en F10, no una estimación de rendimiento en otros partidos. El veredicto, las métricas, el SHA-256, los espectrogramas y las descargas pre-registradas de v1 más arriba no cambian.",
+    "evals.whistle.v2.intro":
+      "v1 recuperó 1/8 PC en el ajuste primario pre-registrado. Este seguimiento inspecciona por qué falló la regla de pares y luego informa un candidato bloqueado elegido después de ver F10.",
+    "evals.whistle.v2.hypothesis.title": "Hipótesis exploratoria",
+    "evals.whistle.v2.hypothesis.body":
+      "*Hipótesis*: v1 falló sobre todo porque la lista de eventos estaba contaminada por pitidos tonales cortos y por un zumbador armónico fuerte, así que el *supuesto* de ningún evento detectado intermedio rechazó pares verdaderos de cobro→reanudación. Limpiar la lista de eventos, y ampliar la ventana de hueco para preparaciones largas y PC seguidos, debería recuperar los PC perdidos sin una regla de pares nueva.",
+    "evals.whistle.v2.buzzer.title": "Hallazgo del zumbador armónico",
+    "evals.whistle.v2.buzzer.body":
+      "La inspección de la ráfaga de −2 s a 0 s antes de algunos inicios de PC mostró que no es ruido de público ni saturación (amplitud pico < 0.75). Es un zumbador armónico de ~2 s (fundamental 1.6–1.7 kHz, contraste mediano de bandas laterales −3 a −0.5 dB), presente en 5/8 PC y en 7 momentos que no son PC, así que no es específico del PC. La reanudación real es un silbato de banda estrecha de 3.7–4.2 kHz con contraste de bandas laterales de +9.5 a +25 dB.",
+    "evals.whistle.v2.buzzer.gate":
+      "Un filtro de contraste de bandas laterales (≥ 6 dB) descarta el zumbador sin perder silbatos verdaderos de reanudación. En el PC #8 mueve w2 desde el inicio del zumbador a los 4810.20 s en v1 hasta el silbato de reanudación de banda estrecha a los 4813.06 s.",
+    "evals.whistle.v2.spectrogram.title": "Gráficos de frecuencia v1 → v2",
+    "evals.whistle.v2.spectrogram.intro":
+      "Cada gráfico apila el detector primario v1 arriba y el candidato bloqueado v2 abajo. Estos gráficos son *exploratorios*. En una pantalla estrecha, desplaza de lado para leer los ejes.",
+    "evals.whistle.v2.spectrogram.pc01.title": "PC #1 a los 730.4 s: fallo v1 recuperado por el candidato bloqueado",
+    "evals.whistle.v2.spectrogram.pc01.alt":
+      "Gráficos de frecuencia apilados del PC 1 de F10 a los 730 segundos. Arriba: fallo del primario v1. Abajo: par del candidato bloqueado v2 de 673.40 s a 729.16 s.",
+    "evals.whistle.v2.spectrogram.pc01.caption":
+      "Arriba: fallo del primario v1. Abajo: acierto del candidato bloqueado v2, w1 673.40 s, w2 729.16 s, hueco 55.76 s.",
+    "evals.whistle.v2.spectrogram.pc08.title": "PC #8 a los 4812.1 s: zumbador descartado, silbato de reanudación conservado",
+    "evals.whistle.v2.spectrogram.pc08.alt":
+      "Gráficos de frecuencia apilados del PC 8 de F10 a los 4812 segundos. El filtro de contraste de bandas laterales v2 descarta el zumbador armónico y mueve w2 de 4810.20 s a 4813.06 s.",
+    "evals.whistle.v2.spectrogram.pc08.caption":
+      "El filtro de contraste de bandas laterales descarta el zumbador armónico y mueve w2 desde el inicio del zumbador 4810.20 s en v1 hasta el silbato de reanudación de banda estrecha 4813.06 s.",
+    "evals.whistle.v2.comparison.title": "Candidato bloqueado frente al primario v1 y la alternativa de dos niveles",
+    "evals.whistle.v2.comparison.caption":
+      "F10, ±15 s salvo que se indique. Cada fila v2 es *exploratoria* (ajustada y puntuada en el mismo único partido F10, n = 8 PC — alto riesgo de sobreajuste hasta pre-registrarla y validarla en partidos no vistos con audio).",
+    "evals.whistle.v2.comparison.system": "Sistema",
+    "evals.whistle.v2.comparison.settings": "Ajustes",
+    "evals.whistle.v2.comparison.predictions": "Predicciones",
+    "evals.whistle.v2.comparison.precision": "Precisión",
+    "evals.whistle.v2.comparison.recall": "Recall",
+    "evals.whistle.v2.comparison.f1": "F1",
+    "evals.whistle.v2.comparison.medianError": "Mediana |w2 − VT|",
+    "evals.whistle.v2.comparison.runtime": "Tiempo / partido",
+    "evals.whistle.v2.comparison.cost": "Costo",
+    "evals.whistle.v2.comparison.v1": "Primario pre-registrado v1",
+    "evals.whistle.v2.comparison.v1.settings":
+      "bf 0.30, dur ≥ 0.08 s, contraste apagado, regla v1, 30–60 s",
+    "evals.whistle.v2.comparison.locked": "Candidato bloqueado v2 (exploratorio)",
+    "evals.whistle.v2.comparison.locked.settings":
+      "dur ≥ 0.20 s, contraste de bandas laterales ≥ 6 dB, hueco 20–75 s, band_fraction 0.30 de v1 y regla de cualquier intermedio",
+    "evals.whistle.v2.comparison.twoTier": "Alternativa v2 de dos niveles ≥ 0.55 (exploratoria)",
+    "evals.whistle.v2.comparison.twoTier.settings":
+      "Mismo detector + dos niveles ≥ 0.55, 20–75 s",
+    "evals.whistle.v2.comparison.toleranceNote":
+      "Para el candidato bloqueado, P / R / F1 son idénticos a ±5, ±10, ±15 y ±30 s. La mediana |w2 − VT| es 0.89 s. El tiempo de punta a punta es ~34 s/partido con $0 de costo de API.",
+    "evals.whistle.v2.pc.title": "Recuperación por PC y alineación con PCF",
+    "evals.whistle.v2.pc.caption":
+      "Los 8 PC pasan de 1/8 (primario v1) a 8/8 (candidato bloqueado v2). Cada celda v2 es *exploratoria*. Los códigos de club son las abreviaturas públicas de carpeta.cl PWC y COG.",
+    "evals.whistle.v2.pc.index": "PC",
+    "evals.whistle.v2.pc.start": "Inicio VT (s)",
+    "evals.whistle.v2.pc.club": "Club",
+    "evals.whistle.v2.pc.v1": "v1",
+    "evals.whistle.v2.pc.v2": "v2 bloqueado",
+    "evals.whistle.v2.pc.w1": "v2 w1 (s)",
+    "evals.whistle.v2.pc.w2": "v2 w2 (s)",
+    "evals.whistle.v2.pc.w2Error": "w2 − VT (s)",
+    "evals.whistle.v2.pc.gap": "Hueco (s)",
+    "evals.whistle.v2.pc.pcf": "Inicio PCF (s)",
+    "evals.whistle.v2.pc.w1Pcf": "w1 − inicio PCF (s)",
+    "evals.whistle.v2.pc.note": "Nota de alineación",
+    "evals.whistle.v2.pc.hit": "acierto",
+    "evals.whistle.v2.pc.miss": "fallo",
+    "evals.whistle.v2.pc.note.1": "Sin marca PCF previa. Fallo recuperado: w1 673.40 s, w2 729.16 s.",
+    "evals.whistle.v2.pc.note.2": "w1 queda 6.984 s después del inicio PCF, dentro del clip PCF.",
+    "evals.whistle.v2.pc.note.3":
+      "El w1 del candidato bloqueado no es el silbato de cobro (39.340 s después del inicio PCF). Dos niveles ≥ 0.55 elige w1 a los 1767.76 s (+4.7 s).",
+    "evals.whistle.v2.pc.note.4":
+      "El w1 del candidato bloqueado se queda en 2829.70 s; el silbato de cobro a los 2819.62 s sí se detecta.",
+    "evals.whistle.v2.pc.note.5": "Sin marca PCF previa. PC seguido, hueco de 20.08 s después del PC #4.",
+    "evals.whistle.v2.pc.note.6": "w1 queda 1.094 s después del inicio PCF, dentro del clip PCF.",
+    "evals.whistle.v2.pc.note.7":
+      "El w1 del candidato bloqueado no es el silbato de cobro (27.231 s después del inicio PCF). Dos niveles ≥ 0.55 elige w1 a los 3458.67 s (+10.6 s).",
+    "evals.whistle.v2.pc.note.8":
+      "v1 ya acertaba. v2 mueve w2 desde el inicio del zumbador 4810.20 s hasta el silbato de reanudación 4813.06 s.",
+    "evals.whistle.v2.pcf.title": "Alineación con la falta PCF",
+    "evals.whistle.v2.pcf.body":
+      "El XML de F10 contiene 6 marcas PCF+. Camila confirmó que PCF marca la falta que causa el PC. El PC #1 y el PC #5 no tienen marca PCF previa. Dos niveles ≥ 0.55 ancla w1 más cerca de PCF en el PC #3 y el PC #7, con alineación w1–PCF más estrecha (5.84 s vs 11.04 s de mediana |w1 − inicio PCF|, 4/6 vs 3/6 dentro del clip PCF). La precisión se queda en ~22% porque 29/37 predicciones del candidato bloqueado son falsos positivos, así que esto sigue siendo un generador de candidatos / rasgo secundario y no un detector autónomo.",
+    "evals.whistle.v2.limits.title": "Limitaciones v2",
+    "evals.whistle.v2.limits.overfit":
+      "Ajustado y puntuado en los mismos 8 PC de un partido. Los umbrales 0.20 s, 6 dB y 20–75 s se eligieron después de ver F10. El riesgo de sobreajuste es alto hasta pre-registrar este candidato y validarlo en partidos no vistos con audio.",
+    "evals.whistle.v2.limits.audio":
+      "Solo F10 tiene audio. F3, F4, F12 y F13 son solo video, así que aún no hay un partido de audio retenido.",
+    "evals.whistle.v2.limits.pcf":
+      "El tiempo PCF usa el inicio del clip, que es un borde de anotación y no necesariamente el instante del silbato.",
+    "evals.whistle.v2.limits.w1":
+      "w1 no es de forma fiable el silbato de cobro para el candidato bloqueado (PC #3, #4, #7).",
+    "evals.whistle.v2.artifacts.heading": "Descargas exploratorias v2",
+    "evals.whistle.v2.artifacts.ablationCsv": "v2-ablation-summary-2026-12-26.csv (exploratorio)",
+    "evals.whistle.v2.artifacts.perPcCsv": "v2-per-pc-2026-12-26.csv (exploratorio)",
+    "evals.whistle.v2.artifacts.configJson": "v2-locked-candidate-config-2026-12-26.json (exploratorio)",
 
     "evals.suite.clefPc.title": "Detección visual de PC con Clef",
     "evals.suite.clefPc.date": "25 dic 2026",

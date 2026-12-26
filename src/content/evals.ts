@@ -664,6 +664,241 @@ export const pcDoubleWhistleArtifacts: EvalArtifact[] = [
   },
 ];
 
+export type EvalWhistleV2ComparisonRow = {
+  id: "v1-primary" | "v2-locked" | "v2-two-tier";
+  systemKey: TranslationKey;
+  settingsKey: TranslationKey;
+  predictions: string;
+  precision: string;
+  recall: string;
+  f1: string;
+  medianError: string;
+  runtime: string;
+  cost: string;
+  exploratory: boolean;
+};
+
+export type EvalWhistleV2PerPcRow = {
+  pcIndex: string;
+  startSeconds: string;
+  clubCode: "PWC" | "COG";
+  v1Result: "hit" | "miss";
+  v2Result: "hit" | "miss";
+  v2W1: string;
+  v2W2: string;
+  w2Error: string;
+  gap: string;
+  pcfStart: string;
+  w1MinusPcf: string;
+  noteKey: TranslationKey;
+};
+
+export type EvalWhistleV2Spectrogram = {
+  id: "pc01-recovery" | "pc08-buzzer";
+  src: string;
+  width: number;
+  height: number;
+  titleKey: TranslationKey;
+  altKey: TranslationKey;
+  captionKey: TranslationKey;
+};
+
+export const pcDoubleWhistleV2Comparison: EvalWhistleV2ComparisonRow[] = [
+  {
+    id: "v1-primary",
+    systemKey: "evals.whistle.v2.comparison.v1",
+    settingsKey: "evals.whistle.v2.comparison.v1.settings",
+    predictions: "13",
+    precision: "0.077",
+    recall: "0.125 (1/8)",
+    f1: "0.095",
+    medianError: "1.86 s",
+    runtime: "~18 s",
+    cost: "$0",
+    exploratory: false,
+  },
+  {
+    id: "v2-locked",
+    systemKey: "evals.whistle.v2.comparison.locked",
+    settingsKey: "evals.whistle.v2.comparison.locked.settings",
+    predictions: "37",
+    precision: "0.216 (21.6%)",
+    recall: "1.000 (8/8)",
+    f1: "0.356",
+    medianError: "0.89 s",
+    runtime: "~34 s",
+    cost: "$0",
+    exploratory: true,
+  },
+  {
+    id: "v2-two-tier",
+    systemKey: "evals.whistle.v2.comparison.twoTier",
+    settingsKey: "evals.whistle.v2.comparison.twoTier.settings",
+    predictions: "36",
+    precision: "0.222 (22.2%)",
+    recall: "1.000 (8/8)",
+    f1: "0.364",
+    medianError: "0.89 s",
+    runtime: "~34 s",
+    cost: "$0",
+    exploratory: true,
+  },
+];
+
+export const pcDoubleWhistleV2PerPc: EvalWhistleV2PerPcRow[] = [
+  {
+    pcIndex: "#1",
+    startSeconds: "730.413",
+    clubCode: "PWC",
+    v1Result: "miss",
+    v2Result: "hit",
+    v2W1: "673.40",
+    v2W2: "729.16",
+    w2Error: "−1.253",
+    gap: "55.76",
+    pcfStart: "—",
+    w1MinusPcf: "—",
+    noteKey: "evals.whistle.v2.pc.note.1",
+  },
+  {
+    pcIndex: "#2",
+    startSeconds: "1745.944",
+    clubCode: "PWC",
+    v1Result: "miss",
+    v2Result: "hit",
+    v2W1: "1692.02",
+    v2W2: "1744.54",
+    w2Error: "−1.404",
+    gap: "52.52",
+    pcfStart: "1685.036",
+    w1MinusPcf: "+6.984",
+    noteKey: "evals.whistle.v2.pc.note.2",
+  },
+  {
+    pcIndex: "#3",
+    startSeconds: "1828.443",
+    clubCode: "PWC",
+    v1Result: "miss",
+    v2Result: "hit",
+    v2W1: "1802.41",
+    v2W2: "1828.05",
+    w2Error: "−0.393",
+    gap: "25.64",
+    pcfStart: "1763.070",
+    w1MinusPcf: "+39.340",
+    noteKey: "evals.whistle.v2.pc.note.3",
+  },
+  {
+    pcIndex: "#4",
+    startSeconds: "2884.017",
+    clubCode: "PWC",
+    v1Result: "miss",
+    v2Result: "hit",
+    v2W1: "2829.70",
+    v2W2: "2883.25",
+    w2Error: "−0.767",
+    gap: "53.55",
+    pcfStart: "2814.595",
+    w1MinusPcf: "+15.105",
+    noteKey: "evals.whistle.v2.pc.note.4",
+  },
+  {
+    pcIndex: "#5",
+    startSeconds: "2912.151",
+    clubCode: "PWC",
+    v1Result: "miss",
+    v2Result: "hit",
+    v2W1: "2890.23",
+    v2W2: "2910.31",
+    w2Error: "−1.841",
+    gap: "20.08",
+    pcfStart: "—",
+    w1MinusPcf: "—",
+    noteKey: "evals.whistle.v2.pc.note.5",
+  },
+  {
+    pcIndex: "#6",
+    startSeconds: "3292.245",
+    clubCode: "COG",
+    v1Result: "miss",
+    v2Result: "hit",
+    v2W1: "3236.80",
+    v2W2: "3292.96",
+    w2Error: "+0.715",
+    gap: "56.16",
+    pcfStart: "3235.706",
+    w1MinusPcf: "+1.094",
+    noteKey: "evals.whistle.v2.pc.note.6",
+  },
+  {
+    pcIndex: "#7",
+    startSeconds: "3506.602",
+    clubCode: "PWC",
+    v1Result: "miss",
+    v2Result: "hit",
+    v2W1: "3475.31",
+    v2W2: "3506.18",
+    w2Error: "−0.422",
+    gap: "30.87",
+    pcfStart: "3448.079",
+    w1MinusPcf: "+27.231",
+    noteKey: "evals.whistle.v2.pc.note.7",
+  },
+  {
+    pcIndex: "#8",
+    startSeconds: "4812.056",
+    clubCode: "PWC",
+    v1Result: "hit",
+    v2Result: "hit",
+    v2W1: "4757.70",
+    v2W2: "4813.06",
+    w2Error: "+1.004",
+    gap: "55.36",
+    pcfStart: "4754.162",
+    w1MinusPcf: "+3.538",
+    noteKey: "evals.whistle.v2.pc.note.8",
+  },
+];
+
+export const pcDoubleWhistleV2Spectrograms: EvalWhistleV2Spectrogram[] = [
+  {
+    id: "pc01-recovery",
+    src: "/evals/pc-double-whistle-audio/F10_pc01_730s_v2.png",
+    width: 1280,
+    height: 560,
+    titleKey: "evals.whistle.v2.spectrogram.pc01.title",
+    altKey: "evals.whistle.v2.spectrogram.pc01.alt",
+    captionKey: "evals.whistle.v2.spectrogram.pc01.caption",
+  },
+  {
+    id: "pc08-buzzer",
+    src: "/evals/pc-double-whistle-audio/F10_pc08_4812s_v2.png",
+    width: 1280,
+    height: 560,
+    titleKey: "evals.whistle.v2.spectrogram.pc08.title",
+    altKey: "evals.whistle.v2.spectrogram.pc08.alt",
+    captionKey: "evals.whistle.v2.spectrogram.pc08.caption",
+  },
+];
+
+export const pcDoubleWhistleV2Artifacts: EvalArtifact[] = [
+  {
+    fileName: "v2-ablation-summary-2026-12-26.csv",
+    href: "/evals/pc-double-whistle-audio/v2-ablation-summary-2026-12-26.csv",
+    labelKey: "evals.whistle.v2.artifacts.ablationCsv",
+  },
+  {
+    fileName: "v2-per-pc-2026-12-26.csv",
+    href: "/evals/pc-double-whistle-audio/v2-per-pc-2026-12-26.csv",
+    labelKey: "evals.whistle.v2.artifacts.perPcCsv",
+  },
+  {
+    fileName: "v2-locked-candidate-config-2026-12-26.json",
+    href: "/evals/pc-double-whistle-audio/v2-locked-candidate-config-2026-12-26.json",
+    labelKey: "evals.whistle.v2.artifacts.configJson",
+  },
+];
+
 export type EvalClefComparisonRow = {
   id: "clef-flash-f4" | "clef-2-f4" | "clef-2-f16" | "gemini-decision-2";
   configKey: TranslationKey;
