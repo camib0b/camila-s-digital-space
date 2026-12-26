@@ -4,7 +4,7 @@ import en from "@/i18n/en";
 import es from "@/i18n/es";
 
 const PUBLISHED_DMG_URL =
-  "https://downloads.camilaescudero.cl/macos/arm64/AVA-0.1.1-arm64.dmg";
+  "https://downloads.camilaescudero.cl/macos/arm64/AVA-0.1.1-arm64.dmg?build=2";
 
 describe("AVA macOS download", () => {
   it("links to the notarized Apple Silicon disk image", () => {

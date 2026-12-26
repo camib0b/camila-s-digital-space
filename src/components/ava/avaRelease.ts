@@ -2,7 +2,7 @@
 export const AVA_RELEASE = {
   version: "0.1.1",
   size: "88 MB",
-  url: "https://downloads.camilaescudero.cl/macos/arm64/AVA-0.1.1-arm64.dmg",
+  url: "https://downloads.camilaescudero.cl/macos/arm64/AVA-0.1.1-arm64.dmg?build=2",
   filename: "AVA-0.1.1-arm64.dmg",
 } as const;
 
