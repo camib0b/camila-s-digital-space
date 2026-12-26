@@ -3,12 +3,19 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   AVA_GAME_METADATA_SLUG,
+  CLEF_PC_DETECTION_SLUG,
   PC_DOUBLE_WHISTLE_AUDIO_SLUG,
   avaGameMetadataArtifacts,
   avaGameMetadataComparison,
   avaGameMetadataHashes,
   avaGameMetadataPerItem,
   avaGameMetadataSensitivity,
+  clefPcArtifacts,
+  clefPcComparison,
+  clefPcHashes,
+  clefPcKeyframes,
+  clefPcPerMatch,
+  clefPcSensitivity,
   evalSuitePath,
   evalSuites,
   findEvalSuite,
@@ -24,6 +31,7 @@ import es from "@/i18n/es";
 
 const publicRoot = join(process.cwd(), "public/evals/ava-game-metadata");
 const whistlePublicRoot = join(process.cwd(), "public/evals/pc-double-whistle-audio");
+const clefPublicRoot = join(process.cwd(), "public/evals/clef-pc-detection");
 const sanitizationNeedles = [/\/workspace\//, /\/Users\//, /Downloads\//, /~\//];
 
 const bannedPhrases = [
@@ -48,15 +56,18 @@ function evalCopy(source: Record<string, string>): string {
 
 describe("evals content", () => {
   it("lists the live suites and keeps future suites appendable", () => {
-    expect(evalSuites).toHaveLength(2);
+    expect(evalSuites).toHaveLength(3);
     expect(evalSuites.map((suite) => suite.slug)).toEqual([
       AVA_GAME_METADATA_SLUG,
       PC_DOUBLE_WHISTLE_AUDIO_SLUG,
+      CLEF_PC_DETECTION_SLUG,
     ]);
     expect(evalSuitePath(AVA_GAME_METADATA_SLUG)).toBe("/evals/ava-game-metadata");
     expect(evalSuitePath(PC_DOUBLE_WHISTLE_AUDIO_SLUG)).toBe("/evals/pc-double-whistle-audio");
+    expect(evalSuitePath(CLEF_PC_DETECTION_SLUG)).toBe("/evals/clef-pc-detection");
     expect(findEvalSuite("ava-game-metadata")?.metricKeys).toContain("evals.suite.teamAccuracy");
     expect(findEvalSuite("pc-double-whistle-audio")?.verdict).toBe("conditional");
+    expect(findEvalSuite("clef-pc-detection")?.verdict).toBe("hold");
     expect(findEvalSuite("missing")).toBeUndefined();
   });
 
@@ -118,6 +129,17 @@ describe("evals content", () => {
     expect(es["evals.whistle.method.pcfNote"]).toContain("SPC sigue sin confirmar");
     expect(en["evals.whistle.spectrogram.title"]).toBe("Contrasting frequency graphs");
     expect(es["evals.whistle.spectrogram.title"]).toBe("Gráficos de frecuencia contrastantes");
+    expect(en["evals.clef.verdict.badge"]).toBe("Hold — not ship-ready at default p2 thresholds");
+    expect(es["evals.clef.verdict.badge"]).toBe(
+      "En espera — no listo para producción con los umbrales p2 por defecto",
+    );
+    expect(en["evals.clef.verdict"]).toContain("Neither clef-flash");
+    expect(es["evals.clef.verdict"]).toContain("Ni clef-flash");
+    expect(en["evals.clef.failure.flashFp.body"]).toContain("PC-causing foul");
+    expect(en["evals.clef.failure.flashFp.body"]).toContain("SPC remains unconfirmed");
+    expect(es["evals.clef.failure.flashFp.body"]).toContain("falta que causa el PC");
+    expect(en["evals.clef.keyframe.intro"]).toContain("blue turf");
+    expect(es["evals.clef.keyframe.intro"]).toContain("césped azul");
     expect(en["evals.model.typesafeJev116"]).toBe("TypeSafe AI (jev-1.16.0)");
     expect(en["evals.detail.verdict"]).toContain("Hold on upgrading AVA's metadata parser");
     expect(es["evals.detail.verdict"]).toContain("Postergar la actualización del parser de metadatos de AVA");
@@ -129,7 +151,7 @@ describe("evals content", () => {
     );
   });
 
-  it("does not claim later video suites or banned marketing language", () => {
+  it("does not use banned marketing language", () => {
     const english = evalCopy(en).toLowerCase();
     const spanish = evalCopy(es).toLowerCase();
     for (const phrase of bannedPhrases) {
@@ -250,5 +272,80 @@ describe("evals content", () => {
     expect(perPcCsv.trim().split("\n")).toHaveLength(9);
     expect(perPcCsv).toContain("4812.056");
     expect(perPcCsv).toContain("COG");
+  });
+
+  it("keeps the verified Clef PC metrics, hashes, and keyframes", () => {
+    expect(clefPcComparison.find((row) => row.id === "clef-flash-f4")?.f1).toBe("0.470");
+    expect(clefPcComparison.find((row) => row.id === "clef-flash-f4")?.counts).toBe("27 / 51 / 10");
+    expect(clefPcComparison.find((row) => row.id === "clef-2-f4")?.f1).toBe("0.431");
+    expect(clefPcComparison.find((row) => row.id === "clef-2-f4")?.counts).toBe("11 / 3 / 26");
+    expect(clefPcComparison.find((row) => row.id === "clef-2-f4")?.windowAuc).toBe("0.886");
+    expect(clefPcComparison.find((row) => row.id === "clef-flash-f4")?.windowAuc).toBe("0.816");
+    expect(clefPcComparison.find((row) => row.id === "clef-2-f16")?.ran).toBe(false);
+    expect(clefPcComparison.find((row) => row.id === "gemini-decision-2")?.ran).toBe(false);
+    expect(clefPcPerMatch.map((row) => row.match)).toEqual(["F3", "F4", "F10", "F12", "F13"]);
+    expect(clefPcPerMatch.find((row) => row.match === "F13")?.clef2PrecisionRecall).toBe("— / 0.000");
+    expect(clefPcSensitivity.map((row) => row.cut)).toEqual(["0.40", "0.45", "0.50", "0.60", "0.65", "0.75"]);
+    expect(clefPcSensitivity.find((row) => row.cut === "0.75")?.flashPrecisionRecallF1).toBe(
+      "0.686 / 0.649 / 0.667",
+    );
+    expect(clefPcSensitivity.find((row) => row.cut === "0.45")?.clef2PrecisionRecallF1).toBe(
+      "0.556 / 0.676 / 0.610",
+    );
+    expect(clefPcHashes.hypothesis).toBe(
+      "2174ae584d5f5059aaadb5ff65973dcfb0be84869bd9e56b182f779cd0286c6b",
+    );
+    expect(clefPcHashes.prompt).toBe("1ce6d34cf2b80e8864bc27a5687558e6859e301c3f70423223aa999855a4ee9a");
+    expect(clefPcKeyframes.map((item) => item.src)).toEqual([
+      "/evals/clef-pc-detection/S1_F3_t757.jpg",
+      "/evals/clef-pc-detection/S2_F4_t769.jpg",
+      "/evals/clef-pc-detection/S4_F10_t2885.jpg",
+      "/evals/clef-pc-detection/S6_F13_t551.jpg",
+      "/evals/clef-pc-detection/S7_F4_t3657.jpg",
+    ]);
+    expect(clefPcKeyframes.every((item) => item.width === 1024 && item.height === 576)).toBe(true);
+    expect(clefPcKeyframes.find((item) => item.id === "s7-f4")?.lookalikeFalsePositive).toBe(true);
+  });
+
+  it("publishes sanitized Clef PC artifacts", () => {
+    expect(clefPcArtifacts.map((artifact) => artifact.fileName)).toEqual([
+      "summary-2026-12-25.json",
+      "summary-2026-12-25.csv",
+      "per-match-metrics-2026-12-25.csv",
+      "per-pc-breakdown-2026-12-25.csv",
+      "detections-breakdown-2026-12-25.csv",
+      "threshold-sensitivity-exploratory-2026-12-25.csv",
+      "window-ranking-2026-12-25.csv",
+    ]);
+
+    for (const artifact of clefPcArtifacts) {
+      const contents = readFileSync(join(clefPublicRoot, artifact.fileName), "utf8");
+      for (const needle of sanitizationNeedles) {
+        expect(contents).not.toMatch(needle);
+      }
+    }
+
+    const summaryJson = readFileSync(join(clefPublicRoot, "summary-2026-12-25.json"), "utf8");
+    expect(summaryJson).toContain("2174ae584d5f5059aaadb5ff65973dcfb0be84869bd9e56b182f779cd0286c6b");
+    expect(summaryJson).toContain("0.4696");
+    expect(summaryJson).toContain("F13");
+    expect(summaryJson).toContain("PCF = PC-causing foul");
+
+    const perMatchCsv = readFileSync(join(clefPublicRoot, "per-match-metrics-2026-12-25.csv"), "utf8");
+    expect(perMatchCsv).toContain("clef-flash_f4,F3,12,16");
+    expect(perMatchCsv).toContain("clef-2_f4,F13,4,0");
+
+    const perPcCsv = readFileSync(join(clefPublicRoot, "per-pc-breakdown-2026-12-25.csv"), "utf8");
+    expect(perPcCsv).toContain("PWC");
+    expect(perPcCsv).toContain("UCB");
+    expect(perPcCsv).toContain("COG");
+    expect(perPcCsv).toContain("OGI");
+
+    for (const keyframe of clefPcKeyframes) {
+      const fileName = keyframe.src.split("/").pop();
+      expect(fileName).toBeTruthy();
+      const bytes = readFileSync(join(clefPublicRoot, fileName ?? ""));
+      expect(bytes.byteLength).toBeGreaterThan(1000);
+    }
   });
 });

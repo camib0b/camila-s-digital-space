@@ -810,6 +810,142 @@ const en = {
       "No video detections were available, so fusion with a video detector is untested.",
     "evals.whistle.artifacts.perPcCsv": "per-pc-matches-2026-12-25.csv",
     "evals.whistle.artifacts.inventoryJson": "audio-inventory-2026-12-25.json",
+
+    "evals.suite.clefPc.title": "Clef PC vision detection",
+    "evals.suite.clefPc.date": "25 Dec 2026",
+    "evals.suite.clefPc.sampleSize": "n = 5 matches / 37 PCs",
+    "evals.suite.clefPc.flashF1": "clef-flash F1 0.470",
+    "evals.suite.clefPc.clef2F1": "clef-2 F1 0.431",
+    "evals.suite.clefPc.runCost": "$4.04 total cost",
+    "evals.clef.document.title": "Clef PC vision detection · Camila Escudero",
+    "evals.clef.subtitle": "Pre-registered frame scoring for AVA penalty-corner detection",
+    "evals.clef.verdict.badge": "Hold — not ship-ready at default p2 thresholds",
+    "evals.clef.verdict":
+      "Decision: Hold — not ship-ready at default p2 thresholds. Neither clef-flash (P 0.346 / R 0.730 / F1 0.470, $0.110/match) nor clef-2 (P 0.786 / R 0.297 / F1 0.431, $0.693/match) reaches the 0.70/0.70 bar across 5 hand-tagged matches (37 PCs, 4,990 windows per model, 0 errors, $4.04 total).",
+    "evals.clef.scope":
+      "Default p2 thresholds: merge 0.5 / cut 0.6, scored at ±10 s. All 5 tagged matches are played on blue turf. Cost is tokens × list price.",
+    "evals.clef.comparison.caption":
+      "Pooled over 5 matches and 37 PCs at the default p2 thresholds (merge 0.5 / cut 0.6, ±10 s). Counts are TP / FP / FN. Latency is the median window time.",
+    "evals.clef.comparison.config": "Configuration",
+    "evals.clef.comparison.precision": "Precision",
+    "evals.clef.comparison.recall": "Recall",
+    "evals.clef.comparison.f1": "F1",
+    "evals.clef.comparison.counts": "TP / FP / FN",
+    "evals.clef.comparison.cost": "Cost / match",
+    "evals.clef.comparison.latency": "Median latency",
+    "evals.clef.comparison.auc": "Window AUC",
+    "evals.clef.comparison.errors": "Errors",
+    "evals.clef.comparison.flash": "clef-flash (4 frames)",
+    "evals.clef.comparison.clef2": "clef-2 (4 frames)",
+    "evals.clef.comparison.clef2Dense": "clef-2 (16 frames)",
+    "evals.clef.comparison.gemini": "gemini-decision-2",
+    "evals.clef.comparison.notRun": "not run (dense frames not on box / budget)",
+    "evals.clef.comparison.notReachable": "not reachable (HTTP 400 / not found on Cloudflare)",
+    "evals.clef.comparison.ranking":
+      "Window ranking: clef-2 separates PC windows better (AUC 0.886 vs 0.816), but its scores sit lower (median 0.34 on PC windows vs 0.61 for flash), so the 0.60 cut drops most real PCs (0/5 on night F4, 0/4 on F13).",
+    "evals.clef.keyframe.title": "Contrasting match keyframes",
+    "evals.clef.keyframe.intro":
+      "Five visually verified frames from the scored matches. All 5 tagged matches are played on blue turf. S6 only shows green turf on an adjacent pitch in the background. Goal positions: S1 bottom; S2, S4, S6, and S7 top.",
+    "evals.clef.keyframe.s1.title": "S1 · F3 at 757 s — both models TP",
+    "evals.clef.keyframe.s1.alt":
+      "Sunny high-overhead view of a penalty corner on blue turf, long hard shadows, goal at the bottom",
+    "evals.clef.keyframe.s1.caption":
+      "Sunny high-overhead angle, long hard shadows across blue turf, goal at the bottom (attacking downward). Both models TP.",
+    "evals.clef.keyframe.s2.title": "S2 · F4 at 769 s — flash TP, clef-2 FN",
+    "evals.clef.keyframe.s2.alt":
+      "Night penalty corner under floodlights on blue turf, closer zoom, goal at the top",
+    "evals.clef.keyframe.s2.caption":
+      "Night match under floodlights, closer zoom, dark surroundings, goal at the top (attacking upward). clef-flash TP, clef-2 FN (max window score 0.44).",
+    "evals.clef.keyframe.s4.title": "S4 · F10 at 2885 s — both models TP",
+    "evals.clef.keyframe.s4.alt":
+      "Low daytime penalty corner on blue turf with apartment towers and clubhouse roofs behind, goal toward the top",
+    "evals.clef.keyframe.s4.caption":
+      "Low daytime angle with Santiago apartment towers, trees, and clubhouse roofs filling the background, compressed perspective, goal toward the top. Both models TP.",
+    "evals.clef.keyframe.s6.title": "S6 · F13 at 551 s — flash TP, clef-2 FN",
+    "evals.clef.keyframe.s6.alt":
+      "Wide elevated daylight view of a penalty corner on blue turf, green neighboring pitch behind, goal at the top",
+    "evals.clef.keyframe.s6.caption":
+      "Wide elevated daylight view with a green neighboring pitch visible behind the blue playing turf, goal at the top. clef-flash TP, clef-2 FN (max window score 0.32).",
+    "evals.clef.keyframe.s7.title": "S7 · F4 at 3657 s — lookalike shootout FP",
+    "evals.clef.keyframe.s7.alt":
+      "Night penalty shootout on blue turf with one attacker and a goalkeeper, goal at the top",
+    "evals.clef.keyframe.s7.caption":
+      "Hard negative / lookalike false positive: night penalty shootout (1 attacker + goalkeeper, goal at the top) that both models flagged as a PC (clef-flash max 0.95, clef-2 max 0.64).",
+    "evals.clef.match.title": "Per-match results",
+    "evals.clef.match.caption":
+      "Default p2 thresholds, ±10 s. Counts are TP / FP / FN. Precision / recall. F13 clef-2 precision is undefined because that match produced 0 candidates.",
+    "evals.clef.match.match": "Match",
+    "evals.clef.match.gt": "GT PCs",
+    "evals.clef.match.flashCandidates": "flash candidates",
+    "evals.clef.match.flashCounts": "flash TP / FP / FN",
+    "evals.clef.match.flashPr": "flash P / R",
+    "evals.clef.match.clef2Candidates": "clef-2 candidates",
+    "evals.clef.match.clef2Counts": "clef-2 TP / FP / FN",
+    "evals.clef.match.clef2Pr": "clef-2 P / R",
+    "evals.clef.failure.title": "Error analysis and failure modes",
+    "evals.clef.failure.flashFn.title": "clef-flash misses: 10/10 swallowed by the 28 s merge gap",
+    "evals.clef.failure.flashFn.body":
+      "Every clef-flash miss was a consecutive PC swallowed by the 28 s merge gap. The model saw all 10 with window score ≥ 0.6; merging chained them into spans up to 360 s.",
+    "evals.clef.failure.clef2Fn.title": "clef-2 misses: 26 FN, including 0/5 on night F4 and 0/4 on F13",
+    "evals.clef.failure.clef2Fn.body":
+      "clef-2 FN (26): 13 with all windows < 0.5, 7 with windows ≥ 0.5 but segment max < 0.6, and 6 swallowed. Night F4: 0/5. F13: 0/4.",
+    "evals.clef.failure.flashFp.title": "clef-flash false positives: 51",
+    "evals.clef.failure.flashFp.body":
+      "clef-flash FP (51): 26 overlap a 16-yard free-hit tag, 11 overlap an SPC/PCF tag, 13 open play, 1 night shootout (F4, max 0.95). Camila confirmed PCF = PC-causing foul; SPC remains unconfirmed. XML overlap categories are approximate.",
+    "evals.clef.failure.clef2Fp.title": "clef-2 false positives: 3",
+    "evals.clef.failure.clef2Fp.body":
+      "clef-2 FP (3): the same F4 night shootout (max 0.64) plus two short F10 segments.",
+    "evals.clef.sensitivity.title": "Exploratory threshold sensitivity",
+    "evals.clef.sensitivity.caption":
+      "Post hoc / optimistic on the same 37 PCs. Cut threshold varied after seeing results; pooled ±10 s. These rows were not used to decide H1–H5.",
+    "evals.clef.sensitivity.cut": "Cut",
+    "evals.clef.sensitivity.flash": "clef-flash P / R / F1",
+    "evals.clef.sensitivity.clef2": "clef-2 P / R / F1",
+    "evals.clef.sensitivity.default": "default",
+    "evals.clef.sensitivity.best":
+      "Best exploratory F1 is clef-flash 0.667 at cut 0.75 and clef-2 0.610 at cut 0.45. Both stay below 0.70/0.70, and both need held-out validation.",
+    "evals.clef.method.preregistered":
+      "This suite was pre-registered before any scored call. The hypothesis hash, registration time, and p2 prompt hash are below.",
+    "evals.clef.method.hash.hypothesis": "Hypothesis SHA-256",
+    "evals.clef.method.hash.prompt": "Prompt p2 SHA-256",
+    "evals.clef.method.hash.pipeline": "Pipeline SHA-256",
+    "evals.clef.method.registeredAt": "Registered",
+    "evals.clef.method.registeredAtValue": "2026-12-25 23:08:34 UTC-3",
+    "evals.clef.method.h1":
+      "H1: clef-2 at 4 frames has higher F1 than clef-flash at 4 frames — failed. clef-2 F1 0.431 vs clef-flash 0.470.",
+    "evals.clef.method.h2":
+      "H2: clef-2 at 16 frames has recall ≥ clef-2 at 4 frames + 0.05 — not tested (dense frames not on the box; cost would exceed budget).",
+    "evals.clef.method.h3":
+      "H3: clef-2 at 16 frames has precision ≥ clef-2 at 4 frames — not tested (same reason).",
+    "evals.clef.method.h4":
+      "H4: clef-2 16-frame cost per match ≤ 4.5× the 4-frame cost — not tested.",
+    "evals.clef.method.h5":
+      "H5: at least one configuration reaches precision ≥ 0.70 and recall ≥ 0.70 at ±10 s — failed. clef-flash 0.346 / 0.730; clef-2 0.786 / 0.297.",
+    "evals.clef.method.process.set":
+      "Five hand-tagged matches: F3 (12 PC), F4 (5), F10 (8), F12 (8), F13 (4) = 37 PC. Coverage 5/5 matches, 37/37 PC, 4,990/4,990 windows without error per configuration.",
+    "evals.clef.method.process.windows":
+      "8 s windows, 4 s stride, 4 frames at 1024 px JPEG q4. Prompt p2, no match context. Merge 0.5, cut 0.6, merge gap 28 s.",
+    "evals.clef.method.process.tokens":
+      "14,443,318 input tokens per configuration (identical inputs), 0 output tokens.",
+    "evals.clef.method.process.match":
+      "A detection matches a GT PC when GT start_s is in [det.start − tol, det.end + tol]. Greedy one-to-one matching in time order; optimal one-to-one matching gave identical TP counts. Primary tolerance ±10 s.",
+    "evals.clef.method.resultsBody":
+      "H1 failed, H2–H4 not tested, H5 failed. At the unchanged p2 settings, neither model reaches the 0.70/0.70 bar.",
+    "evals.clef.limits.n":
+      "n = 5 matches / 37 PCs. All 5 tagged matches are played on blue turf. Per-match counts are small (4–12).",
+    "evals.clef.limits.f13":
+      "F13 was used for prompt tuning in October, so it is not fully held out.",
+    "evals.clef.limits.fp":
+      "FP XML overlap categories are approximate. Long merged spans make tag overlap a weak category label.",
+    "evals.clef.limits.cost":
+      "Cost is tokens × list price, not reconciled with billing.",
+    "evals.clef.limits.dense":
+      "The 16-frame dense sweep was not run.",
+    "evals.clef.artifacts.perMatchCsv": "per-match-metrics-2026-12-25.csv",
+    "evals.clef.artifacts.perPcCsv": "per-pc-breakdown-2026-12-25.csv",
+    "evals.clef.artifacts.detectionsCsv": "detections-breakdown-2026-12-25.csv",
+    "evals.clef.artifacts.sensitivityCsv": "threshold-sensitivity-exploratory-2026-12-25.csv",
+    "evals.clef.artifacts.windowRankingCsv": "window-ranking-2026-12-25.csv",
   } as const;
 
 export default en;

@@ -812,6 +812,142 @@ const es: Record<TranslationKey, string> = {
       "No había detecciones de video, así que la fusión con un detector de video no está probada.",
     "evals.whistle.artifacts.perPcCsv": "per-pc-matches-2026-12-25.csv",
     "evals.whistle.artifacts.inventoryJson": "audio-inventory-2026-12-25.json",
+
+    "evals.suite.clefPc.title": "Detección visual de PC con Clef",
+    "evals.suite.clefPc.date": "25 dic 2026",
+    "evals.suite.clefPc.sampleSize": "n = 5 partidos / 37 PC",
+    "evals.suite.clefPc.flashF1": "clef-flash F1 0.470",
+    "evals.suite.clefPc.clef2F1": "clef-2 F1 0.431",
+    "evals.suite.clefPc.runCost": "$4.04 de costo total",
+    "evals.clef.document.title": "Detección visual de PC con Clef · Camila Escudero",
+    "evals.clef.subtitle": "Puntuación de fotogramas pre-registrada para detectar penalty corners en AVA",
+    "evals.clef.verdict.badge": "En espera — no listo para producción con los umbrales p2 por defecto",
+    "evals.clef.verdict":
+      "Decisión: En espera — no listo para producción con los umbrales p2 por defecto. Ni clef-flash (P 0.346 / R 0.730 / F1 0.470, $0.110/partido) ni clef-2 (P 0.786 / R 0.297 / F1 0.431, $0.693/partido) alcanzan la barra 0.70/0.70 en 5 partidos etiquetados a mano (37 PC, 4.990 ventanas por modelo, 0 errores, $4.04 en total).",
+    "evals.clef.scope":
+      "Umbrales p2 por defecto: fusión 0.5 / corte 0.6, puntuado a ±10 s. Los 5 partidos etiquetados se juegan en césped azul. El costo es tokens × precio de lista.",
+    "evals.clef.comparison.caption":
+      "Agregado sobre 5 partidos y 37 PC con los umbrales p2 por defecto (fusión 0.5 / corte 0.6, ±10 s). Los conteos son TP / FP / FN. La latencia es el tiempo mediano por ventana.",
+    "evals.clef.comparison.config": "Configuración",
+    "evals.clef.comparison.precision": "Precisión",
+    "evals.clef.comparison.recall": "Recall",
+    "evals.clef.comparison.f1": "F1",
+    "evals.clef.comparison.counts": "TP / FP / FN",
+    "evals.clef.comparison.cost": "Costo / partido",
+    "evals.clef.comparison.latency": "Latencia mediana",
+    "evals.clef.comparison.auc": "AUC de ventana",
+    "evals.clef.comparison.errors": "Errores",
+    "evals.clef.comparison.flash": "clef-flash (4 fotogramas)",
+    "evals.clef.comparison.clef2": "clef-2 (4 fotogramas)",
+    "evals.clef.comparison.clef2Dense": "clef-2 (16 fotogramas)",
+    "evals.clef.comparison.gemini": "gemini-decision-2",
+    "evals.clef.comparison.notRun": "no corrido (fotogramas densos no estaban en la máquina / presupuesto)",
+    "evals.clef.comparison.notReachable": "no alcanzable (HTTP 400 / no encontrado en Cloudflare)",
+    "evals.clef.comparison.ranking":
+      "Ranking de ventanas: clef-2 separa mejor las ventanas de PC (AUC 0.886 vs 0.816), pero sus puntajes quedan más bajos (mediana 0.34 en ventanas de PC vs 0.61 de flash), así que el corte 0.60 descarta la mayoría de los PC reales (0/5 en el nocturno F4, 0/4 en F13).",
+    "evals.clef.keyframe.title": "Fotogramas contrastantes de partido",
+    "evals.clef.keyframe.intro":
+      "Cinco fotogramas verificados visualmente de los partidos puntuados. Los 5 partidos etiquetados se juegan en césped azul. S6 solo muestra césped verde en una cancha vecina al fondo. Posición del arco: S1 abajo; S2, S4, S6 y S7 arriba.",
+    "evals.clef.keyframe.s1.title": "S1 · F3 a los 757 s — ambos modelos TP",
+    "evals.clef.keyframe.s1.alt":
+      "Vista cenital soleada de un penalty corner en césped azul, sombras largas y duras, arco abajo",
+    "evals.clef.keyframe.s1.caption":
+      "Ángulo cenital soleado, sombras largas y duras sobre césped azul, arco abajo (ataque hacia abajo). Ambos modelos TP.",
+    "evals.clef.keyframe.s2.title": "S2 · F4 a los 769 s — flash TP, clef-2 FN",
+    "evals.clef.keyframe.s2.alt":
+      "Penalty corner nocturno bajo reflectores en césped azul, zoom más cercano, arco arriba",
+    "evals.clef.keyframe.s2.caption":
+      "Partido nocturno bajo reflectores, zoom más cercano, entorno oscuro, arco arriba (ataque hacia arriba). clef-flash TP, clef-2 FN (puntaje máximo de ventana 0.44).",
+    "evals.clef.keyframe.s4.title": "S4 · F10 a los 2885 s — ambos modelos TP",
+    "evals.clef.keyframe.s4.alt":
+      "Penalty corner diurno en ángulo bajo sobre césped azul, con torres y techos del club al fondo, arco hacia arriba",
+    "evals.clef.keyframe.s4.caption":
+      "Ángulo diurno bajo con torres de departamentos de Santiago, árboles y techos del club llenando el fondo, perspectiva comprimida, arco hacia arriba. Ambos modelos TP.",
+    "evals.clef.keyframe.s6.title": "S6 · F13 a los 551 s — flash TP, clef-2 FN",
+    "evals.clef.keyframe.s6.alt":
+      "Vista diurna elevada y amplia de un penalty corner en césped azul, cancha vecina verde al fondo, arco arriba",
+    "evals.clef.keyframe.s6.caption":
+      "Vista diurna elevada y amplia con una cancha vecina verde detrás del césped azul de juego, arco arriba. clef-flash TP, clef-2 FN (puntaje máximo de ventana 0.32).",
+    "evals.clef.keyframe.s7.title": "S7 · F4 a los 3657 s — FP de shootout parecido",
+    "evals.clef.keyframe.s7.alt":
+      "Shootout nocturno en césped azul con una atacante y la arquera, arco arriba",
+    "evals.clef.keyframe.s7.caption":
+      "Negativo difícil / falso positivo parecido: shootout nocturno (1 atacante + arquera, arco arriba) que ambos modelos marcaron como PC (clef-flash máx. 0.95, clef-2 máx. 0.64).",
+    "evals.clef.match.title": "Resultados por partido",
+    "evals.clef.match.caption":
+      "Umbrales p2 por defecto, ±10 s. Los conteos son TP / FP / FN. Precisión / recall. La precisión de clef-2 en F13 no está definida porque ese partido produjo 0 candidatos.",
+    "evals.clef.match.match": "Partido",
+    "evals.clef.match.gt": "PC de GT",
+    "evals.clef.match.flashCandidates": "candidatos flash",
+    "evals.clef.match.flashCounts": "flash TP / FP / FN",
+    "evals.clef.match.flashPr": "flash P / R",
+    "evals.clef.match.clef2Candidates": "candidatos clef-2",
+    "evals.clef.match.clef2Counts": "clef-2 TP / FP / FN",
+    "evals.clef.match.clef2Pr": "clef-2 P / R",
+    "evals.clef.failure.title": "Análisis de errores y modos de fallo",
+    "evals.clef.failure.flashFn.title": "Fallos de clef-flash: 10/10 tragados por el hueco de fusión de 28 s",
+    "evals.clef.failure.flashFn.body":
+      "Cada fallo de clef-flash fue un PC consecutivo tragado por el hueco de fusión de 28 s. El modelo vio los 10 con puntaje de ventana ≥ 0.6; la fusión los encadenó en tramos de hasta 360 s.",
+    "evals.clef.failure.clef2Fn.title": "Fallos de clef-2: 26 FN, incluidos 0/5 en el nocturno F4 y 0/4 en F13",
+    "evals.clef.failure.clef2Fn.body":
+      "FN de clef-2 (26): 13 con todas las ventanas < 0.5, 7 con ventanas ≥ 0.5 pero máximo del segmento < 0.6, y 6 tragados. F4 nocturno: 0/5. F13: 0/4.",
+    "evals.clef.failure.flashFp.title": "Falsos positivos de clef-flash: 51",
+    "evals.clef.failure.flashFp.body":
+      "FP de clef-flash (51): 26 se superponen con una marca de tiro libre de 16 yardas, 11 se superponen con una marca SPC/PCF, 13 de juego abierto, 1 shootout nocturno (F4, máx. 0.95). Camila confirmó que PCF = falta que causa el PC; SPC sigue sin confirmar. Las categorías por superposición XML son aproximadas.",
+    "evals.clef.failure.clef2Fp.title": "Falsos positivos de clef-2: 3",
+    "evals.clef.failure.clef2Fp.body":
+      "FP de clef-2 (3): el mismo shootout nocturno de F4 (máx. 0.64) más dos segmentos cortos de F10.",
+    "evals.clef.sensitivity.title": "Sensibilidad exploratoria de umbral",
+    "evals.clef.sensitivity.caption":
+      "Post hoc / optimista sobre los mismos 37 PC. El corte se varió después de ver resultados; agregado a ±10 s. Estas filas no se usaron para decidir H1–H5.",
+    "evals.clef.sensitivity.cut": "Corte",
+    "evals.clef.sensitivity.flash": "clef-flash P / R / F1",
+    "evals.clef.sensitivity.clef2": "clef-2 P / R / F1",
+    "evals.clef.sensitivity.default": "por defecto",
+    "evals.clef.sensitivity.best":
+      "El mejor F1 exploratorio es clef-flash 0.667 en corte 0.75 y clef-2 0.610 en corte 0.45. Ambos siguen bajo 0.70/0.70, y ambos requieren validación retenida.",
+    "evals.clef.method.preregistered":
+      "Esta suite se pre-registró antes de cualquier llamada puntuada. El hash de la hipótesis, la hora de registro y el hash del prompt p2 están abajo.",
+    "evals.clef.method.hash.hypothesis": "SHA-256 de la hipótesis",
+    "evals.clef.method.hash.prompt": "SHA-256 del prompt p2",
+    "evals.clef.method.hash.pipeline": "SHA-256 del pipeline",
+    "evals.clef.method.registeredAt": "Registrada",
+    "evals.clef.method.registeredAtValue": "2026-12-25 23:08:34 UTC-3",
+    "evals.clef.method.h1":
+      "H1: clef-2 a 4 fotogramas tiene F1 mayor que clef-flash a 4 fotogramas — fallida. F1 de clef-2 0.431 vs clef-flash 0.470.",
+    "evals.clef.method.h2":
+      "H2: clef-2 a 16 fotogramas tiene recall ≥ recall de clef-2 a 4 fotogramas + 0.05 — no probada (los fotogramas densos no estaban en la máquina; el costo superaría el presupuesto).",
+    "evals.clef.method.h3":
+      "H3: clef-2 a 16 fotogramas tiene precisión ≥ clef-2 a 4 fotogramas — no probada (misma razón).",
+    "evals.clef.method.h4":
+      "H4: el costo por partido de clef-2 a 16 fotogramas ≤ 4.5× el costo a 4 fotogramas — no probada.",
+    "evals.clef.method.h5":
+      "H5: al menos una configuración alcanza precisión ≥ 0.70 y recall ≥ 0.70 a ±10 s — fallida. clef-flash 0.346 / 0.730; clef-2 0.786 / 0.297.",
+    "evals.clef.method.process.set":
+      "Cinco partidos etiquetados a mano: F3 (12 PC), F4 (5), F10 (8), F12 (8), F13 (4) = 37 PC. Cobertura 5/5 partidos, 37/37 PC, 4.990/4.990 ventanas sin error por configuración.",
+    "evals.clef.method.process.windows":
+      "Ventanas de 8 s, paso de 4 s, 4 fotogramas a 1024 px JPEG q4. Prompt p2, sin contexto de partido. Fusión 0.5, corte 0.6, hueco de fusión 28 s.",
+    "evals.clef.method.process.tokens":
+      "14.443.318 tokens de entrada por configuración (entradas idénticas), 0 tokens de salida.",
+    "evals.clef.method.process.match":
+      "Una detección coincide con un PC de GT cuando el start_s de GT está en [det.start − tol, det.end + tol]. Emparejamiento greedy uno a uno en orden temporal; el emparejamiento óptimo uno a uno dio conteos de TP idénticos. Tolerancia primaria ±10 s.",
+    "evals.clef.method.resultsBody":
+      "H1 fallida, H2–H4 no probadas, H5 fallida. Con los umbrales p2 sin cambios, ningún modelo alcanza la barra 0.70/0.70.",
+    "evals.clef.limits.n":
+      "n = 5 partidos / 37 PC. Los 5 partidos etiquetados se juegan en césped azul. Los conteos por partido son pequeños (4–12).",
+    "evals.clef.limits.f13":
+      "F13 se usó para ajustar el prompt en octubre, así que no está completamente retenido.",
+    "evals.clef.limits.fp":
+      "Las categorías de FP por superposición XML son aproximadas. Los tramos fusionados largos hacen que la superposición de marcas sea una etiqueta débil.",
+    "evals.clef.limits.cost":
+      "El costo es tokens × precio de lista, no reconciliado con la facturación.",
+    "evals.clef.limits.dense":
+      "El barrido denso de 16 fotogramas no se corrió.",
+    "evals.clef.artifacts.perMatchCsv": "per-match-metrics-2026-12-25.csv",
+    "evals.clef.artifacts.perPcCsv": "per-pc-breakdown-2026-12-25.csv",
+    "evals.clef.artifacts.detectionsCsv": "detections-breakdown-2026-12-25.csv",
+    "evals.clef.artifacts.sensitivityCsv": "threshold-sensitivity-exploratory-2026-12-25.csv",
+    "evals.clef.artifacts.windowRankingCsv": "window-ranking-2026-12-25.csv",
   };
 
 export default es;
