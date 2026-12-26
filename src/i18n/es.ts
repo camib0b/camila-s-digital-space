@@ -694,17 +694,28 @@ const es: Record<TranslationKey, string> = {
       "Exploratorio (post hoc): fracción de banda más estricta ≥ 0.45, 30–60 s + silencio",
     "evals.whistle.comparison.exploratoryNote":
       "Post hoc. Requiere partidos retenidos con audio.",
-    "evals.whistle.spectrogram.title": "Espectrogramas contrastantes",
+    "evals.whistle.spectrogram.title": "Gráficos de frecuencia contrastantes",
     "evals.whistle.spectrogram.intro":
-      "Cada gráfico cubre 100 s antes hasta 20 s después del inicio de PC en la verdad de terreno. El verde marca el inicio etiquetado. Los triángulos marcan eventos tonales detectados. Las flechas marcan pares de doble silbato conservados.",
+      "Estos dos espectrogramas son los gráficos de frecuencia del único acierto del filtro primario y de un fallo típico. Cada gráfico cubre 100 s antes hasta 20 s después del inicio de PC en la verdad de terreno. En una pantalla estrecha, desplaza el gráfico de lado para leer los ejes de frecuencia y tiempo.",
+    "evals.whistle.spectrogram.legend.start":
+      "Línea verde: inicio de PC etiquetado.",
+    "evals.whistle.spectrogram.legend.detections":
+      "Triángulos: eventos tonales detectados. Marcas blancas: fracción de banda de al menos 0.9.",
+    "evals.whistle.spectrogram.legend.pairs":
+      "Flechas: pares de doble silbato conservados. El rojo es la ventana silenciosa de 30–60 s. El naranja es la ventana silenciosa de 20–75 s.",
+    "evals.whistle.spectrogram.panHint":
+      "Los gráficos se mantienen a un ancho legible. Abre la imagen a tamaño completo si quieres el gráfico nativo de 1280 × 480.",
+    "evals.whistle.spectrogram.openFull": "Abrir el gráfico de frecuencia a tamaño completo",
+    "evals.whistle.spectrogram.hit.title": "Acierto: PC de F10 a los 4812.1 s",
     "evals.whistle.spectrogram.hit.alt":
-      "Espectrograma del PC limpio de F10 a los 4812 s, con un hueco silencioso de 52.5 s y cero detecciones intermedias",
+      "Gráfico de frecuencia del PC limpio de F10 a los 4812 s, con un hueco silencioso de 52.5 s y cero detecciones intermedias",
     "evals.whistle.spectrogram.hit.caption":
-      "Acierto: PC de F10 a los 4812.1 s. Silbato de cobro a los 4757.7 s, hueco de preparación silencioso de 52.5 s, cero detecciones intermedias, silbato de reanudación a los 4810.2 s. Es el único acierto del filtro primario.",
+      "Silbato de cobro a los 4757.7 s, hueco de preparación silencioso de 52.5 s, cero detecciones intermedias, silbato de reanudación a los 4810.2 s. Es el único acierto del filtro primario.",
+    "evals.whistle.spectrogram.miss.title": "Fallo: PC de F10 a los 730.4 s",
     "evals.whistle.spectrogram.miss.alt":
-      "Espectrograma del PC de F10 a los 730 s, con el patrón de doble silbato visible y detecciones de ruido de preparación en el hueco",
+      "Gráfico de frecuencia del PC de F10 a los 730 s, con el patrón de doble silbato visible y detecciones de ruido de preparación en el hueco",
     "evals.whistle.spectrogram.miss.caption":
-      "Fallo: PC de F10 a los 730.4 s. El patrón de doble silbato está presente a la vista, pero la regla estricta de cero silbatos intermedios lo rechazó porque 7–10 detecciones tonales más débiles de ruido de preparación quedaron dentro del hueco.",
+      "El patrón de doble silbato está presente a la vista, pero la regla estricta de cero silbatos intermedios lo rechazó porque 7–10 detecciones tonales más débiles de ruido de preparación quedaron dentro del hueco.",
     "evals.whistle.pc.title": "Análisis de fallos por PC",
     "evals.whistle.pc.caption":
       "Ocho PC de verdad de terreno en F10. Los códigos de club son las abreviaturas públicas de carpeta.cl PWC y COG. Las columnas de pares muestran el tiempo del segundo silbato conservado más cercano.",
@@ -740,6 +751,9 @@ const es: Record<TranslationKey, string> = {
     "evals.whistle.failure.consecutive.title": "PC consecutivos a 28 s",
     "evals.whistle.failure.consecutive.body":
       "Los PC a los 2884 s y 2912 s están a 28 s, menos que el límite inferior de 30 s, así que un patrón atado a la reanudación anterior no cabe en la ventana de 30–60 s.",
+    "evals.whistle.failure.pcf.title": "Marcas confirmadas de la falta que causa el PC",
+    "evals.whistle.failure.pcf.body":
+      "Camila confirmó que PCF en el XML de F10 marca la falta que causa el PC. Las cinco marcas temporales PCF quedan entonces confirmadas como marcas de la falta de cobro: 1685.0 s (60.9 s antes del PC a los 1745.9 s), 2814.6 s (69.4 s antes del PC a los 2884.0 s), 3235.7 s (56.5 s antes del PC a los 3292.2 s), 3448.1 s (58.5 s antes del PC a los 3506.6 s) y 4754.2 s (57.9 s antes del PC a los 4812.1 s). Cada una coincide con una detección fuerte de silbato a los 1691.3, 2819.6, 3236.8, 3452.7 y 4757.7 s. Cuatro de las cinco caen 54–61 s antes del inicio de PC etiquetado. El significado de SPC en el mismo XML sigue sin confirmar. El puntaje sigue usando los tiempos start_s etiquetados.",
     "evals.whistle.method.preregistered":
       "Esta suite se pre-registró antes de calcular cualquier rasgo o detección. El hash del archivo de hipótesis y la hora de registro están abajo.",
     "evals.whistle.method.hash.hypothesis": "SHA-256 de la hipótesis",
@@ -767,6 +781,8 @@ const es: Record<TranslationKey, string> = {
     "evals.whistle.method.hash.sourceVideo": "SHA-256 del video fuente de F10",
     "evals.whistle.method.resultsBody":
       "H1 respaldada. H2 no respaldada en los ajustes primarios. H3 parcialmente respaldada solo en condiciones necesarias. La ventana de sensibilidad 20–75 s alcanzó recall 4/8 a ±15 s con precisión 10.3%. La fila exploratoria de fracción de banda ≥ 0.45 es post hoc.",
+    "evals.whistle.method.pcfNote":
+      "Después de la corrida pre-registrada, Camila confirmó que PCF marca la falta que causa el PC. Esas cinco marcas temporales son marcas confirmadas de la falta de cobro para la revisión de fallos. No se usaron como verdad de terreno para el puntaje. SPC sigue sin confirmar.",
     "evals.whistle.limits.n":
       "n = 1 partido / 8 PC, un solo montaje de grabación. No hay validación entre partidos hasta que existan más partidos etiquetados con audio.",
     "evals.whistle.limits.silent":

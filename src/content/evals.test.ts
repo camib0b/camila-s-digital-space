@@ -110,6 +110,14 @@ describe("evals content", () => {
     expect(en["evals.whistle.verdict"]).toContain("Only 1 of 5 hand-tagged matches");
     expect(es["evals.whistle.verdict"]).toContain("Solo 1 de 5 partidos etiquetados a mano");
     expect(en["evals.whistle.method.hash.hypothesis"]).toBe("Hypothesis SHA-256");
+    expect(en["evals.whistle.failure.pcf.body"]).toContain("PC-causing foul");
+    expect(en["evals.whistle.failure.pcf.body"]).toContain("4754.2 s");
+    expect(en["evals.whistle.failure.pcf.body"]).toContain("SPC");
+    expect(en["evals.whistle.failure.pcf.body"]).toContain("unconfirmed");
+    expect(es["evals.whistle.failure.pcf.body"]).toContain("falta que causa el PC");
+    expect(es["evals.whistle.method.pcfNote"]).toContain("SPC sigue sin confirmar");
+    expect(en["evals.whistle.spectrogram.title"]).toBe("Contrasting frequency graphs");
+    expect(es["evals.whistle.spectrogram.title"]).toBe("Gráficos de frecuencia contrastantes");
     expect(en["evals.model.typesafeJev116"]).toBe("TypeSafe AI (jev-1.16.0)");
     expect(en["evals.detail.verdict"]).toContain("Hold on upgrading AVA's metadata parser");
     expect(es["evals.detail.verdict"]).toContain("Postergar la actualización del parser de metadatos de AVA");
@@ -202,6 +210,10 @@ describe("evals content", () => {
     expect(pcDoubleWhistleSpectrograms.map((item) => item.src)).toEqual([
       "/evals/pc-double-whistle-audio/F10_pc08_4812s.png",
       "/evals/pc-double-whistle-audio/F10_pc01_730s.png",
+    ]);
+    expect(pcDoubleWhistleSpectrograms.map((item) => item.titleKey)).toEqual([
+      "evals.whistle.spectrogram.hit.title",
+      "evals.whistle.spectrogram.miss.title",
     ]);
     expect(pcDoubleWhistleSpectrograms.every((item) => item.width === 1280 && item.height === 480)).toBe(
       true,

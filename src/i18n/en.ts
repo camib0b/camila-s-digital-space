@@ -692,17 +692,28 @@ const en = {
       "Exploratory (post hoc): stricter band fraction ≥ 0.45, 30–60 s + quiet",
     "evals.whistle.comparison.exploratoryNote":
       "Post hoc. Needs held-out matches with audio.",
-    "evals.whistle.spectrogram.title": "Contrasting spectrograms",
+    "evals.whistle.spectrogram.title": "Contrasting frequency graphs",
     "evals.whistle.spectrogram.intro":
-      "Each plot covers 100 s before to 20 s after the ground-truth PC start. Green marks the tagged start. Triangles mark detected tonal events. Arrows mark kept double-whistle pairs.",
+      "These two spectrograms are the frequency graphs for the only primary-filter hit and a typical miss. Each plot covers 100 s before to 20 s after the ground-truth PC start. On a narrow screen, scroll the graph sideways to read the frequency and time axes.",
+    "evals.whistle.spectrogram.legend.start":
+      "Green line: tagged PC start.",
+    "evals.whistle.spectrogram.legend.detections":
+      "Triangles: detected tonal events. White ticks: band fraction at least 0.9.",
+    "evals.whistle.spectrogram.legend.pairs":
+      "Arrows: kept double-whistle pairs. Red is the 30–60 s quiet window. Orange is the 20–75 s quiet window.",
+    "evals.whistle.spectrogram.panHint":
+      "The graphs stay at a readable width. Open the full-size image if you want the native 1280 × 480 plot.",
+    "evals.whistle.spectrogram.openFull": "Open full-size frequency graph",
+    "evals.whistle.spectrogram.hit.title": "Hit: F10 PC at 4812.1 s",
     "evals.whistle.spectrogram.hit.alt":
-      "Spectrogram of the clean F10 PC at 4812 s, with a 52.5 s quiet gap and no intermediate detections",
+      "Frequency graph of the clean F10 PC at 4812 s, with a 52.5 s quiet gap and no intermediate detections",
     "evals.whistle.spectrogram.hit.caption":
-      "Hit: F10 PC at 4812.1 s. Award whistle at 4757.7 s, 52.5 s quiet setup gap, zero intermediate detections, restart whistle at 4810.2 s. This is the only primary-filter match.",
+      "Award whistle at 4757.7 s, 52.5 s quiet setup gap, zero intermediate detections, restart whistle at 4810.2 s. This is the only primary-filter match.",
+    "evals.whistle.spectrogram.miss.title": "Miss: F10 PC at 730.4 s",
     "evals.whistle.spectrogram.miss.alt":
-      "Spectrogram of the F10 PC at 730 s, with the double-whistle pattern visible and setup-noise detections in the gap",
+      "Frequency graph of the F10 PC at 730 s, with the double-whistle pattern visible and setup-noise detections in the gap",
     "evals.whistle.spectrogram.miss.caption":
-      "Miss: F10 PC at 730.4 s. The double-whistle pattern is visually present, but the strict zero-intermediate-whistle rule rejected it because 7–10 weaker tonal setup-noise detections sat inside the gap.",
+      "The double-whistle pattern is visually present, but the strict zero-intermediate-whistle rule rejected it because 7–10 weaker tonal setup-noise detections sat inside the gap.",
     "evals.whistle.pc.title": "Per-PC failure analysis",
     "evals.whistle.pc.caption":
       "Eight ground-truth PCs on F10. Club codes are the public carpeta.cl abbreviations PWC and COG. Pair columns show the nearest kept second-whistle time.",
@@ -738,6 +749,9 @@ const en = {
     "evals.whistle.failure.consecutive.title": "Consecutive PCs 28 s apart",
     "evals.whistle.failure.consecutive.body":
       "The PCs at 2884 s and 2912 s are 28 s apart, shorter than the 30 s lower bound, so a pattern tied to the previous restart cannot fit the 30–60 s window.",
+    "evals.whistle.failure.pcf.title": "Confirmed PC-causing foul markers",
+    "evals.whistle.failure.pcf.body":
+      "Camila confirmed that PCF in the F10 XML marks the PC-causing foul. The five PCF timestamps are therefore confirmed award-foul markers: 1685.0 s (60.9 s before the PC at 1745.9 s), 2814.6 s (69.4 s before the PC at 2884.0 s), 3235.7 s (56.5 s before the PC at 3292.2 s), 3448.1 s (58.5 s before the PC at 3506.6 s), and 4754.2 s (57.9 s before the PC at 4812.1 s). Each sits on top of a strong whistle detection at 1691.3, 2819.6, 3236.8, 3452.7, and 4757.7 s. Four of the five fall 54–61 s before the tagged PC start. The meaning of SPC in the same XML remains unconfirmed. Scoring still uses the tagged start_s times.",
     "evals.whistle.method.preregistered":
       "This suite was pre-registered before any features or detections were computed. The hypothesis file hash and registration time are below.",
     "evals.whistle.method.hash.hypothesis": "Hypothesis SHA-256",
@@ -765,6 +779,8 @@ const en = {
     "evals.whistle.method.hash.sourceVideo": "F10 source video SHA-256",
     "evals.whistle.method.resultsBody":
       "H1 supported. H2 not supported at primary settings. H3 partially supported on necessary conditions only. The 20–75 s sensitivity window reached recall 4/8 at ±15 s with precision 10.3%. The exploratory band-fraction ≥ 0.45 row is post hoc.",
+    "evals.whistle.method.pcfNote":
+      "After the pre-registered run, Camila confirmed that PCF marks the PC-causing foul. Those five timestamps are confirmed award-foul markers for the failure review. They were not used as ground truth for scoring. SPC remains unconfirmed.",
     "evals.whistle.limits.n":
       "n = 1 match / 8 PCs, one recording setup. No cross-match validation is possible until more tagged matches with audio exist.",
     "evals.whistle.limits.silent":

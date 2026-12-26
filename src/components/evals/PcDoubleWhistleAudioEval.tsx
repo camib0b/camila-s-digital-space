@@ -174,22 +174,45 @@ const PcDoubleWhistleAudioEval = ({ suite }: { suite: EvalSuiteSummary }) => {
           <SectionEyebrow as="h2" className="mb-4">
             {t("evals.whistle.spectrogram.title")}
           </SectionEyebrow>
-          <p className="mb-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mb-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             {t("evals.whistle.spectrogram.intro")}
           </p>
-          <div className="grid gap-6 md:grid-cols-2">
+          <ul className="mb-3 max-w-3xl space-y-1 text-sm leading-relaxed text-muted-foreground">
+            <li>{t("evals.whistle.spectrogram.legend.start")}</li>
+            <li>{t("evals.whistle.spectrogram.legend.detections")}</li>
+            <li>{t("evals.whistle.spectrogram.legend.pairs")}</li>
+          </ul>
+          <p className="mb-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            {t("evals.whistle.spectrogram.panHint")}
+          </p>
+          <div className="grid gap-8">
             {pcDoubleWhistleSpectrograms.map((spectrogram) => (
               <figure key={spectrogram.id} className="min-w-0 border border-muted-foreground bg-card">
-                <img
-                  src={spectrogram.src}
-                  alt={t(spectrogram.altKey)}
-                  width={spectrogram.width}
-                  height={spectrogram.height}
-                  className="h-auto w-full"
-                />
-                <figcaption className="px-4 py-3 text-sm leading-relaxed text-muted-foreground">
-                  {t(spectrogram.captionKey)}
+                <figcaption className="border-b border-border px-4 py-3">
+                  <h3 className="text-sm font-medium text-foreground">{t(spectrogram.titleKey)}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    {t(spectrogram.captionKey)}
+                  </p>
                 </figcaption>
+                <div className="overflow-x-auto">
+                  <img
+                    src={spectrogram.src}
+                    alt={t(spectrogram.altKey)}
+                    width={spectrogram.width}
+                    height={spectrogram.height}
+                    className="h-auto w-full min-w-[64rem] md:min-w-0"
+                  />
+                </div>
+                <p className="px-4 py-3">
+                  <a
+                    href={spectrogram.src}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={quietLinkClassName}
+                  >
+                    {t("evals.whistle.spectrogram.openFull")}
+                  </a>
+                </p>
               </figure>
             ))}
           </div>
@@ -250,6 +273,10 @@ const PcDoubleWhistleAudioEval = ({ suite }: { suite: EvalSuiteSummary }) => {
               </li>
             ))}
           </ol>
+          <div className="mt-8 min-w-0">
+            <h3 className="mb-1 text-sm font-medium text-foreground">{t("evals.whistle.failure.pcf.title")}</h3>
+            <p className="text-sm leading-relaxed text-muted-foreground">{t("evals.whistle.failure.pcf.body")}</p>
+          </div>
         </section>
 
         <section className="mb-12">
@@ -292,7 +319,8 @@ const PcDoubleWhistleAudioEval = ({ suite }: { suite: EvalSuiteSummary }) => {
           </div>
 
           <h3 className="mb-2 text-sm font-medium text-foreground">{t("evals.detail.method.results")}</h3>
-          <p className="text-sm leading-relaxed text-muted-foreground">{t("evals.whistle.method.resultsBody")}</p>
+          <p className="mb-3 text-sm leading-relaxed text-muted-foreground">{t("evals.whistle.method.resultsBody")}</p>
+          <p className="text-sm leading-relaxed text-muted-foreground">{t("evals.whistle.method.pcfNote")}</p>
         </section>
 
         <section className="mb-12">

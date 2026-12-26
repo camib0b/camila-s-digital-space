@@ -449,6 +449,7 @@ export type EvalWhistleSpectrogram = {
   src: string;
   width: number;
   height: number;
+  titleKey: TranslationKey;
   altKey: TranslationKey;
   captionKey: TranslationKey;
 };
@@ -601,6 +602,7 @@ export const pcDoubleWhistleSpectrograms: EvalWhistleSpectrogram[] = [
     src: "/evals/pc-double-whistle-audio/F10_pc08_4812s.png",
     width: 1280,
     height: 480,
+    titleKey: "evals.whistle.spectrogram.hit.title",
     altKey: "evals.whistle.spectrogram.hit.alt",
     captionKey: "evals.whistle.spectrogram.hit.caption",
   },
@@ -609,6 +611,7 @@ export const pcDoubleWhistleSpectrograms: EvalWhistleSpectrogram[] = [
     src: "/evals/pc-double-whistle-audio/F10_pc01_730s.png",
     width: 1280,
     height: 480,
+    titleKey: "evals.whistle.spectrogram.miss.title",
     altKey: "evals.whistle.spectrogram.miss.alt",
     captionKey: "evals.whistle.spectrogram.miss.caption",
   },
