@@ -1,15 +1,15 @@
-/* AVA landing motion. Curves are the shared vocabulary, not one-off beziers.
+/* AVA landing motion. Durations and easings come from src/lib/motion.ts via CSS variables.
    Reduced motion keeps a short opacity change and drops movement. */
 
-.ava-root {
-  --ease-out: var(--ease-out-strong);
-  --ease-in-out: var(--ease-in-out-strong);
-}
-
 .ava-cta,
-.ava-text-link {
-  /* Release snaps. The press duration is set on :active. */
-  transition: transform var(--duration-press) var(--ease-out);
+.ava-text-link,
+.ava-chrome-link,
+.ava-site-link {
+  transition:
+    transform var(--duration-press) var(--ease-out-strong),
+    background-color var(--duration-hover) var(--ease-hover),
+    color var(--duration-hover) var(--ease-hover),
+    border-bottom-color var(--duration-hover) var(--ease-hover);
 }
 
 .ava-cta:active,
@@ -27,8 +27,8 @@
   opacity: 1;
   transform: none;
   transition:
-    opacity var(--duration-base) var(--ease-out),
-    transform var(--duration-base) var(--ease-out);
+    opacity var(--duration-base) var(--ease-out-strong),
+    transform var(--duration-base) var(--ease-out-strong);
 
   @starting-style {
     opacity: 0;
@@ -36,15 +36,8 @@
   }
 }
 
-/* Product shots. The loading plate is .ava-shot-frame (flat --ava-bg, #070708)
-   inside the 1px .ava-shot hairline. No shimmer. The bitmap wipes once. */
 .ava-shot-image {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path var(--duration-hero) var(--ease-in-out);
-}
-
-.ava-shot-frame[data-visible="true"] .ava-shot-image {
-  clip-path: inset(0 0 0 0);
+  opacity: 1;
 }
 
 .ava-footer a {
@@ -60,14 +53,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ava-footer a,
-  .ava-footer a:active {
+  .ava-footer a:active,
+  .ava-cta,
+  .ava-text-link,
+  .ava-chrome-link,
+  .ava-site-link {
     transition: none;
     transform: none;
-  }
-
-  .ava-cta,
-  .ava-text-link {
-    transition: none;
   }
 
   .ava-cta:active,
@@ -77,50 +69,11 @@
 
   .ava-interest-status {
     transform: none;
-    transition: opacity var(--duration-base) var(--ease-out);
+    transition: opacity var(--duration-base) var(--ease-out-strong);
 
     @starting-style {
       opacity: 0;
       transform: none;
     }
   }
-
-  .ava-shot-image {
-    clip-path: none;
-    opacity: 0;
-    transition: opacity var(--duration-base) var(--ease-out);
-    transition-delay: var(--duration-instant);
-  }
-
-  .ava-shot-frame[data-visible="true"] .ava-shot-image {
-    opacity: 1;
-    clip-path: none;
-  }
-}
-
-/* Marker red for the presentation-shot overlay. --accent is neutral gray,
-   --accent-teal is teal, and --destructive is a danger red that darkens
-   in dark mode, so none of them is the ink. */
-.ava-telestration-shot {
-  --ava-telestration-marker: #e23a32;
-}
-
-.ava-telestration-overlay {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.ava-telestration-stroke,
-.ava-telestration-reveal {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.ava-telestration-stroke {
-  stroke: var(--ava-telestration-marker);
 }

@@ -1,15 +1,17 @@
 import { FormEvent, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const INTEREST_ENDPOINT = "/api/ava-interest";
+/** Existing AVA contact backend. Payload stays compatible with site-worker. */
+const CONTACT_ENDPOINT = "/api/ava-interest";
 const FIELD_CHARACTER_LIMIT = 200;
+const MESSAGE_CHARACTER_LIMIT = 1000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-type InterestFormStatus = "idle" | "submitting" | "success" | "error";
+type ContactFormStatus = "idle" | "submitting" | "success" | "error";
 
 const AvaInterestForm = () => {
   const { language, t } = useLanguage();
-  const [status, setStatus] = useState<InterestFormStatus>("idle");
+  const [status, setStatus] = useState<ContactFormStatus>("idle");
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -20,13 +22,14 @@ const AvaInterestForm = () => {
     const formData = new FormData(event.currentTarget);
     const name = String(formData.get("name") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim();
-    const organization = String(formData.get("org") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
     const honeypot = String(formData.get("company_website") ?? "");
     const fieldsFit =
       name.length > 0 &&
       name.length <= FIELD_CHARACTER_LIMIT &&
       email.length <= FIELD_CHARACTER_LIMIT &&
-      organization.length <= FIELD_CHARACTER_LIMIT &&
+      message.length > 0 &&
+      message.length <= MESSAGE_CHARACTER_LIMIT &&
       EMAIL_PATTERN.test(email);
 
     if (!fieldsFit) {
@@ -37,13 +40,14 @@ const AvaInterestForm = () => {
     setStatus("submitting");
 
     try {
-      const response = await fetch(INTEREST_ENDPOINT, {
+      const response = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           name,
           email,
-          org: organization,
+          org: name,
+          message,
           lang: language,
           company_website: honeypot,
         }),
@@ -71,21 +75,21 @@ const AvaInterestForm = () => {
           <input name="company_website" type="text" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <label htmlFor="ava-interest-name">
+      <label htmlFor="ava-contact-name">
         {t("ava.interest.name")}
         <input
-          id="ava-interest-name"
+          id="ava-contact-name"
           name="name"
           type="text"
-          autoComplete="name"
+          autoComplete="organization"
           maxLength={FIELD_CHARACTER_LIMIT}
           required
         />
       </label>
-      <label htmlFor="ava-interest-email">
+      <label htmlFor="ava-contact-email">
         {t("ava.interest.email")}
         <input
-          id="ava-interest-email"
+          id="ava-contact-email"
           name="email"
           type="email"
           autoComplete="email"
@@ -94,14 +98,14 @@ const AvaInterestForm = () => {
           required
         />
       </label>
-      <label htmlFor="ava-interest-org">
-        {t("ava.interest.org")}
-        <input
-          id="ava-interest-org"
-          name="org"
-          type="text"
-          autoComplete="organization"
-          maxLength={FIELD_CHARACTER_LIMIT}
+      <label htmlFor="ava-contact-message">
+        {t("ava.interest.message")}
+        <textarea
+          id="ava-contact-message"
+          name="message"
+          rows={5}
+          maxLength={MESSAGE_CHARACTER_LIMIT}
+          required
         />
       </label>
       {status === "error" ? (

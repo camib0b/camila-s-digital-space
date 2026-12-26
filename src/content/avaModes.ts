@@ -1,15 +1,9 @@
 import type { TranslationKey } from "@/i18n/types";
 
 /**
- * Modes rows on /ava. Each mode's `media` list is the screenshots for that row.
- *
- * To add a screenshot, add one line to that mode's `media` array:
- *   { src: "tagging", altKey: "ava.modes.tagging.alt" }
+ * Product screenshots on /ava.
  * `src` is the basename of files in src/assets/ava/: `tagging-640.avif`,
  * `tagging-640.webp`, and the same pair at 1280, 1920, and 2560.
- * `captionKey` is optional and prints under that image.
- * `width` and `height` are optional and default to the macOS window crop, 2972×1878.
- * A mode with no media shows the sample stat panel.
  */
 export interface AvaModeMediaItem {
   src: string;
@@ -17,14 +11,6 @@ export interface AvaModeMediaItem {
   captionKey?: TranslationKey;
   width?: number;
   height?: number;
-}
-
-export interface AvaMode {
-  id: string;
-  index: string;
-  titleKey: TranslationKey;
-  bodyKey: TranslationKey;
-  media: readonly AvaModeMediaItem[];
 }
 
 /** macOS window crop, including the #070708 gutter. */
@@ -90,31 +76,16 @@ export function resolveAvaModeMedia(item: AvaModeMediaItem): ResolvedAvaModeMedi
   };
 }
 
-export const AVA_MODES: readonly AvaMode[] = [
-  {
-    id: "tagging",
-    index: "01",
-    titleKey: "ava.modes.tagging.title",
-    bodyKey: "ava.modes.tagging.body",
-    media: [{ src: "tagging", altKey: "ava.modes.tagging.alt" }],
-  },
-  {
-    id: "analyzing",
-    index: "02",
-    titleKey: "ava.modes.analyzing.title",
-    bodyKey: "ava.modes.analyzing.body",
-    media: [],
-  },
-  {
-    id: "presentation",
-    index: "03",
-    titleKey: "ava.modes.presentation.title",
-    bodyKey: "ava.modes.presentation.body",
-    media: [{ src: "presentation", altKey: "ava.modes.presentation.alt" }],
-  },
-];
+export const AVA_TAGGING_SHOT: AvaModeMediaItem = {
+  src: "tagging",
+  altKey: "ava.modes.tagging.alt",
+};
 
-/** Burned-in clip in #como-funciona, after trim and the export bars. Not a mode. */
+export const AVA_PRESENTATION_SHOT: AvaModeMediaItem = {
+  src: "presentation",
+  altKey: "ava.modes.presentation.alt",
+};
+
 export const AVA_EXPORTED_CLIP: AvaModeMediaItem = {
   src: "export",
   altKey: "ava.export.clipAlt",
@@ -122,6 +93,6 @@ export const AVA_EXPORTED_CLIP: AvaModeMediaItem = {
   height: EXPORTED_CLIP_HEIGHT,
 };
 
-for (const item of [...AVA_MODES.flatMap((mode) => mode.media), AVA_EXPORTED_CLIP]) {
+for (const item of [AVA_TAGGING_SHOT, AVA_PRESENTATION_SHOT, AVA_EXPORTED_CLIP]) {
   resolveAvaModeMedia(item);
 }

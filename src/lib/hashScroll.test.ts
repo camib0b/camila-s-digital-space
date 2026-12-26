@@ -3,9 +3,9 @@ import { elementIdFromHash, scheduleScrollToHash, type HashScrollScheduler } fro
 
 describe("hash scroll", () => {
   it("uses the same form id after /ava redirects to /ava/", () => {
-    expect(elementIdFromHash("#ava-interest")).toBe("ava-interest");
-    expect(elementIdFromHash(new URL("https://camilaescudero.cl/ava#ava-interest").hash)).toBe("ava-interest");
-    expect(elementIdFromHash(new URL("https://camilaescudero.cl/ava/#ava-interest").hash)).toBe("ava-interest");
+    expect(elementIdFromHash("#ava-contact")).toBe("ava-contact");
+    expect(elementIdFromHash(new URL("https://camilaescudero.cl/ava#ava-contact").hash)).toBe("ava-contact");
+    expect(elementIdFromHash(new URL("https://camilaescudero.cl/ava/#ava-contact").hash)).toBe("ava-contact");
   });
 
   it("scrolls on the frame after the form is painted, including when the route renders late", () => {
@@ -35,12 +35,12 @@ describe("hash scroll", () => {
       },
     };
 
-    scheduleScrollToHash("#ava-interest", scheduler, () => {
+    scheduleScrollToHash("#ava-contact", scheduler, () => {
       settled += 1;
     });
     expect(scrolled).toEqual([]);
 
-    form = { id: "ava-interest" } as HTMLElement;
+    form = { id: "ava-contact" } as HTMLElement;
     onChange?.();
     expect(scrolled).toEqual([]);
     expect(frames).toHaveLength(1);
@@ -51,11 +51,11 @@ describe("hash scroll", () => {
   });
 
   it("does not scroll after the navigation is cancelled", () => {
-    const form = { id: "ava-interest" } as HTMLElement;
+    const form = { id: "ava-contact" } as HTMLElement;
     const frames: Array<() => void> = [];
     const scrolled: HTMLElement[] = [];
 
-    const cancel = scheduleScrollToHash("#ava-interest", {
+    const cancel = scheduleScrollToHash("#ava-contact", {
       getElementById: () => form,
       observe: () => () => {},
       requestFrame: (callback) => {

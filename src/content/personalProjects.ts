@@ -1,7 +1,7 @@
 import type { TranslationKey } from "@/i18n/types";
 
-/** Existing AVA interest form. Not a sized waitlist. */
-export const AVA_WAITLIST_HREF = "/ava#ava-interest";
+/** Existing AVA contact form. Not a sized waitlist. */
+export const AVA_WAITLIST_HREF = "/ava#ava-contact";
 export const AVA_EVALS_HREF = "/evals";
 
 export type PersonalProjectDestinationKey =
