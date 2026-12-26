@@ -29,6 +29,7 @@ function setMetaDescription(content: string): string | null {
 const Ava = () => {
   const { t } = useLanguage();
   const downloadUrl = resolveAvaMacosDownloadUrl(import.meta.env.VITE_AVA_DMG_URL);
+  const downloadInstallCopy = t("ava.download.install");
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -90,7 +91,7 @@ const Ava = () => {
                 {t("ava.cta.download")}
               </a>
               <div className="ava-download-meta" id="ava-macos-download-meta">
-                <p>{t("ava.download.install")}</p>
+                {downloadInstallCopy ? <p>{downloadInstallCopy}</p> : null}
                 <p>
                   {t("ava.download.windows")}{" "}
                   <a className="ava-inline-link" href="#ava-contact">

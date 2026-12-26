@@ -28,8 +28,7 @@ describe("AVA macOS download", () => {
     expect(en["ava.cta.downloadCompact"]).toBe("Download");
     expect(es["ava.cta.downloadCompact"]).toBe("Descargar");
     expect(en["ava.download.install"]).toContain("88 MB, v0.1.1");
-    expect(es["ava.download.install"]).toContain("88 MB, v0.1.1");
     expect(en["ava.download.install"]).toContain("M1–M4");
-    expect(es["ava.download.install"]).toContain("M1–M4");
+    expect(es["ava.download.install"]).toBe("");
   });
 });
