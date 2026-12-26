@@ -1,4 +1,4 @@
-import { resolveAvaMacosDownloadUrl } from "@/content/ava";
+import { resolveAvaMacosDownloadUrl } from "@/components/ava/avaRelease";
 
 export interface AvaCheckoutConfig {
   priceClp: number;

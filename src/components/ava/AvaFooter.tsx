@@ -11,8 +11,8 @@ const AvaFooter = () => {
         {t("ava.footer.line")}
       </p>
       <nav className="ava-footer-nav" aria-labelledby="ava-footer-name">
-        <a href="#ava-interest">{t("ava.cta.access")}</a>
         <a href="#como-funciona">{t("ava.cta.how")}</a>
+        <a href="#ava-contact">{t("ava.cta.contact")}</a>
         <a href={CARPETA_CL_URL} target="_blank" rel="noopener noreferrer">
           {CARPETA_CL_LABEL}
         </a>

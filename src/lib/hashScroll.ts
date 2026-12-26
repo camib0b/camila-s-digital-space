@@ -10,7 +10,7 @@ export interface HashScrollScheduler {
   scrollTo: (element: HTMLElement) => void;
 }
 
-/** Fragment id for `/ava#ava-interest` and the trailing-slash form `/ava/#ava-interest`. */
+/** Fragment id for `/ava#ava-contact` and the trailing-slash form `/ava/#ava-contact`. */
 export function elementIdFromHash(hash: string): string {
   if (!hash.startsWith("#") || hash.length < 2) {
     return "";
@@ -24,7 +24,7 @@ export function elementIdFromHash(hash: string): string {
 
 /**
  * Scrolls to the fragment after the target has been painted.
- * A lazy route and the `/ava` → `/ava/` redirect both insert `#ava-interest`
+ * A lazy route and the `/ava` → `/ava/` redirect both insert `#ava-contact`
  * after the first layout pass, so one animation frame is not enough.
  * The returned function cancels a pending scroll and does not settle.
  */

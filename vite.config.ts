@@ -142,6 +142,67 @@ function stripGoogleFontImport(source: string): string {
   return source.replace(/@import\s*(?:url\()?["']https:\/\/fonts\.googleapis\.com[^"']+["']\)?;?/g, "");
 }
 
+const AVA_ROUTE_META = {
+  title: "AVA · análisis de video de hockey",
+  description:
+    "Del video del partido a la charla con el equipo. AVA es una app para Mac para entrenadoras y entrenadores de hockey.",
+  url: "https://camilaescudero.cl/ava/",
+  image: "https://camilaescudero.cl/ava/og.webp",
+} as const;
+
+function replaceHtmlTag(html: string, pattern: RegExp, replacement: string): string {
+  if (!pattern.test(html)) {
+    return html.replace("</head>", `  ${replacement}\n</head>`);
+  }
+  return html.replace(pattern, replacement);
+}
+
+function applyAvaRouteMeta(html: string): string {
+  const { title, description, url, image } = AVA_ROUTE_META;
+  let next = html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
+  next = replaceHtmlTag(
+    next,
+    /<meta name="description" content="[^"]*"\s*\/?>/,
+    `<meta name="description" content="${description}">`,
+  );
+  next = replaceHtmlTag(
+    next,
+    /<meta property="og:title" content="[^"]*"\s*\/?>/,
+    `<meta property="og:title" content="${title}">`,
+  );
+  next = replaceHtmlTag(
+    next,
+    /<meta property="og:description" content="[^"]*"\s*\/?>/,
+    `<meta property="og:description" content="${description}">`,
+  );
+  next = replaceHtmlTag(
+    next,
+    /<meta property="og:url" content="[^"]*"\s*\/?>/,
+    `<meta property="og:url" content="${url}">`,
+  );
+  next = replaceHtmlTag(
+    next,
+    /<meta property="og:image" content="[^"]*"\s*\/?>/,
+    `<meta property="og:image" content="${image}">`,
+  );
+  next = replaceHtmlTag(
+    next,
+    /<meta name="twitter:title" content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:title" content="${title}">`,
+  );
+  next = replaceHtmlTag(
+    next,
+    /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:description" content="${description}">`,
+  );
+  next = replaceHtmlTag(
+    next,
+    /<meta name="twitter:image" content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:image" content="${image}">`,
+  );
+  return next;
+}
+
 function copySpaShellToFolderRoutes(): Plugin {
   return {
     name: "copy-spa-shell-to-folder-routes",
@@ -164,7 +225,7 @@ function copySpaShellToFolderRoutes(): Plugin {
         this.emitFile({
           type: "asset",
           fileName: `${route}/index.html`,
-          source: withPreloads,
+          source: route === "ava" ? applyAvaRouteMeta(withPreloads) : withPreloads,
         });
       }
     },

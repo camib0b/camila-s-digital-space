@@ -23,6 +23,7 @@ const JOIN_PATHS: ReadonlySet<string> = new Set(["stream", "memory"]);
 const JOIN_OUTCOMES: ReadonlySet<string> = new Set(["success", "error", "cancelled"]);
 const ERROR_CODE_PATTERN = /^[a-z0-9-]{1,32}$/;
 const FIELD_CHARACTER_LIMIT = 200;
+const MESSAGE_CHARACTER_LIMIT = 1000;
 const USER_AGENT_CHARACTER_LIMIT = 300;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ALERT_FROM = "ava@camilaescudero.cl";
@@ -346,6 +347,7 @@ async function saveInterestSignup(
   const name = readTrimmedString(body.name);
   const email = readTrimmedString(body.email);
   const organization = body.org === undefined || body.org === null ? "" : readTrimmedString(body.org);
+  const message = body.message === undefined || body.message === null ? "" : readTrimmedString(body.message);
   const language = readTrimmedString(body.lang);
 
   if (!name || !isWithinLimit(name)) {
@@ -356,6 +358,9 @@ async function saveInterestSignup(
   }
   if (organization === null || !isWithinLimit(organization)) {
     return jsonResponse({ ok: false, error: "invalid_org" }, 400);
+  }
+  if (message === null || message.length > MESSAGE_CHARACTER_LIMIT) {
+    return jsonResponse({ ok: false, error: "invalid_message" }, 400);
   }
 
   const storedLanguage = language === "en" || language === "es" ? language : null;
@@ -383,6 +388,7 @@ async function saveInterestSignup(
         name,
         email,
         organization,
+        message,
         language: storedLanguage,
         timestamp,
       }),
@@ -400,6 +406,7 @@ async function sendSignupAlert(
     name: string;
     email: string;
     organization: string;
+    message: string;
     language: string | null;
     timestamp: string;
   },
@@ -428,6 +435,7 @@ function buildAlertMime(
     name: string;
     email: string;
     organization: string;
+    message: string;
     language: string | null;
     timestamp: string;
   },
@@ -436,7 +444,7 @@ function buildAlertMime(
   return [
     `From: AVA <${ALERT_FROM}>`,
     `To: ${recipient}`,
-    "Subject: AVA interest signup",
+    "Subject: AVA contact",
     "MIME-Version: 1.0",
     "Content-Type: text/plain; charset=utf-8",
     "Content-Transfer-Encoding: 8bit",
@@ -444,6 +452,7 @@ function buildAlertMime(
     `Name: ${signup.name}`,
     `Email: ${signup.email}`,
     `Club / institution / country: ${signup.organization}`,
+    `Message: ${signup.message}`,
     `Language: ${signup.language ?? ""}`,
     `Timestamp: ${signup.timestamp}`,
   ].join("\r\n");
