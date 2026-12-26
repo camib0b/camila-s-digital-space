@@ -9,7 +9,7 @@ import path from "path";
  * Copy the SPA shell into `dist/<route>/index.html` so `/ava/` and `/concat/`
  * are folder indexes without changing global `html_handling`.
  */
-const SPA_FOLDER_ROUTES = ["ava", "concat"] as const;
+const SPA_FOLDER_ROUTES = ["ava", "concat", "evals", "evals/ava-game-metadata"] as const;
 
 const ROUTE_BY_PAGE_FILE: Record<string, string> = {
   "Home.tsx": "/",
@@ -17,6 +17,8 @@ const ROUTE_BY_PAGE_FILE: Record<string, string> = {
   "Ava.tsx": "/ava",
   "Capital.tsx": "/capital",
   "Concat.tsx": "/concat",
+  "Evals.tsx": "/evals",
+  "EvalDetail.tsx": "/evals/ava-game-metadata",
   "NotFound.tsx": "*",
 };
 
@@ -40,6 +42,8 @@ const ROUTE_BY_CHUNK_NAME: Record<string, string> = {
   Ava: "/ava",
   Capital: "/capital",
   Concat: "/concat",
+  Evals: "/evals",
+  EvalDetail: "/evals/ava-game-metadata",
   NotFound: "*",
 };
 
@@ -52,7 +56,7 @@ const ROUTE_PRELOAD_RUNTIME = `(function(){
   if(!node||!node.textContent)return;
   var routes=JSON.parse(node.textContent);
   var path=location.pathname.replace(/\\/+$/,"")||"/";
-  var entry=routes[path]||routes["*"];
+  var entry=routes[path]||(path.indexOf("/evals/")===0?routes["/evals/ava-game-metadata"]:null)||routes["*"];
   if(!entry)return;
   var head=document.head;
   (entry.styles||[]).forEach(function(href){

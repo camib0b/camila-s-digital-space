@@ -12,6 +12,8 @@ const CV = lazy(() => import("./pages/CV"));
 const Ava = lazy(() => import("./pages/Ava"));
 const Capital = lazy(() => import("./pages/Capital"));
 const Concat = lazy(() => import("./pages/Concat"));
+const Evals = lazy(() => import("./pages/Evals"));
+const EvalDetail = lazy(() => import("./pages/EvalDetail"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -52,6 +54,10 @@ const App = () => (
                 <Route path="/capital" element={<Capital />} />
                 <Route path="/concat" element={<Concat />} />
                 <Route path="/concat/" element={<Concat />} />
+                <Route path="/evals" element={<Evals />} />
+                <Route path="/evals/" element={<Evals />} />
+                <Route path="/evals/:slug" element={<EvalDetail />} />
+                <Route path="/evals/:slug/" element={<EvalDetail />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

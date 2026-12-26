@@ -158,6 +158,16 @@ const ProjectList = ({ projects, startingNumber = 1 }: ProjectListProps) => {
                 </Link>
               </p>
             ) : null}
+            {project.secondaryLink ? (
+              <p className={`${narrativeLineClassName} mt-1`}>
+                <Link
+                  to={project.secondaryLink.href}
+                  className="inline-flex min-h-11 cursor-pointer items-center text-foreground link-underline focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                >
+                  {t(project.secondaryLink.labelKey)}
+                </Link>
+              </p>
+            ) : null}
           </li>
         );
       })}
