@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import AvaFooter from "@/components/ava/AvaFooter";
 import AvaInterestForm from "@/components/ava/AvaInterestForm";
+import AvaPricing from "@/components/ava/AvaPricing";
 import AvaVoiceAssistant from "@/components/ava/AvaVoiceAssistant";
 import AvaShot from "@/components/ava/AvaShot";
 import AvaStage from "@/components/ava/AvaStage";
@@ -60,6 +61,9 @@ const Ava = () => {
           <a className="ava-chrome-link" href="#como-funciona">
             {t("ava.cta.how")}
           </a>
+          <a className="ava-chrome-link" href="#ava-pricing">
+            {t("ava.cta.pricing")}
+          </a>
           <a className="ava-chrome-link" href="#ava-contact">
             {t("ava.cta.contact")}
           </a>
@@ -81,15 +85,21 @@ const Ava = () => {
           <div className="ava-hero-copy">
             <h1>{t("ava.hero.tagline")}</h1>
             <p className="ava-lede">{t("ava.headline")}</p>
+            <p className="ava-proof">{t("ava.hero.proof")}</p>
             <div className="ava-download">
-              <a
-                className="ava-cta"
-                href={downloadUrl}
-                download={AVA_RELEASE.filename}
-                aria-describedby="ava-macos-download-meta"
-              >
-                {t("ava.cta.download")}
-              </a>
+              <div className="ava-hero-ctas">
+                <a
+                  className="ava-cta"
+                  href={downloadUrl}
+                  download={AVA_RELEASE.filename}
+                  aria-describedby="ava-macos-download-meta"
+                >
+                  {t("ava.cta.trial")}
+                </a>
+                <a className="ava-cta ava-cta--secondary" href="#ava-contact">
+                  {t("ava.cta.clubQuote")}
+                </a>
+              </div>
               <div className="ava-download-meta" id="ava-macos-download-meta">
                 {downloadInstallCopy ? <p>{downloadInstallCopy}</p> : null}
                 <p>
@@ -103,8 +113,8 @@ const Ava = () => {
                 <a className="ava-text-link" href="#como-funciona">
                   {t("ava.cta.howJump")}
                 </a>
-                <a className="ava-text-link" href="#ava-contact">
-                  {t("ava.cta.contact")}
+                <a className="ava-text-link" href="#ava-pricing">
+                  {t("ava.cta.pricing")}
                 </a>
               </div>
             </div>
@@ -143,6 +153,13 @@ const Ava = () => {
               <AvaShot media={resolveAvaModeMedia(AVA_EXPORTED_CLIP)} />
             </article>
 
+            <article className="ava-beat" id="ava-share">
+              <div className="ava-beat-copy">
+                <h3>{t("ava.beat.share.title")}</h3>
+                <p>{renderWithCarpetaLinks(t("ava.beat.share.body"))}</p>
+              </div>
+            </article>
+
             <details className="ava-tech">
               <summary>{t("ava.tech.summary")}</summary>
               <ul>
@@ -155,10 +172,39 @@ const Ava = () => {
           </div>
         </section>
 
-        <section className="ava-section">
+        <section className="ava-section" id="ava-trust">
           <div className="ava-shell ava-origin">
             <h2>{t("ava.origin.headline")}</h2>
             <p className="ava-origin-body">{renderWithCarpetaLinks(t("ava.origin.body"))}</p>
+            <ul className="ava-trust-list">
+              <li>{t("ava.trust.xml")}</li>
+              <li>{t("ava.trust.engineering")}</li>
+            </ul>
+          </div>
+        </section>
+
+        <AvaPricing />
+
+        <section className="ava-section" id="ava-trial">
+          <div className="ava-shell">
+            <div className="ava-section-head">
+              <h2>{t("ava.trial.headline")}</h2>
+              <p className="ava-section-body">{renderWithCarpetaLinks(t("ava.trial.body"))}</p>
+            </div>
+            <ul className="ava-trial-list">
+              <li>{t("ava.trial.noCard")}</li>
+              <li>{renderWithCarpetaLinks(t("ava.trial.uploads"))}</li>
+              <li>{t("ava.trial.pause")}</li>
+              <li>{t("ava.trial.keep")}</li>
+              <li>{t("ava.trial.reactivate")}</li>
+            </ul>
+            <a
+              className="ava-cta"
+              href={downloadUrl}
+              download={AVA_RELEASE.filename}
+            >
+              {t("ava.cta.trial")}
+            </a>
           </div>
         </section>
 
