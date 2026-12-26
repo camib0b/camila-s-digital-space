@@ -3,10 +3,12 @@ import { Link, useParams } from "react-router-dom";
 import PageHeader from "@/components/PageHeader";
 import PatternedBackground from "@/components/PatternedBackground";
 import SectionEyebrow from "@/components/SectionEyebrow";
+import ClefPcDetectionEval from "@/components/evals/ClefPcDetectionEval";
 import PcDoubleWhistleAudioEval from "@/components/evals/PcDoubleWhistleAudioEval";
 import {
   AVA_GAME_METADATA_SLUG,
   AVA_PRODUCT_PATH,
+  CLEF_PC_DETECTION_SLUG,
   EVALS_INDEX_PATH,
   PC_DOUBLE_WHISTLE_AUDIO_SLUG,
   avaGameMetadataArtifacts,
@@ -111,6 +113,10 @@ const EvalDetail = () => {
 
   if (suite.slug === PC_DOUBLE_WHISTLE_AUDIO_SLUG) {
     return <PcDoubleWhistleAudioEval suite={suite} />;
+  }
+
+  if (suite.slug === CLEF_PC_DETECTION_SLUG) {
+    return <ClefPcDetectionEval suite={suite} />;
   }
 
   if (suite.slug !== AVA_GAME_METADATA_SLUG) {
