@@ -123,22 +123,47 @@ const FORMER_NAMES: Record<string, string> = {
 };
 
 const instrumentsByTicker = new Map(DIRECT_INSTRUMENTS.map((instrument) => [instrument.ticker, instrument]));
+const instrumentsByIsin = new Map(DIRECT_INSTRUMENTS.map((instrument) => [instrument.isin, instrument]));
 
-/** Look-through rows that are the same company as a direct holding use that ticker. */
+/** Direct-holding ISINs resolve to the listed ticker so details can still open. */
 export const ISIN_TO_TICKER: Readonly<Record<string, string>> = Object.fromEntries(
   DIRECT_INSTRUMENTS.map((instrument) => [instrument.isin, instrument.ticker]),
 );
 
+const CORPORATE_SUFFIX = "(?:Inc|Corp|Ltd|LLC|PLC|Co|AG|NV|SA|SE|LP|N\\.V\\.|S\\.A\\.)";
+
 export function instrumentByTicker(ticker: string): DirectInstrument | undefined {
   return instrumentsByTicker.get(ticker.toUpperCase());
+}
+
+export function instrumentByIsin(isin: string): DirectInstrument | undefined {
+  return instrumentsByIsin.get(isin);
 }
 
 export function tickerForIsin(isin: string): string | undefined {
   return ISIN_TO_TICKER[isin];
 }
 
-export function canonicalCompanyLabel(isin: string, name: string): string {
-  return tickerForIsin(isin) ?? name;
+/**
+ * Filing-style company names for /capital Exposure.
+ * Direct catalog names drop the comma and trailing period so they match
+ * N-PORT look-through names such as "Apple Inc" and "NVIDIA Corp".
+ */
+export function normalizeCompanyDisplayName(name: string): string {
+  const trimmed = name.trim().replace(/\s+/g, " ");
+  if (trimmed.length === 0) {
+    return "";
+  }
+  return trimmed
+    .replace(new RegExp(`,\\s+(?=${CORPORATE_SUFFIX}\\b)`, "gi"), " ")
+    .replace(new RegExp(`\\b(${CORPORATE_SUFFIX})\\.$`, "i"), "$1");
+}
+
+export function companyDisplayName(isin: string, name: string): string {
+  const catalogName = instrumentByIsin(isin)?.name;
+  const sourceName = catalogName !== undefined && catalogName.length > 0 ? catalogName : name;
+  const normalized = normalizeCompanyDisplayName(sourceName);
+  return normalized.length > 0 ? normalized : isin;
 }
 
 export function fundNameForTicker(ticker: string): string | undefined {

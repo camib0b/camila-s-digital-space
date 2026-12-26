@@ -1,10 +1,10 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { chartAxisTick, chartTooltipClassName, formatPercent, sourceTag } from "@/lib/analyticsFormat";
 import { isUnavailable, type AnalyticsReport, type LookThroughRow } from "@/types/portfolioAnalytics";
-import TickerLabel, { TickerAxisTick } from "@/components/portfolio/TickerLabel";
-import { canonicalCompanyLabel } from "@/lib/tickerCatalog";
+import TickerLabel, { CompanyAxisTick } from "@/components/portfolio/TickerLabel";
+import { companyDisplayName, tickerForIsin } from "@/lib/tickerCatalog";
 import { cn } from "@/lib/utils";
 import { MethodNote, Panel, SeriesLegend, SourceFooter, UnavailableNote } from "./analyticsUi";
 
@@ -36,10 +36,27 @@ const FUND_COLORS: Record<string, string> = {
   ROBO: "hsl(var(--foreground) / 0.16)",
 };
 
+function useExposureAxisWidth(): number {
+  const [width, setWidth] = useState(() =>
+    typeof window !== "undefined" && window.innerWidth < 640 ? 124 : 168,
+  );
+
+  useEffect(() => {
+    const updateWidth = () => {
+      setWidth(window.innerWidth < 640 ? 124 : 168);
+    };
+    updateWidth();
+    window.addEventListener("resize", updateWidth);
+    return () => window.removeEventListener("resize", updateWidth);
+  }, []);
+
+  return width;
+}
+
 function stackedRow(row: LookThroughRow) {
   const values: Record<string, number | string> = {
-    name: canonicalCompanyLabel(row.isin, row.name),
-    companyName: row.name,
+    name: companyDisplayName(row.isin, row.name),
+    companyName: companyDisplayName(row.isin, row.name),
     isin: row.isin,
     direct: 0,
     VOO: 0,
@@ -57,6 +74,7 @@ function stackedRow(row: LookThroughRow) {
 
 export function ExposureSection({ report }: { report: AnalyticsReport }) {
   const { t } = useLanguage();
+  const axisWidth = useExposureAxisWidth();
   const exposure = report.exposure;
   if (isUnavailable(exposure)) {
     return (
@@ -78,6 +96,9 @@ export function ExposureSection({ report }: { report: AnalyticsReport }) {
     return pair?.overlap ?? null;
   };
   const roboListing = report.ledger.listings.find((listing) => listing.ticker === "ROBO");
+  const namesByIsin = Object.fromEntries(
+    exposure.topExposures.map((row) => [row.isin, companyDisplayName(row.isin, row.name)]),
+  );
 
   return (
     <Panel title={t("portfolio.analytics.exposure")}>
@@ -88,9 +109,15 @@ export function ExposureSection({ report }: { report: AnalyticsReport }) {
             exposure.apparentCompany === null ? (
               t("portfolio.analytics.unavailable")
             ) : (
-              <span className="inline-flex items-baseline justify-end gap-2">
-                <TickerLabel ticker={exposure.apparentCompany.ticker} className="font-mono text-sm" />
-                <span>{formatPercent(exposure.apparentCompany.weight)}</span>
+              <span className="inline-flex min-w-0 max-w-full flex-wrap items-baseline justify-end gap-2">
+                <TickerLabel
+                  ticker={exposure.apparentCompany.ticker}
+                  isin={exposure.apparentCompany.isin}
+                  name={exposure.apparentCompany.name}
+                  display="company"
+                  className="max-w-full truncate font-mono text-sm text-foreground"
+                />
+                <span className="shrink-0">{formatPercent(exposure.apparentCompany.weight)}</span>
               </span>
             )
           }
@@ -101,19 +128,20 @@ export function ExposureSection({ report }: { report: AnalyticsReport }) {
             exposure.effectiveCompany === null ? (
               t("portfolio.analytics.unavailable")
             ) : (
-              <span className="inline-flex items-baseline justify-end gap-2">
+              <span className="inline-flex min-w-0 max-w-full flex-wrap items-baseline justify-end gap-2">
                 <TickerLabel
                   isin={exposure.effectiveCompany.isin}
                   name={exposure.effectiveCompany.name}
-                  className="font-mono text-sm"
+                  display="company"
+                  className="max-w-full truncate font-mono text-sm text-foreground"
                 />
-                <span>{formatPercent(exposure.effectiveCompany.weight)}</span>
+                <span className="shrink-0">{formatPercent(exposure.effectiveCompany.weight)}</span>
               </span>
             )
           }
         />
       </div>
-      <div className="h-[420px] w-full">
+      <div className="h-[480px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             layout="vertical"
@@ -130,9 +158,10 @@ export function ExposureSection({ report }: { report: AnalyticsReport }) {
             />
             <YAxis
               type="category"
-              dataKey="name"
-              width={108}
-              tick={<TickerAxisTick labelWidth={104} />}
+              dataKey="isin"
+              width={axisWidth}
+              interval={0}
+              tick={<CompanyAxisTick labelWidth={axisWidth - 8} namesByIsin={namesByIsin} />}
               tickLine={false}
               axisLine={false}
             />
@@ -143,14 +172,19 @@ export function ExposureSection({ report }: { report: AnalyticsReport }) {
                   return null;
                 }
                 const row = payload[0]?.payload as { name?: string; companyName?: string; isin?: string } | undefined;
-                const label = row?.name ?? "";
-                const companyName = row?.companyName ?? label;
+                const companyName = row?.companyName ?? row?.name ?? "";
+                const ticker = row?.isin ? tickerForIsin(row.isin) : undefined;
                 return (
                   <div className={chartTooltipClassName}>
+                    {ticker ? <p className="text-muted-foreground">{ticker}</p> : null}
                     <p>
-                      <TickerLabel isin={row?.isin} name={companyName} className="font-mono text-[11px]" />
+                      <TickerLabel
+                        isin={row?.isin}
+                        name={companyName}
+                        display="company"
+                        className="font-mono text-[11px] text-foreground"
+                      />
                     </p>
-                    {companyName !== label ? <p className="text-muted-foreground">{companyName}</p> : null}
                     {payload.map((entry) => (
                       <p key={String(entry.dataKey)}>
                         {String(entry.dataKey)}: {Number(entry.value).toFixed(2)}%
@@ -300,7 +334,7 @@ function Concentration({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="bg-card px-3 py-3">
       <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{label}</p>
-      <p className="mt-1 text-right font-mono text-sm tabular-nums">{value}</p>
+      <p className="mt-1 min-w-0 text-right font-mono text-sm tabular-nums text-foreground">{value}</p>
     </div>
   );
 }

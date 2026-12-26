@@ -209,9 +209,6 @@ export function PerformanceSection({ report }: { report: AnalyticsReport }) {
       {report.ledger.dividendRecordCount === 0 && (
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{t("portfolio.analytics.dividend")}</p>
       )}
-      {performance.valuationGapNote !== null && (
-        <p className="mt-2 text-xs text-muted-foreground">{performance.valuationGapNote}</p>
-      )}
       <MethodNote
         title={t("portfolio.analytics.method")}
         formulas={[
