@@ -376,7 +376,7 @@ const es: Record<TranslationKey, string> = {
     "ava.document.description": "Del video del partido a la charla con el equipo. AVA es una app para Mac para entrenadoras y entrenadores de hockey.",
     "ava.nav.home": "camilaescudero.cl",
     "ava.nav.page": "AVA",
-    "ava.hero.tagline": "Del video del partido a la charla con el equipo.",
+    "ava.hero.tagline": "De la torre a la charla.",
     "ava.headline": "Una sesión. Un programa.",
     "ava.cta.download": "Descargar AVA para Mac",
     "ava.cta.downloadCompact": "Descargar",
