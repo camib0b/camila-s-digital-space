@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import AvaFooter from "@/components/ava/AvaFooter";
 import AvaInterestForm from "@/components/ava/AvaInterestForm";
+import AvaVoiceAssistant from "@/components/ava/AvaVoiceAssistant";
 import AvaShot from "@/components/ava/AvaShot";
 import AvaStage from "@/components/ava/AvaStage";
 import AvaTagKeyboard from "@/components/ava/AvaTagKeyboard";
@@ -165,10 +166,15 @@ const Ava = () => {
           <div className="ava-shell ava-contact-panel">
             <h2>{t("ava.contact.headline")}</h2>
             <p className="ava-section-body">{t("ava.contact.body")}</p>
-            <a className="ava-access-mail" href={`mailto:${AVA_INTEREST_EMAIL}`}>
-              {AVA_INTEREST_EMAIL}
-            </a>
-            <AvaInterestForm />
+            <div className="ava-contact-layout">
+              <div className="ava-contact-write">
+                <a className="ava-access-mail" href={`mailto:${AVA_INTEREST_EMAIL}`}>
+                  {AVA_INTEREST_EMAIL}
+                </a>
+                <AvaInterestForm />
+              </div>
+              <AvaVoiceAssistant />
+            </div>
           </div>
         </section>
       </main>
