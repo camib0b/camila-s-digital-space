@@ -4,7 +4,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import {
   KIND_LABEL_KEY,
   ROLE_LABEL_KEY,
-  canonicalCompanyLabel,
+  companyDisplayName,
   instrumentByTicker,
   tickerForIsin,
 } from "@/lib/tickerCatalog";
@@ -17,6 +17,8 @@ interface TickerLabelProps {
   isin?: string;
   name?: string;
   className?: string;
+  /** Exposure rows show company names; holdings and risk keep tickers. */
+  display?: "ticker" | "company";
 }
 
 interface TooltipPosition {
@@ -52,12 +54,17 @@ function heldViaSources(isin: string | undefined, exposure: ExposureBlock | null
     .map((contribution) => contribution.source);
 }
 
-const TickerLabel = ({ ticker, isin, name, className }: TickerLabelProps) => {
+const TickerLabel = ({ ticker, isin, name, className, display = "ticker" }: TickerLabelProps) => {
   const { t } = useLanguage();
   const details = useTickerDetails();
   const resolvedTicker = (ticker ?? (isin ? tickerForIsin(isin) : undefined))?.toUpperCase();
   const instrument = resolvedTicker ? instrumentByTicker(resolvedTicker) : undefined;
-  const label = resolvedTicker ?? (isin ? canonicalCompanyLabel(isin, name ?? isin) : (name ?? ""));
+  const identityIsin = instrument?.isin ?? isin;
+  const companyName = companyDisplayName(identityIsin ?? "", instrument?.name ?? name ?? "");
+  const label =
+    display === "company"
+      ? companyName || resolvedTicker || ""
+      : (resolvedTicker ?? (companyName || name || ""));
   const tooltipId = useId();
   const detailsButtonId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -68,8 +75,6 @@ const TickerLabel = ({ ticker, isin, name, className }: TickerLabelProps) => {
   const [position, setPosition] = useState<TooltipPosition | null>(null);
   const closeTimer = useRef<number | null>(null);
   const visible = hovered || pinned || focused;
-  const identityIsin = instrument?.isin ?? isin;
-
   const cancelClose = () => {
     if (closeTimer.current !== null) {
       window.clearTimeout(closeTimer.current);
@@ -157,7 +162,16 @@ const TickerLabel = ({ ticker, isin, name, className }: TickerLabelProps) => {
           "inline max-w-full cursor-pointer break-words border-0 bg-transparent p-0 text-left text-xs text-inherit no-underline shadow-none transition-colors duration-hover ease-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
           className,
         )}
-        aria-label={line2.length > 0 ? `${label}, ${line1}, ${line2}` : `${label}, ${line1}`}
+        title={label}
+        aria-label={
+          resolvedTicker && display === "company"
+            ? line2.length > 0
+              ? `${resolvedTicker}, ${label}, ${line2}`
+              : `${resolvedTicker}, ${label}`
+            : line2.length > 0
+              ? `${label}, ${line1}, ${line2}`
+              : `${label}, ${line1}`
+        }
         aria-controls={visible ? tooltipId : undefined}
         aria-haspopup={resolvedTicker ? "dialog" : undefined}
         aria-expanded={visible || details?.openTicker === resolvedTicker}
@@ -209,7 +223,8 @@ const TickerLabel = ({ ticker, isin, name, className }: TickerLabelProps) => {
               onMouseEnter={cancelClose}
               onMouseLeave={scheduleClose}
             >
-              <span className="block text-foreground">{line1}</span>
+              {resolvedTicker ? <span className="block text-foreground">{resolvedTicker}</span> : null}
+              <span className={`block text-foreground ${resolvedTicker ? "mt-0.5" : ""}`}>{line1}</span>
               {line2.length > 0 ? <span className="mt-0.5 block text-muted-foreground">{line2}</span> : null}
               {line3.length > 0 ? <span className="mt-0.5 block text-muted-foreground">{line3}</span> : null}
               {resolvedTicker ? (
@@ -256,7 +271,38 @@ export function TickerAxisTick({
           <TickerLabel
             ticker={known ? value : undefined}
             name={known ? undefined : value}
-            className="max-w-full truncate font-mono text-[10px]"
+            className="max-w-full truncate font-mono text-[10px] text-foreground"
+          />
+        </div>
+      </foreignObject>
+    </g>
+  );
+}
+
+export function CompanyAxisTick({
+  x = 0,
+  y = 0,
+  payload,
+  labelWidth = 160,
+  namesByIsin,
+}: {
+  x?: number;
+  y?: number;
+  payload?: { value?: string };
+  labelWidth?: number;
+  namesByIsin: Readonly<Record<string, string>>;
+}) {
+  const isin = payload?.value ?? "";
+  const name = namesByIsin[isin] ?? isin;
+  return (
+    <g transform={`translate(${x},${y})`}>
+      <foreignObject x={-labelWidth} y={-11} width={labelWidth} height={22}>
+        <div xmlns="http://www.w3.org/1999/xhtml" className="flex h-full min-w-0 items-center justify-end overflow-hidden">
+          <TickerLabel
+            isin={isin}
+            name={name}
+            display="company"
+            className="max-w-full truncate font-mono text-[10px] text-foreground"
           />
         </div>
       </foreignObject>
