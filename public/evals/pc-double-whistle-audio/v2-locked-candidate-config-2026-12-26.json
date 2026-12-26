@@ -1,0 +1,225 @@
+{
+  "label": "exploratory (tuned on F10, n=8 PCs \u2014 overfit risk; must be pre-registered and validated on held-out matches with audio)",
+  "status": "candidate to PRE-REGISTER before any held-out evaluation; not validated",
+  "match_tuned_on": "F10",
+  "config_id": "pair__bf30_dur20_con6__v1__gap20-75",
+  "parameters": {
+    "sample_rate_hz": 16000,
+    "stft": {
+      "window": "hann",
+      "n_fft": 1024,
+      "hop": 160,
+      "frame_s": 0.064,
+      "hop_s": 0.01
+    },
+    "whistle_band_hz": [
+      2500,
+      4500
+    ],
+    "tonal_ratio_db_min": 20.0,
+    "band_fraction_min": 0.3,
+    "rms_floor": "median RMS - 10 dB (v1)",
+    "sideband_contrast_db_min": 6.0,
+    "sideband_contrast_definition": "10*log10(mean power 2500-4500 Hz / mean of mean power in 1500-2500 Hz and 4500-5500 Hz), per frame",
+    "bridge_gap_max_s": 0.15,
+    "event_duration_s": [
+      0.2,
+      3.0
+    ],
+    "merge_onsets_closer_than_s": 1.0,
+    "pair_rule": "v1: reject a pair if ANY detected event lies strictly between w1 and w2",
+    "gap_window_s": [
+      20.0,
+      75.0
+    ],
+    "quiet_gap_filter": "ON: median RMS of gap (w1 offset+1 s .. w2 onset-1 s) <= median whistle RMS - 3 dB",
+    "dedupe": "one pair per w2, keep highest pair_score (v1)",
+    "prediction_timestamp": "onset of w2"
+  },
+  "changes_from_v1": [
+    "minimum event duration 0.08 s -> 0.20 s",
+    "new sideband contrast gate >= 6 dB",
+    "gap window 30-60 s -> 20-75 s"
+  ],
+  "unchanged_from_v1": [
+    "band_fraction 0.30",
+    "tonal ratio 20 dB",
+    "any-intermediate pair rule",
+    "quiet gap filter",
+    "dedupe by w2"
+  ],
+  "f10_metrics": {
+    "config_id": "pair__bf30_dur20_con6__v1__gap20-75",
+    "n_pred": 37,
+    "tol5": {
+      "precision": 0.2162,
+      "recall": 1.0,
+      "f1": 0.3556,
+      "tp": 8
+    },
+    "tol10": {
+      "precision": 0.2162,
+      "recall": 1.0,
+      "f1": 0.3556,
+      "tp": 8
+    },
+    "tol15": {
+      "precision": 0.2162,
+      "recall": 1.0,
+      "f1": 0.3556,
+      "tp": 8
+    },
+    "tol30": {
+      "precision": 0.2162,
+      "recall": 1.0,
+      "f1": 0.3556,
+      "tp": 8
+    },
+    "median_abs_w2_err_tol15_s": 0.886,
+    "pcf_with_pair": 6,
+    "w1_vs_pcf_start_median_abs_err_s": 11.044,
+    "w1_inside_pcf_clip_count": 3
+  },
+  "alternative_not_locked": {
+    "config_id": "pair__bf30_dur20_con6__two_tier55__gap20-75",
+    "why": "Adds one parameter (strong bookend band_fraction_max >= 0.55; reject only on intermediate strong events). Same recall 8/8, one fewer prediction (36 vs 37), and w1 aligns better with the confirmed PCF award whistle (median |w1 - PCF start| 5.837 s vs 11.044 s; w1 inside the PCF clip 4/6 vs 3/6). Worth pre-registering as a secondary arm, not as the primary, to keep the primary parsimonious.",
+    "f10_metrics": {
+      "config_id": "pair__bf30_dur20_con6__two_tier55__gap20-75",
+      "n_pred": 36,
+      "tol5": {
+        "precision": 0.2222,
+        "recall": 1.0,
+        "f1": 0.3636,
+        "tp": 8
+      },
+      "tol10": {
+        "precision": 0.2222,
+        "recall": 1.0,
+        "f1": 0.3636,
+        "tp": 8
+      },
+      "tol15": {
+        "precision": 0.2222,
+        "recall": 1.0,
+        "f1": 0.3636,
+        "tp": 8
+      },
+      "tol30": {
+        "precision": 0.2222,
+        "recall": 1.0,
+        "f1": 0.3636,
+        "tp": 8
+      },
+      "median_abs_w2_err_tol15_s": 0.886,
+      "pcf_with_pair": 6,
+      "w1_vs_pcf_start_median_abs_err_s": 5.837,
+      "w1_inside_pcf_clip_count": 4
+    }
+  },
+  "same_detector_30_60_window": {
+    "config_id": "pair__bf30_dur20_con6__v1__gap30-60",
+    "n_pred": 21,
+    "tol5": {
+      "precision": 0.2857,
+      "recall": 0.75,
+      "f1": 0.4138,
+      "tp": 6
+    },
+    "tol10": {
+      "precision": 0.2857,
+      "recall": 0.75,
+      "f1": 0.4138,
+      "tp": 6
+    },
+    "tol15": {
+      "precision": 0.2857,
+      "recall": 0.75,
+      "f1": 0.4138,
+      "tp": 6
+    },
+    "tol30": {
+      "precision": 0.3333,
+      "recall": 0.875,
+      "f1": 0.4828,
+      "tp": 7
+    },
+    "median_abs_w2_err_tol15_s": 0.886,
+    "pcf_with_pair": 5,
+    "w1_vs_pcf_start_median_abs_err_s": 6.984,
+    "w1_inside_pcf_clip_count": 3
+  },
+  "v1_baseline": {
+    "config_id": "pair__bf30_dur08_conoff__v1__gap30-60",
+    "n_pred": 13,
+    "tol5": {
+      "precision": 0.0769,
+      "recall": 0.125,
+      "f1": 0.0952,
+      "tp": 1
+    },
+    "tol10": {
+      "precision": 0.0769,
+      "recall": 0.125,
+      "f1": 0.0952,
+      "tp": 1
+    },
+    "tol15": {
+      "precision": 0.0769,
+      "recall": 0.125,
+      "f1": 0.0952,
+      "tp": 1
+    },
+    "tol30": {
+      "precision": 0.1538,
+      "recall": 0.25,
+      "f1": 0.1905,
+      "tp": 2
+    },
+    "median_abs_w2_err_tol15_s": 1.856,
+    "pcf_with_pair": 1,
+    "w1_vs_pcf_start_median_abs_err_s": 3.538,
+    "w1_inside_pcf_clip_count": 1
+  },
+  "runtime": {
+    "note": "CPU, 3 reps; v2 sideband features recomputed from the wav and verified identical to the stored v2 frame features",
+    "locked_reps_excl_v2_features": [
+      {
+        "read_s": 0.557,
+        "v1_features_s": 16.785,
+        "detect_pair_s": 9.224,
+        "total_excl_v2_features_s": 26.566
+      },
+      {
+        "read_s": 0.564,
+        "v1_features_s": 16.502,
+        "detect_pair_s": 9.113,
+        "total_excl_v2_features_s": 26.18
+      },
+      {
+        "read_s": 0.534,
+        "v1_features_s": 16.774,
+        "detect_pair_s": 9.087,
+        "total_excl_v2_features_s": 26.394
+      }
+    ],
+    "v2_sideband_feature_s_one_rep": 7.52,
+    "approx_total_end_to_end_s": 34
+  },
+  "cost_usd": 0,
+  "inputs": {
+    "audio": {
+      "file": "F10_16k_mono.wav",
+      "sha256": "f3ae751122e01814ce0f49e9fe044c60fe9e9561a1c07112c2114ec49d5130a5"
+    },
+    "ground_truth": {
+      "file": "F10.json",
+      "sha256": "931a1d72dd515c034c1bc6711cdb3170ae69a3195382bd1737074e6faaebfdaa"
+    },
+    "v1_code": {
+      "file": "whistle_eval.py",
+      "sha256": "77032ea8c65e75a983139bcff9ebb74bea2d980fb29c1cd271ed4390401a1203"
+    }
+  },
+  "held_out_requirement": "Pre-register this exact config, then evaluate unchanged on matches with audio other than F10. No held-out audio match is currently available (F3/F4/F12/F13 are video-only).",
+  "written_local": "2026-12-26T00:01:01-03:00"
+}

@@ -24,6 +24,10 @@ import {
   pcDoubleWhistleHashes,
   pcDoubleWhistlePerPc,
   pcDoubleWhistleSpectrograms,
+  pcDoubleWhistleV2Artifacts,
+  pcDoubleWhistleV2Comparison,
+  pcDoubleWhistleV2PerPc,
+  pcDoubleWhistleV2Spectrograms,
 } from "@/content/evals";
 import { AVA_EVALS_HREF, personalProjects } from "@/content/personalProjects";
 import en from "@/i18n/en";
@@ -272,6 +276,116 @@ describe("evals content", () => {
     expect(perPcCsv.trim().split("\n")).toHaveLength(9);
     expect(perPcCsv).toContain("4812.056");
     expect(perPcCsv).toContain("COG");
+  });
+
+  it("keeps the v1 pre-registered whistle results intact and adds the exploratory v2 follow-up", () => {
+    expect(pcDoubleWhistleHashes.hypothesis).toBe(
+      "b1a9f1696991364f45310aa30609ea7f5d2fef7fe3f9e52b967621924187fc72",
+    );
+    expect(pcDoubleWhistleComparison.find((row) => row.id === "double-30-60-quiet")?.predictions).toBe("13");
+    expect(pcDoubleWhistleComparison.find((row) => row.id === "double-30-60-quiet")?.prf15).toBe(
+      "0.077 / 0.125 / 0.095",
+    );
+    expect(pcDoubleWhistleSpectrograms.map((item) => item.src)).toEqual([
+      "/evals/pc-double-whistle-audio/F10_pc08_4812s.png",
+      "/evals/pc-double-whistle-audio/F10_pc01_730s.png",
+    ]);
+    expect(en["evals.whistle.v2.title"]).toBe("Exploratory follow-up (v2 tuning pass on F10)");
+    expect(es["evals.whistle.v2.title"]).toBe("Seguimiento exploratorio (ajuste v2 en F10)");
+    expect(en["evals.whistle.v2.caveat"]).toContain("high overfit risk");
+    expect(es["evals.whistle.v2.caveat"]).toContain("alto riesgo de sobreajuste");
+    expect(en["evals.whistle.v2.caveat"]).toContain("*exploratory*");
+    expect(es["evals.whistle.v2.hypothesis.body"]).toContain("*Hipótesis*");
+    expect(en["evals.whistle.v2.pcf.body"]).toContain("6 PCF+");
+    expect(en["evals.whistle.v2.pcf.body"]).toContain("29/37");
+    expect(pcDoubleWhistleV2Comparison.map((row) => row.id)).toEqual(["v1-primary", "v2-locked", "v2-two-tier"]);
+    expect(pcDoubleWhistleV2Comparison.find((row) => row.id === "v1-primary")).toMatchObject({
+      predictions: "13",
+      precision: "0.077",
+      recall: "0.125 (1/8)",
+      f1: "0.095",
+      exploratory: false,
+    });
+    expect(pcDoubleWhistleV2Comparison.find((row) => row.id === "v2-locked")).toMatchObject({
+      predictions: "37",
+      precision: "0.216 (21.6%)",
+      recall: "1.000 (8/8)",
+      f1: "0.356",
+      medianError: "0.89 s",
+      runtime: "~34 s",
+      cost: "$0",
+      exploratory: true,
+    });
+    expect(pcDoubleWhistleV2Comparison.find((row) => row.id === "v2-two-tier")).toMatchObject({
+      predictions: "36",
+      precision: "0.222 (22.2%)",
+      recall: "1.000 (8/8)",
+      f1: "0.364",
+      exploratory: true,
+    });
+    expect(pcDoubleWhistleV2PerPc).toHaveLength(8);
+    expect(pcDoubleWhistleV2PerPc.filter((row) => row.v1Result === "hit")).toHaveLength(1);
+    expect(pcDoubleWhistleV2PerPc.every((row) => row.v2Result === "hit")).toBe(true);
+    expect(pcDoubleWhistleV2PerPc[0]).toMatchObject({
+      startSeconds: "730.413",
+      v2W1: "673.40",
+      v2W2: "729.16",
+      gap: "55.76",
+    });
+    expect(pcDoubleWhistleV2PerPc[7]).toMatchObject({
+      startSeconds: "4812.056",
+      v2W2: "4813.06",
+    });
+    expect(pcDoubleWhistleV2Spectrograms.map((item) => item.src)).toEqual([
+      "/evals/pc-double-whistle-audio/F10_pc01_730s_v2.png",
+      "/evals/pc-double-whistle-audio/F10_pc08_4812s_v2.png",
+    ]);
+    expect(pcDoubleWhistleV2Spectrograms.every((item) => item.width === 1280 && item.height === 560)).toBe(
+      true,
+    );
+  });
+
+  it("publishes sanitized exploratory v2 whistle artifacts", () => {
+    expect(pcDoubleWhistleV2Artifacts.map((artifact) => artifact.fileName)).toEqual([
+      "v2-ablation-summary-2026-12-26.csv",
+      "v2-per-pc-2026-12-26.csv",
+      "v2-locked-candidate-config-2026-12-26.json",
+    ]);
+
+    for (const artifact of pcDoubleWhistleV2Artifacts) {
+      const contents = readFileSync(join(whistlePublicRoot, artifact.fileName), "utf8");
+      for (const needle of sanitizationNeedles) {
+        expect(contents).not.toMatch(needle);
+      }
+    }
+
+    const ablationCsv = readFileSync(join(whistlePublicRoot, "v2-ablation-summary-2026-12-26.csv"), "utf8");
+    expect(ablationCsv.trim().split("\n")).toHaveLength(325);
+    expect(ablationCsv).toContain("pair__bf30_dur20_con6__v1__gap20-75");
+    expect(ablationCsv).toContain("exploratory");
+
+    const perPcCsv = readFileSync(join(whistlePublicRoot, "v2-per-pc-2026-12-26.csv"), "utf8");
+    expect(perPcCsv.trim().split("\n")).toHaveLength(9);
+    expect(perPcCsv).toContain("729.16");
+    expect(perPcCsv).toContain("4813.06");
+    expect(perPcCsv).toContain("COG");
+
+    const lockedConfig = readFileSync(
+      join(whistlePublicRoot, "v2-locked-candidate-config-2026-12-26.json"),
+      "utf8",
+    );
+    expect(lockedConfig).toContain("\"n_pred\": 37");
+    expect(lockedConfig).toContain("F10.json");
+    expect(lockedConfig).toContain("0.2162");
+    expect(lockedConfig).toContain("F10");
+    expect(lockedConfig).not.toContain("/workspace");
+
+    for (const spectrogram of pcDoubleWhistleV2Spectrograms) {
+      const fileName = spectrogram.src.split("/").pop();
+      expect(fileName).toBeTruthy();
+      const bytes = readFileSync(join(whistlePublicRoot, fileName ?? ""));
+      expect(bytes.byteLength).toBeGreaterThan(1000);
+    }
   });
 
   it("keeps the verified Clef PC metrics, hashes, and keyframes", () => {
