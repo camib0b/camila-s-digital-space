@@ -8,6 +8,7 @@
     "dev": "wrangler dev",
     "start": "wrangler dev",
     "cf-typegen": "wrangler types",
+    "sync:cmf": "node --experimental-strip-types scripts/sync-cmf-navs.ts",
     "test": "vitest run && node --experimental-strip-types --test tests/portfolioPricing.test.ts"
   },
   "devDependencies": {

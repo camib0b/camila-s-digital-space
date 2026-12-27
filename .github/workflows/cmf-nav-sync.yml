@@ -1,0 +1,65 @@
+name: cmf nav sync
+
+on:
+  schedule:
+    - cron: "0 14 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: Rolling calendar days ending today
+        required: false
+        default: "21"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cmf-nav-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: portfolio-api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: portfolio-api/package-lock.json
+      - run: npm ci
+      - name: Validate days input
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          DAYS: ${{ inputs.days }}
+        run: |
+          if ! [[ "$DAYS" =~ ^[1-9][0-9]*$ ]]; then
+            echo "workflow_dispatch input days must be a positive integer, got: ${DAYS}"
+            exit 1
+          fi
+      - name: Check Cloudflare secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "Missing GitHub repository secret CLOUDFLARE_API_TOKEN. Create a token with D1 Edit permission."
+            exit 1
+          fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Missing GitHub repository secret CLOUDFLARE_ACCOUNT_ID."
+            exit 1
+          fi
+      - name: Fetch CMF NAVs and write SQL
+        env:
+          DAYS: ${{ github.event_name == 'workflow_dispatch' && inputs.days || '21' }}
+        run: npm run sync:cmf -- --days "$DAYS" --out /tmp/cmf-closes.sql
+      - name: Apply CMF closes to D1
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler d1 execute portfolio-holdings --remote --yes --file /tmp/cmf-closes.sql
