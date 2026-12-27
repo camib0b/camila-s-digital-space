@@ -428,19 +428,19 @@ const en = {
     "ava.pricing.suffix.annual": "/yr",
     "ava.pricing.desktop.name": "AVA Desktop",
     "ava.pricing.desktop.body":
-      "The full local app: lossless multi-format merge, native hockey tagging, presentation and telestration, MP4 + XML import and export.",
+      "The full local app: lossless multi-format merge, hockey-key tagging, drawing and presenting over video, MP4 + XML import and export.",
     "ava.pricing.pro.name": "AVA Pro",
     "ava.pricing.pro.body":
       "Everything in AVA Desktop, plus direct publish to carpeta.cl so the squad can watch clips on any device.",
     "ava.pricing.club.name": "AVA Club",
     "ava.pricing.club.body":
-      "AVA Pro licenses for the coaching staff, a shared club hub on carpeta.cl, and seat reassignment. Annual by default; semester as the Apertura/Clausura option.",
+      "AVA Pro licenses for the coaching staff, a shared club library on carpeta.cl, and seat reassignment. Annual by default; semester as the Apertura/Clausura option.",
     "ava.pricing.club.monthlyNote": "AVA Club is billed yearly, or by Apertura/Clausura semester.",
     "ava.pricing.club.base.name": "Club Base",
-    "ava.pricing.club.base.body": "Up to 4 AVA Pro seats + a shared hub on carpeta.cl.",
+    "ava.pricing.club.base.body": "Up to 4 AVA Pro seats + a shared club library on carpeta.cl.",
     "ava.pricing.club.unlimited.name": "Club Unlimited",
     "ava.pricing.club.unlimited.body":
-      "Every coach at the same club, under one hub on carpeta.cl.",
+      "Every coach at the same club, under one shared club library on carpeta.cl.",
     "ava.pricing.club.semesterPilot": "Semester / Clausura pilot:",
     "ava.pricing.club.cta": "Request a 2027 Club quote / invoice",
     "ava.pricing.founder":

@@ -75,6 +75,39 @@ describe("AVA commercial landing copy", () => {
     expect(es["ava.pricing.club.cta"]).toContain("2027");
   });
 
+  it("uses plain coaching language in the pricing section", () => {
+    expect(es["ava.pricing.desktop.body"]).toContain("etiquetado con teclas de hockey");
+    expect(es["ava.pricing.desktop.body"]).toContain("dibujo y presentación sobre el video");
+    expect(es["ava.pricing.club.body"]).toContain("biblioteca compartida del club en carpeta.cl");
+    expect(es["ava.pricing.club.base.body"]).toContain(
+      "biblioteca compartida del club en carpeta.cl",
+    );
+    expect(es["ava.pricing.club.unlimited.body"]).toContain(
+      "una sola biblioteca en carpeta.cl",
+    );
+    expect(en["ava.pricing.desktop.body"]).toContain("hockey-key tagging");
+    expect(en["ava.pricing.desktop.body"]).toContain("drawing and presenting over video");
+    expect(en["ava.pricing.club.body"]).toContain("shared club library on carpeta.cl");
+    expect(en["ava.pricing.club.base.body"]).toContain("shared club library on carpeta.cl");
+    expect(en["ava.pricing.club.unlimited.body"]).toContain(
+      "shared club library on carpeta.cl",
+    );
+
+    const pricingCopy = [
+      ...Object.entries(es),
+      ...Object.entries(en),
+    ]
+      .filter(([key]) => key.startsWith("ava.pricing."))
+      .map(([, value]) => value)
+      .join("\n");
+
+    expect(pricingCopy).not.toMatch(/nativo/i);
+    expect(pricingCopy).not.toMatch(/telestraci[oó]n/i);
+    expect(pricingCopy).not.toMatch(/telestration/i);
+    expect(pricingCopy).not.toMatch(/\bhub\b/i);
+    expect(pricingCopy).not.toMatch(/\bnative\b/i);
+  });
+
   it("explains the 14-day AVA Pro trial and the Windows 2027 waitlist", () => {
     expect(es["ava.trial.noCard"]).toContain("sin tarjeta de crédito");
     expect(es["ava.trial.uploads"]).toContain("carpeta.cl");

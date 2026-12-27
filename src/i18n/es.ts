@@ -430,19 +430,19 @@ const es: Record<TranslationKey, string> = {
     "ava.pricing.suffix.annual": "/año",
     "ava.pricing.desktop.name": "AVA Desktop",
     "ava.pricing.desktop.body":
-      "App local completa: unión multi-formato sin pérdida, etiquetado nativo de hockey, presentación y telestración, importación y exportación MP4 + XML.",
+      "App local completa: unión multi-formato sin pérdida, etiquetado con teclas de hockey, dibujo y presentación sobre el video, importación y exportación MP4 + XML.",
     "ava.pricing.pro.name": "AVA Pro",
     "ava.pricing.pro.body":
       "Todo AVA Desktop, más publicación directa a carpeta.cl para que el plantel vea clips desde cualquier dispositivo.",
     "ava.pricing.club.name": "AVA Club",
     "ava.pricing.club.body":
-      "Licencias AVA Pro para el cuerpo técnico, hub compartido del club en carpeta.cl y reasignación de cupos. Anual por defecto; semestral como opción Apertura/Clausura.",
+      "Licencias AVA Pro para el cuerpo técnico, biblioteca compartida del club en carpeta.cl y reasignación de cupos. Anual por defecto; semestral como opción Apertura/Clausura.",
     "ava.pricing.club.monthlyNote": "AVA Club se contrata por año, o por semestre Apertura/Clausura.",
     "ava.pricing.club.base.name": "Club Base",
-    "ava.pricing.club.base.body": "Hasta 4 cupos AVA Pro + hub compartido en carpeta.cl.",
+    "ava.pricing.club.base.body": "Hasta 4 cupos AVA Pro + biblioteca compartida del club en carpeta.cl.",
     "ava.pricing.club.unlimited.name": "Club Ilimitado",
     "ava.pricing.club.unlimited.body":
-      "Todos los entrenadores de un mismo club, bajo un solo hub en carpeta.cl.",
+      "Todos los entrenadores de un mismo club, bajo una sola biblioteca en carpeta.cl.",
     "ava.pricing.club.semesterPilot": "Piloto semestral / Clausura:",
     "ava.pricing.club.cta": "Cotizar pack Club 2027 / boleta",
     "ava.pricing.founder":
