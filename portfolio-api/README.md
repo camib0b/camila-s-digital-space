@@ -34,6 +34,22 @@ npx wrangler d1 migrations apply portfolio-holdings --remote
 
 BCI mutual-fund rows live in `bci_transactions`, not in `transactions`. Reloading `data/ledger-seed.sql` must not delete them. Do not commit BCI cuota counts, CLP amounts, or folios. After deploy, the weekday sync writes CMF valor cuota into `daily_closes` (`source = 'CMF'`) and Yahoo `CLP=X` into `fx_rates` as USD per CLP, backfilling from 2025-01-01.
 
+`cmfchile.cl` returns HTTP 403 to Cloudflare Worker egress IPs, so the Worker cannot refresh those CMF NAVs itself. The GitHub Actions workflow [`.github/workflows/cmf-nav-sync.yml`](../.github/workflows/cmf-nav-sync.yml) runs on weekdays at 14:00 UTC, fetches the public CMF `.xls` workbooks from a GitHub-hosted runner, and upserts `daily_closes` with Wrangler. Add these GitHub repository secrets before the first scheduled run:
+
+| Secret | Purpose |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare API token with **D1 Edit** permission on this account |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID that owns the `portfolio-holdings` D1 database |
+
+The same sync can be run locally (SQL only) with:
+
+```bash
+npm run sync:cmf -- --dry-run
+npm run sync:cmf -- --days 21 --out /tmp/cmf-closes.sql
+```
+
+`--start-date YYYY-MM-DD --end-date YYYY-MM-DD` selects an explicit window. `--dry-run` still writes the SQL file and prints per-fund row counts; it does not call Wrangler.
+
 Local analytics also needs the ledger. `data/ledger-seed.sql` matches the production `transactions` table at the time it was exported:
 
 ```bash
