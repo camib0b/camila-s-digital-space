@@ -9,7 +9,6 @@ const homeKeys = [
   "hero.lead",
   "hero.contact",
   "hero.cv",
-  "hero.cta.lookout",
   "home.caseStudy.title",
   "home.caseStudy.body",
   "home.caseStudy.published",
@@ -86,17 +85,10 @@ describe("home copy", () => {
     expect(en["hero.lead"]).toBe(
       "UC engineering student. At ACFIN I build analytics products for structured-credit portfolios. I also build AVA, a field-hockey video-analysis app, and run carpeta.cl.",
     );
-    expect(en["hero.cta.lookout"]).toBe(
-      "Looking for growth, product, and ops engineering roles after I graduate.",
-    );
     expect(es["hero.lead"]).toBe(
       "Estudiante de ingeniería UC. En ACFIN construyo productos de analítica para portafolios de crédito estructurado. También construyo AVA, una app de análisis de video de hockey césped, y opero carpeta.cl.",
     );
-    expect(es["hero.cta.lookout"]).toBe(
-      "Busco roles de growth, producto y ops engineering después de titularme.",
-    );
-    expect(en["hero.cta.lookout"]).not.toMatch(/20\d\d/);
-    expect(es["hero.cta.lookout"]).not.toMatch(/20\d\d/);
+    expect(home).not.toMatch(/after I graduate|después de titularme/i);
     expect(en["hero.lead"]).not.toMatch(/revenue|larrain|power bi/i);
     expect(en["home.caseStudy.body"]).toBe("I tag match footage in AVA and publish the clips on carpeta.cl.");
     expect(en["home.contact.line"]).toBe("Email is the best way to reach me.");

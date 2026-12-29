@@ -7,8 +7,6 @@ const es: Record<TranslationKey, string> = {
       "Estudiante de ingeniería UC. En ACFIN construyo productos de analítica para portafolios de crédito estructurado. También construyo AVA, una app de análisis de video de hockey césped, y opero carpeta.cl.",
     "hero.contact": "Contacto",
     "hero.cv": "CV",
-    "hero.cta.lookout":
-      "Busco roles de growth, producto y ops engineering después de titularme.",
     "home.hero.artifact.alt": "Vista de etiquetado de AVA, con la cancha del partido y el panel de eventos.",
     "language.group": "Idioma",
     "language.english": "Inglés",

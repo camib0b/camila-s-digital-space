@@ -5,7 +5,6 @@ const en = {
       "UC engineering student. At ACFIN I build analytics products for structured-credit portfolios. I also build AVA, a field-hockey video-analysis app, and run carpeta.cl.",
     "hero.contact": "Contact",
     "hero.cv": "CV",
-    "hero.cta.lookout": "Looking for growth, product, and ops engineering roles after I graduate.",
     "home.hero.artifact.alt": "AVA tagging view, with the match pitch and the event panel.",
     "language.group": "Language",
     "language.english": "English",
