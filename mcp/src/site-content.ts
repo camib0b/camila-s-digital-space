@@ -10,9 +10,9 @@ export const profile = {
   name: "Camila Escudero",
   location: "Santiago, Chile",
   tagline:
-    "Analytics automation at a structured-credit firm. carpeta.cl is a paid clip service for 2 field-hockey teams. AVA is a field-hockey video analysis app.",
+    "UC engineering student. At ACFIN she builds analytics products across structured-credit portfolios. She also builds AVA, a field-hockey video-analysis app, and runs carpeta.cl.",
   summary:
-    "Analytics automation at a structured-credit firm. carpeta.cl is a paid clip service for 2 field-hockey teams. AVA is a field-hockey video analysis app. Ingeniería Civil Industrial at Pontificia Universidad Católica de Chile, with a diploma in information technology; graduating July 2027.",
+    "UC engineering student. At ACFIN she builds analytics products across structured-credit portfolios. She also builds AVA, a field-hockey video-analysis app, and runs carpeta.cl. Ingeniería Civil Industrial at Pontificia Universidad Católica de Chile, with a diploma in information technology; graduating July 2027.",
   siteUrl: SITE_URL,
   social: {
     github: "https://github.com/camib0b",
@@ -80,7 +80,7 @@ export const projects = [
     name: "AVA",
     category: "personal-project",
     description:
-      "Tagging-to-clips step in the same pipeline. Processing went from 30 minutes to 5 per match, across 23 matches and 175 clips. Waitlist open.",
+      "Tagging-to-clips step in the same pipeline. Used across 23 matches and 175 clips. Waitlist open.",
     url: `${SITE_URL}/ava`,
   },
   {

@@ -23,10 +23,10 @@ const LanguageToggle = () => {
             size="sm"
             onClick={() => setLanguage(lang.code)}
             className={[
-              "h-8 px-3 min-w-[2.5rem]",
+              "h-11 min-h-11 px-3 min-w-[2.75rem] cursor-pointer",
               "text-[11px] font-medium tracking-[0.18em]",
               isActive
-                ? "bg-secondary/70 text-foreground border border-border/60 shadow-none"
+                ? "bg-secondary/70 text-foreground border border-muted-foreground shadow-none"
                 : "text-muted-foreground hover:text-foreground hover:bg-accent/30",
             ].join(" ")}
             aria-pressed={isActive}

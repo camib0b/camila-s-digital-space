@@ -29,8 +29,8 @@ describe("AVA commercial landing copy", () => {
   });
 
   it("adds the proof line, trial CTA, and club quote CTA in both languages", () => {
-    expect(es["ava.hero.proof"]).toBe("Pasa de 50 minutos a 5 por partido.");
-    expect(en["ava.hero.proof"]).toBe("Go from 50 minutes to 5 per match.");
+    expect(es["ava.hero.proof"]).toBe("23 partidos y 175 clips para 2 equipos desde abril de 2026.");
+    expect(en["ava.hero.proof"]).toBe("23 matches and 175 clips for 2 teams since April 2026.");
     expect(es["ava.cta.trial"]).toBe("Prueba AVA Pro gratis 14 días");
     expect(en["ava.cta.trial"]).toBe("Try AVA Pro free for 14 days");
     expect(es["ava.cta.clubQuote"]).toBe("Cotizar pack anual para tu club");

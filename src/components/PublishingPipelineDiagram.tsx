@@ -1,5 +1,4 @@
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { startAttentionPulse } from "@camib0b/ui/attention-pulse";
+import type { CSSProperties, ReactNode } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { TranslationKey } from "@/i18n/types";
 import { cn } from "@/lib/utils";
@@ -14,7 +13,7 @@ const PIPELINE_FLOW_ORDER = {
   exportStep: 5,
   connectorIntoAgent: 6,
   agentGroup: 7,
-  grokStep: 7,
+  uploadStep: 7,
   videoUpload: 8,
   fallbackConnector: 9,
   youtubeFallback: 10,
@@ -36,31 +35,26 @@ const DIAGRAM_STEP_KEYS = [
 
 const AVA_STEPS = [
   {
-    index: "02",
     order: PIPELINE_FLOW_ORDER.importStep,
     titleKey: "personalProjects.publishingPipeline.diagram.step2.title",
     detailKey: "personalProjects.publishingPipeline.diagram.step2.detail",
   },
   {
-    index: "03",
     order: PIPELINE_FLOW_ORDER.clipStep,
     titleKey: "personalProjects.publishingPipeline.diagram.step3.title",
     detailKey: "personalProjects.publishingPipeline.diagram.step3.detail",
   },
   {
-    index: "04",
     order: PIPELINE_FLOW_ORDER.leadLagStep,
     titleKey: "personalProjects.publishingPipeline.diagram.step4.title",
     detailKey: "personalProjects.publishingPipeline.diagram.step4.detail",
   },
   {
-    index: "05",
     order: PIPELINE_FLOW_ORDER.exportStep,
     titleKey: "personalProjects.publishingPipeline.diagram.step5.title",
     detailKey: "personalProjects.publishingPipeline.diagram.step5.detail",
   },
 ] as const satisfies readonly {
-  index: string;
   order: number;
   titleKey: TranslationKey;
   detailKey: TranslationKey;
@@ -165,27 +159,6 @@ const PUBLISHING_PIPELINE_ANIMATION_CSS = `
   }
 }
 
-.publishing-pipeline .pipeline-toggle-chevron {
-  display: inline-flex;
-  flex: none;
-  transform-origin: center;
-  transition: transform var(--duration-base) var(--ease-out-strong);
-}
-
-.publishing-pipeline .pipeline-toggle-chevron.is-open {
-  transform: rotate(90deg);
-}
-
-.publishing-pipeline .pipeline-toggle-chevron-glyph {
-  display: block;
-}
-
-.publishing-pipeline .pipeline-toggle:hover .pipeline-toggle-chevron:not(.is-open) .pipeline-toggle-chevron-glyph,
-.publishing-pipeline .pipeline-toggle:focus-visible .pipeline-toggle-chevron:not(.is-open) .pipeline-toggle-chevron-glyph {
-  transform: translate3d(2px, 0, 0);
-  transition: transform var(--duration-open) var(--ease-hover);
-}
-
 @media (max-width: 767px) {
   .publishing-pipeline .pipeline-step[data-flow="main"] {
     animation-name: publishing-pipeline-step-down;
@@ -201,19 +174,6 @@ const PUBLISHING_PIPELINE_ANIMATION_CSS = `
     opacity: 1;
     transform: none;
     stroke-dashoffset: 0;
-  }
-
-  .publishing-pipeline .pipeline-toggle-chevron,
-  .publishing-pipeline .pipeline-toggle-chevron:not(.is-open) .pipeline-toggle-chevron-glyph,
-  .publishing-pipeline .pipeline-toggle:hover .pipeline-toggle-chevron:not(.is-open) .pipeline-toggle-chevron-glyph,
-  .publishing-pipeline .pipeline-toggle:focus-visible .pipeline-toggle-chevron:not(.is-open) .pipeline-toggle-chevron-glyph {
-    animation: none;
-    transition: none;
-    transform: none;
-  }
-
-  .publishing-pipeline .pipeline-toggle-chevron.is-open {
-    transform: rotate(90deg);
   }
 }
 `;
@@ -263,8 +223,8 @@ const DiagramGroup = ({
   children: ReactNode;
 }) => (
   <div className={cn("relative min-w-0", className)}>
-    <div className="pipeline-frame pointer-events-none absolute inset-0 border border-border" style={pipelineOrder(order)}>
-      <span className="absolute left-2.5 top-0 -translate-y-1/2 whitespace-nowrap bg-background px-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+    <div className="pipeline-frame pointer-events-none absolute inset-0 border border-muted-foreground" style={pipelineOrder(order)}>
+      <span className="absolute left-2.5 top-0 -translate-y-1/2 whitespace-nowrap bg-background px-1.5 text-xs leading-none text-muted-foreground">
         {label}
       </span>
     </div>
@@ -272,23 +232,10 @@ const DiagramGroup = ({
   </div>
 );
 
-const StepCopy = ({
-  index,
-  title,
-  detail,
-}: {
-  index: string;
-  title: string;
-  detail: string;
-}) => (
-  <div className="flex gap-2.5">
-    <span className="w-5 shrink-0 pt-0.5 font-mono text-[10px] tabular-nums leading-none text-muted-foreground">
-      {index}
-    </span>
-    <span className="min-w-0">
-      <span className="block text-xs leading-tight text-foreground">{title}</span>
-      <span className="mt-0.5 block text-[11px] leading-tight text-muted-foreground">{detail}</span>
-    </span>
+const StepCopy = ({ title, detail }: { title: string; detail: string }) => (
+  <div className="min-w-0">
+    <span className="block text-sm leading-snug text-foreground">{title}</span>
+    <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{detail}</span>
   </div>
 );
 
@@ -311,8 +258,8 @@ const CloudUploadCell = ({
     data-flow="down"
     style={pipelineOrder(order)}
   >
-    <span className="block text-xs leading-tight text-foreground">{title}</span>
-    <span className="mt-0.5 block text-[11px] leading-tight text-muted-foreground">{detail}</span>
+    <span className="block text-sm leading-snug text-foreground">{title}</span>
+    <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{detail}</span>
   </div>
 );
 
@@ -336,39 +283,29 @@ const VideoUploadBranch = ({
   fallbackOrder: number;
 }) => (
   <div className="relative flex h-full flex-col">
-    <div className="pipeline-frame pointer-events-none absolute inset-0 border border-border" style={pipelineOrder(videoOrder)} />
+    <div className="pipeline-frame pointer-events-none absolute inset-0 border border-muted-foreground" style={pipelineOrder(videoOrder)} />
     <div className="relative flex h-full flex-col px-2 py-1.5">
       <div className="pipeline-step" data-flow="down" style={pipelineOrder(videoOrder)}>
-        <span className="block text-xs leading-tight text-foreground">{videoTitle}</span>
-        <span className="mt-0.5 block text-[11px] leading-tight text-muted-foreground">{videoDetail}</span>
+        <span className="block text-sm leading-snug text-foreground">{videoTitle}</span>
+        <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{videoDetail}</span>
       </div>
       <div className="mt-2 flex min-h-3 flex-1 justify-center">
         <div
-          className="pipeline-draw-y box-content h-full w-0 border-l border-dashed border-foreground/40"
+          className="pipeline-draw-y box-content h-full w-0 border-l border-dashed border-muted-foreground"
           style={pipelineOrder(connectorOrder)}
         />
       </div>
       <div
-        className="pipeline-step border border-dashed border-foreground/40 px-1.5 py-1.5"
+        className="pipeline-step border border-dashed border-muted-foreground px-1.5 py-1.5"
         data-flow="down"
         style={pipelineOrder(fallbackOrder)}
       >
-        <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-          {`07 · ${fallbackLabel}`}
-        </span>
-        <span className="mt-1 block text-xs leading-tight text-foreground">{backupTitle}</span>
-        <span className="mt-0.5 block text-[11px] leading-tight text-muted-foreground">{backupDetail}</span>
+        <span className="block text-xs leading-snug text-muted-foreground">{fallbackLabel}</span>
+        <span className="mt-1 block text-sm leading-snug text-foreground">{backupTitle}</span>
+        <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{backupDetail}</span>
       </div>
     </div>
   </div>
-);
-
-const DisclosureChevron = ({ expanded }: { expanded: boolean }) => (
-  <span className={cn("pipeline-toggle-chevron", expanded && "is-open")} aria-hidden="true">
-    <svg viewBox="0 0 10 10" className="pipeline-toggle-chevron-glyph h-2.5 w-2.5" fill="none">
-      <path d="M2 1.5L7.5 5L2 8.5" stroke="currentColor" strokeWidth="1" />
-    </svg>
-  </span>
 );
 
 const PublishingPipelineStages = () => {
@@ -385,15 +322,14 @@ const PublishingPipelineStages = () => {
       <div aria-hidden="true" className="flex flex-col gap-1 md:flex-row md:items-stretch md:gap-1.5">
         <div className="md:flex md:w-[7.5rem] md:shrink-0 md:items-center">
           <div
-            className="pipeline-step w-full border border-border px-3 py-2.5"
+            className="pipeline-step w-full border border-muted-foreground px-3 py-2.5"
             data-flow="main"
             style={pipelineOrder(PIPELINE_FLOW_ORDER.receive)}
           >
-            <span className="font-mono text-[10px] tabular-nums leading-none text-muted-foreground">01</span>
-            <span className="mt-1.5 block text-xs leading-tight text-foreground">
+            <span className="block text-sm leading-snug text-foreground">
               {t("personalProjects.publishingPipeline.diagram.step1.title")}
             </span>
-            <span className="mt-0.5 block text-[11px] leading-tight text-muted-foreground">
+            <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">
               {t("personalProjects.publishingPipeline.diagram.step1.detail")}
             </span>
           </div>
@@ -406,15 +342,15 @@ const PublishingPipelineStages = () => {
           order={PIPELINE_FLOW_ORDER.avaGroup}
           className="md:flex-[1.05]"
         >
-          <ol className="divide-y divide-border">
+          <ol className="divide-y divide-muted-foreground">
             {AVA_STEPS.map((step) => (
               <li
-                key={step.index}
+                key={step.titleKey}
                 className="pipeline-step py-2 first:pt-0 last:pb-0"
                 data-flow="down"
                 style={pipelineOrder(step.order)}
               >
-                <StepCopy index={step.index} title={t(step.titleKey)} detail={t(step.detailKey)} />
+                <StepCopy title={t(step.titleKey)} detail={t(step.detailKey)} />
               </li>
             ))}
           </ol>
@@ -427,9 +363,8 @@ const PublishingPipelineStages = () => {
           order={PIPELINE_FLOW_ORDER.agentGroup}
           className="md:flex-[1.25]"
         >
-          <div className="pipeline-step" data-flow="down" style={pipelineOrder(PIPELINE_FLOW_ORDER.grokStep)}>
+          <div className="pipeline-step" data-flow="down" style={pipelineOrder(PIPELINE_FLOW_ORDER.uploadStep)}>
             <StepCopy
-              index="06"
               title={t("personalProjects.publishingPipeline.diagram.step6.title")}
               detail={t("personalProjects.publishingPipeline.diagram.step6.detail")}
             />
@@ -447,7 +382,7 @@ const PublishingPipelineStages = () => {
             />
             <div className="relative flex h-full flex-col">
               <div
-                className="pipeline-frame pointer-events-none absolute inset-0 border border-border"
+                className="pipeline-frame pointer-events-none absolute inset-0 border border-muted-foreground"
                 style={pipelineOrder(PIPELINE_FLOW_ORDER.databaseUpload)}
               />
               <div className="relative flex h-full flex-col">
@@ -457,22 +392,22 @@ const PublishingPipelineStages = () => {
                     title={t(upload.titleKey)}
                     detail={t(upload.detailKey)}
                     order={upload.order}
-                    className={uploadIndex > 0 ? "border-t border-border" : undefined}
+                    className={uploadIndex > 0 ? "border-t border-muted-foreground" : undefined}
                   />
                 ))}
               </div>
             </div>
           </div>
           <div
-            className="pipeline-step mt-2.5 flex items-center gap-2 border-t border-border pt-2"
+            className="pipeline-step mt-2.5 flex items-center gap-2 border-t border-muted-foreground pt-2"
             data-flow="down"
             style={pipelineOrder(PIPELINE_FLOW_ORDER.deploy)}
           >
-            <span className="h-1.5 w-1.5 shrink-0 bg-accent-teal" />
-            <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            <span className="h-1.5 w-1.5 shrink-0 bg-foreground" />
+            <span className="text-xs leading-none text-muted-foreground">
               {t("personalProjects.publishingPipeline.diagram.deploys")}
             </span>
-            <span className="font-mono text-xs leading-none text-foreground">
+            <span className="text-sm leading-none text-foreground">
               {t("personalProjects.publishingPipeline.diagram.deploy")}
             </span>
           </div>
@@ -484,57 +419,15 @@ const PublishingPipelineStages = () => {
 
 const PublishingPipelineDiagram = () => {
   const { t } = useLanguage();
-  const diagramId = useId();
-  const toggleLabelRef = useRef<HTMLSpanElement>(null);
-  const [isOpen, setIsOpen] = useState(false);
-  const [replayKey, setReplayKey] = useState(0);
-
-  useEffect(() => {
-    const toggleLabel = toggleLabelRef.current;
-    if (toggleLabel === null) {
-      return;
-    }
-
-    const intersectionObserver = new IntersectionObserver((entries) => {
-      const isLabelInView = entries.some((entry) => entry.isIntersecting);
-      if (!isLabelInView) {
-        return;
-      }
-
-      startAttentionPulse(toggleLabel);
-      intersectionObserver.disconnect();
-    });
-
-    intersectionObserver.observe(toggleLabel);
-    return () => {
-      intersectionObserver.disconnect();
-    };
-  }, []);
-
-  const toggleDiagram = () => {
-    setIsOpen((open) => {
-      if (!open) {
-        setReplayKey((key) => key + 1);
-      }
-      return !open;
-    });
-  };
 
   return (
-    <div className="publishing-pipeline mt-4">
+    <div className="publishing-pipeline mt-10">
       <style>{PUBLISHING_PIPELINE_ANIMATION_CSS}</style>
-      <button
-        type="button"
-        className="pipeline-toggle inline-flex appearance-none items-center gap-1.5 border-0 bg-transparent p-0 font-mono text-[10px] uppercase tracking-wider text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-        aria-expanded={isOpen}
-        aria-controls={diagramId}
-        onClick={toggleDiagram}
-      >
-        <span ref={toggleLabelRef}>{t("personalProjects.publishingPipeline.diagram.toggle")}</span>
-        <DisclosureChevron expanded={isOpen} />
-      </button>
-      <figure id={diagramId} hidden={!isOpen} className="mt-4">
-        {isOpen ? <PublishingPipelineStages key={replayKey} /> : null}
+      <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+        {t("personalProjects.publishingPipeline.diagram.intro")}
+      </p>
+      <figure>
+        <PublishingPipelineStages />
       </figure>
     </div>
   );

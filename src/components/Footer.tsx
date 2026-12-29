@@ -7,7 +7,11 @@ import EmailContactControl from "./EmailContactControl";
 import SocialLinkControl from "./SocialLinkControl";
 import "./Footer.css";
 
-const Footer = () => {
+type FooterProps = {
+  variant?: "default" | "home";
+};
+
+const Footer = ({ variant = "default" }: FooterProps) => {
   const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
   const [activeContactItem, setActiveContactItem] = useState<string | null>(null);
@@ -15,6 +19,18 @@ const Footer = () => {
   const toggleContactItem = (itemId: string) => {
     setActiveContactItem((currentItemId) => (currentItemId === itemId ? null : itemId));
   };
+
+  if (variant === "home") {
+    return (
+      <footer className="site-footer border-t border-border bg-background text-foreground">
+        <div className="container px-6 py-8 md:px-8">
+          <p className="mx-auto max-w-5xl text-sm text-muted-foreground">
+            © {currentYear} · {t("hero.location")}
+          </p>
+        </div>
+      </footer>
+    );
+  }
 
   return (
     <footer className="site-footer border-t border-border bg-background text-foreground">

@@ -12,7 +12,7 @@ const ThemeToggle = () => {
       variant="ghost"
       size="sm"
       onClick={toggleTheme}
-      className="theme-toggle h-8 w-8 p-0 text-muted-foreground/90 hover:text-foreground hover:bg-accent/30"
+      className="theme-toggle h-11 w-11 min-h-11 min-w-11 cursor-pointer p-0 text-muted-foreground hover:text-foreground hover:bg-accent/30"
       aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
     >
       <span className="theme-toggle-icon-stack">
