@@ -1,24 +1,21 @@
+import AcfinBlock from "@/components/AcfinBlock";
+import CaseStudy from "@/components/CaseStudy";
+import EarlierRolesAndTools from "@/components/EarlierRolesAndTools";
+import EvalsBridge from "@/components/EvalsBridge";
 import Hero from "@/components/Hero";
-import Experience from "@/components/Experience";
-import PersonalProjects, { SmallTools } from "@/components/PersonalProjects";
 import Hockey from "@/components/Hockey";
-import PatternedBackground from "@/components/PatternedBackground";
-import SectionAtmosphere from "@/components/SectionAtmosphere";
+import HomeContact from "@/components/HomeContact";
 
 const Home = () => {
   return (
-    <main className="min-h-screen bg-background relative">
-      <PatternedBackground />
-      <div className="relative z-10">
-        <Hero />
-        <SectionAtmosphere />
-        <div id="after-hero">
-          <PersonalProjects />
-          <SmallTools />
-          <Experience />
-          <Hockey />
-        </div>
-      </div>
+    <main className="min-h-screen bg-background">
+      <Hero />
+      <CaseStudy />
+      <EvalsBridge />
+      <AcfinBlock />
+      <Hockey />
+      <EarlierRolesAndTools />
+      <HomeContact />
     </main>
   );
 };

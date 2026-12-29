@@ -29,7 +29,7 @@ import {
   pcDoubleWhistleV2PerPc,
   pcDoubleWhistleV2Spectrograms,
 } from "@/content/evals";
-import { AVA_EVALS_HREF, personalProjects } from "@/content/personalProjects";
+import { HOME_EVALS_HREF } from "@/content/home";
 import en from "@/i18n/en";
 import es from "@/i18n/es";
 
@@ -53,7 +53,7 @@ const bannedPhrases = [
 
 function evalCopy(source: Record<string, string>): string {
   return Object.entries(source)
-    .filter(([key]) => key.startsWith("evals.") || key === "footer.evals" || key === "personalProjects.videoAnalysis.evals")
+    .filter(([key]) => key.startsWith("evals.") || key === "footer.evals" || key === "home.evals.link")
     .map(([, value]) => value)
     .join("\n");
 }
@@ -112,8 +112,8 @@ describe("evals content", () => {
     expect(es["evals.title"]).toBe("Evals de modelos");
     expect(en["footer.evals"]).toBe("Evals");
     expect(es["footer.evals"]).toBe("Evals");
-    expect(en["personalProjects.videoAnalysis.evals"]).toBe("Model evals");
-    expect(es["personalProjects.videoAnalysis.evals"]).toBe("Evals de modelos");
+    expect(en["home.evals.link"]).toBe("Model evals");
+    expect(es["home.evals.link"]).toBe("Evals de modelos");
     expect(en["evals.verdict.hold"]).toBe("Hold");
     expect(es["evals.verdict.hold"]).toBe("En pausa");
     expect(en["evals.verdict.conditional"]).toBe("Do not use standalone");
@@ -164,10 +164,8 @@ describe("evals content", () => {
     }
   });
 
-  it("links the AVA home entry to /evals without adding a new home section", () => {
-    const ava = personalProjects.find((project) => project.id === "video-analysis");
-    expect(ava && "secondaryLink" in ava ? ava.secondaryLink?.href : undefined).toBe(AVA_EVALS_HREF);
-    expect(personalProjects.some((project) => project.id === "evals")).toBe(false);
+  it("links the home evals bridge to /evals without adding a new home section", () => {
+    expect(HOME_EVALS_HREF).toBe("/evals");
   });
 
   it("publishes sanitized downloadable artifacts", () => {

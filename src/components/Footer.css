@@ -82,14 +82,12 @@
   margin: 0;
   max-width: 100%;
   color: hsl(var(--foreground));
-  font-family: var(--font-wordmark);
-  font-weight: 400;
+  font-family: var(--font-body);
+  font-weight: 500;
   font-style: normal;
   font-synthesis: none;
-  font-optical-sizing: none;
-  font-variation-settings: "opsz" 144, "wght" 400, "SOFT" 40, "WONK" 0;
   font-size: clamp(2rem, 8cqi, 3.5rem);
-  line-height: 1.05;
+  line-height: 1.1;
   letter-spacing: -0.04em;
   text-wrap: balance;
 }

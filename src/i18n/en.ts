@@ -1,10 +1,11 @@
 const en = {
     // Hero
     "hero.location": "Santiago, Chile",
-    "hero.lead": "Analytics automation at a structured-credit firm.",
-    "hero.carpeta": "carpeta.cl is a paid clip service for 2 field-hockey teams.",
-    "hero.ava": "AVA is a field-hockey video analysis app.",
-    "hero.cta.lookout": "On the lookout for growth and ops engineering roles.",
+    "hero.lead":
+      "I am a UC engineering student; at ACFIN I build analytics products across structured-credit portfolios; I also build AVA, a field-hockey video-analysis app, and I run carpeta.cl.",
+    "hero.contact": "Contact",
+    "hero.cv": "CV",
+    "hero.cta.lookout": "I am looking at growth, product, and ops engineering roles after I graduate.",
     "language.group": "Language",
     "language.english": "English",
     "language.spanish": "Spanish",
@@ -46,13 +47,7 @@ const en = {
     "skills.tools": "Tools",
 
     // Experience
-    "experience.label": "Experience",
-    "experience.title": "Work.",
-    "experience.description": "Analytics products, native video analysis, and earlier roles.",
-    "experience.acfin.title": "Analytics products",
-    "experience.acfin.company": "ACFIN",
     "experience.acfin.period": "Feb 2026 – Present",
-    "experience.acfin.description": "",
     "experience.finapsys.title": "Frontend",
     "experience.finapsys.company": "Finapsys (health tech B2B SaaS)",
     "experience.finapsys.period": "Summer Internship 2024",
@@ -66,38 +61,10 @@ const en = {
     "experience.visionary.company": "Visionary",
     "experience.visionary.period": "Gap year 2021 – 2022",
     "experience.visionary.description": "Day-to-day e-commerce and POS: orders, inventory, wholesale, and in-store coverage.",
-    "experience.diagram.analytics": "Replay analytics illustration",
-    "experience.diagram.interface": "Replay interface illustration",
-    "experience.diagram.hotel": "Replay hotel illustration",
-    "experience.diagram.commerce": "Replay commerce illustration",
 
     // Personal projects
-    "personalProjects.label": "Work",
-    "personalProjects.raycast.title": "Zodme",
-    "personalProjects.raycast": "Raycast extension, published and open source. Date in, zodiac sign + short archetype out.",
-    "personalProjects.raycast.destination": "raycast.com, Zodme extension",
-    "personalProjects.videoAnalysis.title": "AVA",
-    "personalProjects.videoAnalysis.problem": "Getting from tags on a match to clips was a slow manual pass.",
-    "personalProjects.videoAnalysis.built": "I built the tagging-to-clips step.",
-    "personalProjects.videoAnalysis.result":
-      "Processing went from 30 minutes to 5 per match, across 23 matches and 175 clips.",
     "personalProjects.videoAnalysis.waitlistStatus": "Waitlist open.",
     "personalProjects.videoAnalysis.waitlist": "Join the AVA waitlist",
-    "personalProjects.videoAnalysis.evals": "Model evals",
-    "personalProjects.videoAnalysis.destination": "camilaescudero.cl/ava, field hockey app",
-    "personalProjects.scoreboard": "Goal scoreboard hardware prototype",
-    "personalProjects.clipLibrary.title": "carpeta.cl",
-    "personalProjects.clipLibrary.problem":
-      "Teams needed match clips they could open by concept, not a pile of files.",
-    "personalProjects.clipLibrary.built":
-      "I founded it and I run it. I built storage, delivery, and folders filtered by concept.",
-    "personalProjects.clipLibrary.result": "Serves 2 teams, both with me since April 2026.",
-    "personalProjects.clipLibrary.destination": "clip library",
-    "personalProjects.publishingPipeline.title": "One pipeline",
-    "personalProjects.publishingPipeline.connectLabel": "How they connect",
-    "personalProjects.publishingPipeline.connectsTo": "to",
-    "personalProjects.publishingPipeline": "AVA processes the match. carpeta.cl delivers the clips.",
-    "personalProjects.publishingPipeline.diagram.toggle": "How I ship it",
     "personalProjects.publishingPipeline.diagram.intro": "Per game, in order.",
     "personalProjects.publishingPipeline.diagram.list.1": "Receive the game footage.",
     "personalProjects.publishingPipeline.diagram.list.2":
@@ -108,7 +75,7 @@ const en = {
     "personalProjects.publishingPipeline.diagram.list.5":
       "In AVA: batch-export the video files, the scouting XML, and the JSON timestamp files.",
     "personalProjects.publishingPipeline.diagram.list.6":
-      "In the agent pipeline, separate from AVA: trigger Grok Bot to upload the video to R2, the match data and timestamps to the database, and the scouting XML, verify each step, and deploy the match on carpeta.cl.",
+      "Upload the video to R2, the match data and timestamps to the database, and the scouting XML. Check each upload, then publish the match on carpeta.cl.",
     "personalProjects.publishingPipeline.diagram.list.7":
       "Agent pipeline fallback, a dashed branch off the R2 step: upload the video to YouTube if the R2 video fails.",
     "personalProjects.publishingPipeline.diagram.group.ava": "AVA",
@@ -123,8 +90,8 @@ const en = {
     "personalProjects.publishingPipeline.diagram.step4.detail": "Select plays",
     "personalProjects.publishingPipeline.diagram.step5.title": "Export",
     "personalProjects.publishingPipeline.diagram.step5.detail": "Video, XML, JSON",
-    "personalProjects.publishingPipeline.diagram.step6.title": "Grok Bot",
-    "personalProjects.publishingPipeline.diagram.step6.detail": "Cloudflare upload",
+    "personalProjects.publishingPipeline.diagram.step6.title": "Upload",
+    "personalProjects.publishingPipeline.diagram.step6.detail": "Video, data, XML",
     "personalProjects.publishingPipeline.diagram.r2.title": "R2",
     "personalProjects.publishingPipeline.diagram.r2.detail": "Video",
     "personalProjects.publishingPipeline.diagram.database.title": "Database",
@@ -139,21 +106,13 @@ const en = {
     "personalProjects.publishingPipeline.diagram.deploys": "Deploys",
     "personalProjects.publishingPipeline.diagram.deploy": "carpeta.cl",
     "personalProjects.smallTools.label": "Small tools",
-    "personalProjects.smallTools.description":
-      "Utilities I shipped for my own use. Small on purpose.",
-    "personalProjects.acfin.title": "ACFIN",
-    "personalProjects.acfin.problem":
-      "Different structured-credit portfolios needed reconciled numbers across more than one currency.",
-    "personalProjects.acfin.built":
-      "I built and automated the analytics layer, down to how each portfolio's balances and credit metrics are defined.",
-    "personalProjects.acfin.result": "The portfolios include factoring and revolving cards.",
     "personalProjects.capital.title": "Capital",
     "personalProjects.capital":
       "Portfolio analytics: returns versus a VOO benchmark, risk, and look-through exposure. Live market data with automated daily closes. AI commentary on request.",
     "personalProjects.capital.destination": "camilaescudero.cl/capital, portfolio",
     "personalProjects.xmlViz.title": "XML Viz",
     "personalProjects.xmlViz":
-      "Analysis XML in; tag counts, label groups, and a match timeline out. The file stays in the browser.",
+      "Local viewer for analysis XML, with tag counts, label groups, and a match timeline. The file stays in the browser.",
     "personalProjects.xmlViz.destination": "camilaescudero.cl/xml, local viewer",
     "personalProjects.concat.title": "Join footage",
     "personalProjects.concat": "Match video split across files, joined in the browser. Nothing is uploaded.",
@@ -183,17 +142,35 @@ const en = {
 
     // Hockey
     "hockey.label": "Field hockey",
-    "hockey.player.role": "Player",
-    "hockey.player.period": "Since 2008",
+    "hockey.player.fact": "Player since 2008.",
     "hockey.player.destination": "FEHOCH player profile",
     "hockey.clubUc.role": "Coach, Club UC",
     "hockey.clubUc.period": "2023–2025",
     "hockey.fehoch.role": "Coach and coordination, FEHOCH",
     "hockey.fehoch.period": "Present",
-    "hockey.videoAnalyst.role": "Video analyst",
-    "hockey.videoAnalyst.period": "2025–present",
-    "hockey.videoAnalyst.destination": "carpeta.cl, match clips",
+    "hockey.fehoch.fact": "FEHOCH coaching and coordination of escuelas de menores.",
+    "hockey.clubUc.videoFact": "Video analysis at Club UC.",
+    "hockey.national.videoFact":
+      "Video-analysis role on the technical staff of the national women's team.",
     "hockey.coachingCv": "Coaching CV",
+
+    // Home
+    "home.caseStudy.title": "AVA and carpeta.cl",
+    "home.caseStudy.body": "Match footage is tagged in AVA and the clips are published on carpeta.cl.",
+    "home.caseStudy.published": "23 matches and 175 clips have been published for 2 teams since April 2026.",
+    "home.caseStudy.timing": "",
+    "home.caseStudy.carpeta.alt":
+      "carpeta.cl home page, with a public match clip and the list of public clip folders.",
+    "home.caseStudy.avaLink": "AVA",
+    "home.caseStudy.carpetaLink": "carpeta.cl",
+    "home.evals.line": "The first model upgrade tested for AVA was held back.",
+    "home.evals.link": "Model evals",
+    "home.acfin.title": "ACFIN",
+    "home.acfin.body":
+      "I work with different types of structured-credit portfolios, including factoring and revolving cards, and with the technical details of those portfolios. I build analytics products for that work.",
+    "home.earlier.label": "Earlier roles",
+    "home.contact.line": "I reply to email at the address below.",
+    "home.contact.cv": "Growth CV",
 
     // Contact
     "contact.label": "Contact",

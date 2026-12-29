@@ -3,10 +3,12 @@ import type { TranslationKey } from "./types";
 const es: Record<TranslationKey, string> = {
     // Hero
     "hero.location": "Santiago, Chile",
-    "hero.lead": "Automatización de analítica en una firma de crédito estructurado.",
-    "hero.carpeta": "carpeta.cl es un servicio pago de clips para 2 equipos de hockey.",
-    "hero.ava": "AVA es una app de análisis de video de hockey.",
-    "hero.cta.lookout": "Buscando roles de growth y ops engineering.",
+    "hero.lead":
+      "Soy estudiante de ingeniería en la UC; en ACFIN construyo productos de analítica para portafolios de crédito estructurado; también construyo AVA, una app de análisis de video de hockey césped, y opero carpeta.cl.",
+    "hero.contact": "Contacto",
+    "hero.cv": "CV",
+    "hero.cta.lookout":
+      "Después de titularme, estoy mirando roles de growth, producto y ops engineering.",
     "language.group": "Idioma",
     "language.english": "Inglés",
     "language.spanish": "Español",
@@ -48,13 +50,7 @@ const es: Record<TranslationKey, string> = {
     "skills.tools": "Herramientas",
 
     // Experience
-    "experience.label": "Experiencia",
-    "experience.title": "Trabajo.",
-    "experience.description": "Productos de analítica, análisis de video nativo y roles anteriores.",
-    "experience.acfin.title": "Productos de analítica",
-    "experience.acfin.company": "ACFIN",
     "experience.acfin.period": "Feb 2026 – Actualidad",
-    "experience.acfin.description": "",
     "experience.finapsys.title": "Frontend",
     "experience.finapsys.company": "Finapsys (health tech B2B SaaS)",
     "experience.finapsys.period": "Práctica de verano 2024",
@@ -68,38 +64,10 @@ const es: Record<TranslationKey, string> = {
     "experience.visionary.company": "Visionary",
     "experience.visionary.period": "Año sabático 2021 – 2022",
     "experience.visionary.description": "Operación diaria de e-commerce y PDV: pedidos, inventario, mayorista y cobertura en tienda.",
-    "experience.diagram.analytics": "Repetir la ilustración de analítica",
-    "experience.diagram.interface": "Repetir la ilustración de interfaz",
-    "experience.diagram.hotel": "Repetir la ilustración de hoteles",
-    "experience.diagram.commerce": "Repetir la ilustración de comercio",
 
     // Personal projects
-    "personalProjects.label": "Trabajo",
-    "personalProjects.raycast.title": "Zodme",
-    "personalProjects.raycast": "Extensión de Raycast, publicada y de código abierto. Fecha entra; signo zodiacal + arquetipo corto sale.",
-    "personalProjects.raycast.destination": "raycast.com, extensión Zodme",
-    "personalProjects.videoAnalysis.title": "AVA",
-    "personalProjects.videoAnalysis.problem": "Pasar de las etiquetas de un partido a los clips era un paso manual lento.",
-    "personalProjects.videoAnalysis.built": "Construí el paso de etiquetado a clips.",
-    "personalProjects.videoAnalysis.result":
-      "El procesamiento bajó de 30 minutos a 5 por partido, en 23 partidos y 175 clips.",
     "personalProjects.videoAnalysis.waitlistStatus": "Lista de espera abierta.",
     "personalProjects.videoAnalysis.waitlist": "Únete a la lista de espera de AVA",
-    "personalProjects.videoAnalysis.evals": "Evals de modelos",
-    "personalProjects.videoAnalysis.destination": "camilaescudero.cl/ava, app de hockey",
-    "personalProjects.scoreboard": "Prototipo de hardware de marcador de goles",
-    "personalProjects.clipLibrary.title": "carpeta.cl",
-    "personalProjects.clipLibrary.problem":
-      "Los equipos necesitaban clips del partido por concepto, no un montón de archivos.",
-    "personalProjects.clipLibrary.built":
-      "La fundé y la opero. Construí el almacenamiento, la entrega y las carpetas filtradas por concepto.",
-    "personalProjects.clipLibrary.result": "Atiende a 2 equipos, los dos conmigo desde abril de 2026.",
-    "personalProjects.clipLibrary.destination": "biblioteca de clips",
-    "personalProjects.publishingPipeline.title": "Un pipeline",
-    "personalProjects.publishingPipeline.connectLabel": "Cómo se conectan",
-    "personalProjects.publishingPipeline.connectsTo": "a",
-    "personalProjects.publishingPipeline": "AVA procesa el partido. carpeta.cl entrega los clips.",
-    "personalProjects.publishingPipeline.diagram.toggle": "Cómo lo publico",
     "personalProjects.publishingPipeline.diagram.intro": "Por partido, en orden.",
     "personalProjects.publishingPipeline.diagram.list.1": "Recibir el metraje del partido.",
     "personalProjects.publishingPipeline.diagram.list.2":
@@ -110,7 +78,7 @@ const es: Record<TranslationKey, string> = {
     "personalProjects.publishingPipeline.diagram.list.5":
       "En AVA: exportar por lote los archivos de video, el XML de scouting y los JSON con las marcas de tiempo.",
     "personalProjects.publishingPipeline.diagram.list.6":
-      "En el pipeline del agente, independiente de AVA: activar Grok Bot para subir el video a R2, los datos del partido y las marcas de tiempo a la base de datos y el XML de scouting, verificar cada paso, y publicar el partido en carpeta.cl.",
+      "Subir el video a R2, los datos del partido y las marcas de tiempo a la base de datos, y el XML de scouting. Revisar cada carga y publicar el partido en carpeta.cl.",
     "personalProjects.publishingPipeline.diagram.list.7":
       "Respaldo del pipeline del agente, rama punteada desde R2: subir el video a YouTube si falla el video en R2.",
     "personalProjects.publishingPipeline.diagram.group.ava": "AVA",
@@ -125,8 +93,8 @@ const es: Record<TranslationKey, string> = {
     "personalProjects.publishingPipeline.diagram.step4.detail": "Elegir jugadas",
     "personalProjects.publishingPipeline.diagram.step5.title": "Exportar",
     "personalProjects.publishingPipeline.diagram.step5.detail": "Video, XML, JSON",
-    "personalProjects.publishingPipeline.diagram.step6.title": "Grok Bot",
-    "personalProjects.publishingPipeline.diagram.step6.detail": "Carga en Cloudflare",
+    "personalProjects.publishingPipeline.diagram.step6.title": "Subir",
+    "personalProjects.publishingPipeline.diagram.step6.detail": "Video, datos, XML",
     "personalProjects.publishingPipeline.diagram.r2.title": "R2",
     "personalProjects.publishingPipeline.diagram.r2.detail": "Video",
     "personalProjects.publishingPipeline.diagram.database.title": "Base de datos",
@@ -141,21 +109,13 @@ const es: Record<TranslationKey, string> = {
     "personalProjects.publishingPipeline.diagram.deploys": "Publica",
     "personalProjects.publishingPipeline.diagram.deploy": "carpeta.cl",
     "personalProjects.smallTools.label": "Herramientas pequeñas",
-    "personalProjects.smallTools.description":
-      "Utilidades que publiqué para uso propio. Chicas a propósito.",
-    "personalProjects.acfin.title": "ACFIN",
-    "personalProjects.acfin.problem":
-      "Distintos portafolios de crédito estructurado necesitaban cifras conciliadas en más de una moneda.",
-    "personalProjects.acfin.built":
-      "Construí y automaticé la capa de analítica, hasta cómo se definen los saldos y las métricas de crédito de cada portafolio.",
-    "personalProjects.acfin.result": "Los portafolios incluyen factoring y tarjetas revolving.",
     "personalProjects.capital.title": "Capital",
     "personalProjects.capital":
       "Analítica de portafolio: retornos frente a un benchmark VOO, riesgo y exposición look-through. Datos de mercado en vivo con cierres diarios automatizados. Comentario de IA a pedido.",
     "personalProjects.capital.destination": "camilaescudero.cl/capital, portafolio",
     "personalProjects.xmlViz.title": "XML Viz",
     "personalProjects.xmlViz":
-      "XML de análisis de entrada; conteo de tags, grupos de etiquetas y una línea de tiempo del partido de salida. El archivo se queda en el navegador.",
+      "Visor local de XML de análisis, con conteo de tags, grupos de etiquetas y una línea de tiempo del partido. El archivo se queda en el navegador.",
     "personalProjects.xmlViz.destination": "camilaescudero.cl/xml, visor local",
     "personalProjects.concat.title": "Unir video",
     "personalProjects.concat": "Video de un partido en varios archivos, unido en el navegador. No se sube nada.",
@@ -185,17 +145,36 @@ const es: Record<TranslationKey, string> = {
 
     // Hockey
     "hockey.label": "Hockey sobre césped",
-    "hockey.player.role": "Jugadora",
-    "hockey.player.period": "Desde 2008",
+    "hockey.player.fact": "Jugadora desde 2008.",
     "hockey.player.destination": "Perfil de jugadora en FEHOCH",
     "hockey.clubUc.role": "Entrenadora, Club UC",
     "hockey.clubUc.period": "2023–2025",
     "hockey.fehoch.role": "Entrenadora y coordinación, FEHOCH",
     "hockey.fehoch.period": "Actualidad",
-    "hockey.videoAnalyst.role": "Analista de video",
-    "hockey.videoAnalyst.period": "2025–actualidad",
-    "hockey.videoAnalyst.destination": "carpeta.cl, clips de partidos",
+    "hockey.fehoch.fact": "Entrenamiento y coordinación FEHOCH de escuelas de menores.",
+    "hockey.clubUc.videoFact": "Análisis de video en Club UC.",
+    "hockey.national.videoFact":
+      "Rol de análisis de video en el cuerpo técnico de la selección femenina.",
     "hockey.coachingCv": "CV de entrenadora",
+
+    // Home
+    "home.caseStudy.title": "AVA y carpeta.cl",
+    "home.caseStudy.body": "El metraje del partido se etiqueta en AVA y los clips se publican en carpeta.cl.",
+    "home.caseStudy.published":
+      "Se han publicado 23 partidos y 175 clips para 2 equipos desde abril de 2026.",
+    "home.caseStudy.timing": "",
+    "home.caseStudy.carpeta.alt":
+      "Página de inicio de carpeta.cl, con un clip público de partido y la lista de carpetas públicas.",
+    "home.caseStudy.avaLink": "AVA",
+    "home.caseStudy.carpetaLink": "carpeta.cl",
+    "home.evals.line": "La primera actualización de modelo probada para AVA quedó en pausa.",
+    "home.evals.link": "Evals de modelos",
+    "home.acfin.title": "ACFIN",
+    "home.acfin.body":
+      "Trabajo con distintos tipos de portafolios de crédito estructurado, incluidos factoring y tarjetas revolving, y con los detalles técnicos de esos portafolios. Construyo productos de analítica para ese trabajo.",
+    "home.earlier.label": "Roles anteriores",
+    "home.contact.line": "Respondo el correo en la dirección de abajo.",
+    "home.contact.cv": "CV de growth",
 
     // Contact
     "contact.label": "Contacto",

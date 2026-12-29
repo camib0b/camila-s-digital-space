@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const sectionEyebrowClassName =
-  "font-mono text-[11px] font-normal uppercase tracking-[0.22em] text-muted-foreground";
+  "font-mono text-[11px] font-normal uppercase leading-[1.2] tracking-[0.22em] text-muted-foreground";
 
 type SectionEyebrowElement = "p" | "h2" | "h3";
 
