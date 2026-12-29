@@ -2,10 +2,11 @@ const en = {
     // Hero
     "hero.location": "Santiago, Chile",
     "hero.lead":
-      "I am a UC engineering student; at ACFIN I build analytics products across structured-credit portfolios; I also build AVA, a field-hockey video-analysis app, and I run carpeta.cl.",
+      "UC engineering student. At ACFIN I build analytics products for structured-credit portfolios. I also build AVA, a field-hockey video-analysis app, and run carpeta.cl.",
     "hero.contact": "Contact",
     "hero.cv": "CV",
-    "hero.cta.lookout": "I am looking at growth, product, and ops engineering roles after I graduate.",
+    "hero.cta.lookout": "Looking for growth, product, and ops engineering roles after I graduate.",
+    "home.hero.artifact.alt": "AVA tagging view, with the match pitch and the event panel.",
     "language.group": "Language",
     "language.english": "English",
     "language.spanish": "Spanish",
@@ -151,25 +152,26 @@ const en = {
     "hockey.fehoch.fact": "FEHOCH coaching and coordination of escuelas de menores.",
     "hockey.clubUc.videoFact": "Video analysis at Club UC.",
     "hockey.national.videoFact":
-      "Video-analysis role on the technical staff of the national women's team.",
+      "Video analyst with Las Diablas, and video analyst with Team Chile's staff at the FIH Women's Junior World Cup, Santiago 2025.",
     "hockey.coachingCv": "Coaching CV",
 
     // Home
     "home.caseStudy.title": "AVA and carpeta.cl",
-    "home.caseStudy.body": "Match footage is tagged in AVA and the clips are published on carpeta.cl.",
+    "home.caseStudy.body": "I tag match footage in AVA and publish the clips on carpeta.cl.",
     "home.caseStudy.published": "23 matches and 175 clips have been published for 2 teams since April 2026.",
-    "home.caseStudy.timing": "",
     "home.caseStudy.carpeta.alt":
-      "carpeta.cl home page, with a public match clip and the list of public clip folders.",
+      "carpeta.cl public clip folders, including UC Sub-16 A, UC Primera B, Torneo Nacional Primera A, and Torneo Nacional Sub-16.",
+    "home.caseStudy.presentation.caption": "AVA Presentation tab, with three selected short-corner clips.",
+    "home.caseStudy.carpeta.caption": "Public clip folders on carpeta.cl.",
     "home.caseStudy.avaLink": "AVA",
     "home.caseStudy.carpetaLink": "carpeta.cl",
-    "home.evals.line": "The first model upgrade tested for AVA was held back.",
+    "home.evals.line": "I test models before they go into AVA. The first upgrade I tested was held back.",
     "home.evals.link": "Model evals",
     "home.acfin.title": "ACFIN",
     "home.acfin.body":
-      "I work with different types of structured-credit portfolios, including factoring and revolving cards, and with the technical details of those portfolios. I build analytics products for that work.",
+      "Since Feb 2026. I build analytics products for different types of structured-credit portfolios, including factoring and revolving cards, which means learning how each one's balances and credit metrics are defined.",
     "home.earlier.label": "Earlier roles",
-    "home.contact.line": "I reply to email at the address below.",
+    "home.contact.line": "Email is the best way to reach me.",
     "home.contact.cv": "Growth CV",
 
     // Contact

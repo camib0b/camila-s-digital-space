@@ -1,52 +1,58 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import type { HomeShot as HomeShotData } from "@/content/home";
+import type { HomeShot as HomeShotData, HomeShotSource } from "@/content/home";
 import { cn } from "@/lib/utils";
 
-const HOME_SHOT_SIZES = "(min-width: 1024px) 36rem, calc(100vw - 3rem)";
+const DEFAULT_HOME_SHOT_SIZES = "(min-width: 1024px) 36rem, calc(100vw - 3rem)";
 
 type HomeShotProps = {
   shot: HomeShotData;
   className?: string;
+  sizes?: string;
   priority?: boolean;
 };
 
-function webpSrcSet(shot: HomeShotData): string {
-  return `${shot.sources.webp1280} 1280w, ${shot.sources.webp1920} 1920w`;
+function sourceSet(sources: readonly HomeShotSource[]): string {
+  return sources.map((source) => `${source.src} ${source.width}w`).join(", ");
 }
 
-function avifSrcSet(shot: HomeShotData): string | null {
-  if (shot.sources.avif1280 === undefined || shot.sources.avif1920 === undefined) {
-    return null;
-  }
-  return `${shot.sources.avif1280} 1280w, ${shot.sources.avif1920} 1920w`;
+function fallbackSource(sources: readonly HomeShotSource[]): string {
+  return sources[0]?.src ?? "";
 }
 
-const HomeShot = ({ shot, className, priority = false }: HomeShotProps) => {
+const HomeShot = ({
+  shot,
+  className,
+  sizes = DEFAULT_HOME_SHOT_SIZES,
+  priority = false,
+}: HomeShotProps) => {
   const { t } = useLanguage();
-  const avifSet = avifSrcSet(shot);
+  const webpSet = sourceSet(shot.webp);
+  const avifSet = shot.avif ? sourceSet(shot.avif) : null;
 
   return (
-    <figure
-      className={cn(
-        "home-shot overflow-hidden rounded-[var(--radius)] border border-muted-foreground bg-card",
-        className,
-      )}
-    >
-      <picture>
-        {avifSet ? <source type="image/avif" srcSet={avifSet} sizes={HOME_SHOT_SIZES} /> : null}
-        <source type="image/webp" srcSet={webpSrcSet(shot)} sizes={HOME_SHOT_SIZES} />
-        <img
-          className="home-shot-image block h-auto w-full"
-          src={shot.sources.webp1280}
-          srcSet={webpSrcSet(shot)}
-          sizes={HOME_SHOT_SIZES}
-          width={shot.width}
-          height={shot.height}
-          alt={t(shot.altKey)}
-          decoding="async"
-          loading={priority ? "eager" : "lazy"}
-        />
-      </picture>
+    <figure className={cn("min-w-0", className)}>
+      <div className="home-shot overflow-hidden rounded-md border border-border bg-card">
+        <picture>
+          {avifSet ? <source type="image/avif" srcSet={avifSet} sizes={sizes} /> : null}
+          <source type="image/webp" srcSet={webpSet} sizes={sizes} />
+          <img
+            className="home-shot-image block h-auto w-full"
+            src={fallbackSource(shot.webp)}
+            srcSet={webpSet}
+            sizes={sizes}
+            width={shot.width}
+            height={shot.height}
+            alt={t(shot.altKey)}
+            decoding="async"
+            loading={priority ? "eager" : "lazy"}
+          />
+        </picture>
+      </div>
+      {shot.captionKey ? (
+        <figcaption className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {t(shot.captionKey)}
+        </figcaption>
+      ) : null}
     </figure>
   );
 };

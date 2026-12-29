@@ -1,18 +1,14 @@
-import taggingAvif1280 from "@/assets/ava/tagging-1280.avif";
-import taggingAvif1920 from "@/assets/ava/tagging-1920.avif";
-import taggingWebp1280 from "@/assets/ava/tagging-1280.webp";
-import taggingWebp1920 from "@/assets/ava/tagging-1920.webp";
+import heroAvif960 from "@/assets/home/hero-ava-tagging-960.avif";
+import heroAvif1480 from "@/assets/home/hero-ava-tagging-1480.avif";
+import heroWebp960 from "@/assets/home/hero-ava-tagging-960.webp";
+import heroWebp1480 from "@/assets/home/hero-ava-tagging-1480.webp";
 import presentationAvif1280 from "@/assets/ava/presentation-1280.avif";
 import presentationAvif1920 from "@/assets/ava/presentation-1920.avif";
 import presentationWebp1280 from "@/assets/ava/presentation-1280.webp";
 import presentationWebp1920 from "@/assets/ava/presentation-1920.webp";
-import carpetaWebp1280 from "@/assets/projects/carpeta-cl-1280.webp";
-import carpetaWebp1920 from "@/assets/projects/carpeta-cl-1920.webp";
+import carpetaFoldersWebp960 from "@/assets/home/carpeta-folders-960.webp";
+import carpetaFoldersWebp1360 from "@/assets/home/carpeta-folders-1360.webp";
 import type { TranslationKey } from "@/i18n/types";
-
-/** Shared AVA window crop. Home shots use this ratio so the three frames match. */
-export const HOME_SHOT_WIDTH = 2972;
-export const HOME_SHOT_HEIGHT = 1878;
 
 export const HOME_EVALS_HREF = "/evals";
 export const HOME_CV_HREF = "/cv";
@@ -20,72 +16,66 @@ export const HOME_GROWTH_CV_HREF = "/cv/growth";
 export const HOME_HOCKEY_CV_HREF = "/cv/hockey";
 export const HOME_CARPETA_HREF = "https://carpeta.cl/";
 
-export type HomeShotSources = {
-  avif1280?: string;
-  avif1920?: string;
-  webp1280: string;
-  webp1920: string;
+export type HomeShotSource = {
+  src: string;
+  width: number;
 };
 
 export type HomeShot = {
   id: string;
-  sources: HomeShotSources;
+  webp: readonly HomeShotSource[];
+  avif?: readonly HomeShotSource[];
   altKey: TranslationKey;
+  captionKey?: TranslationKey;
   width: number;
   height: number;
 };
 
 /**
  * Single hero artifact. Swap the files and alt key here when a photo or clip
- * replaces the AVA tagging screenshot.
+ * replaces the AVA tagging crop.
  */
 export const HOME_HERO_ARTIFACT: HomeShot = {
   id: "hero-artifact",
-  sources: {
-    avif1280: taggingAvif1280,
-    avif1920: taggingAvif1920,
-    webp1280: taggingWebp1280,
-    webp1920: taggingWebp1920,
-  },
-  altKey: "ava.modes.tagging.alt",
-  width: HOME_SHOT_WIDTH,
-  height: HOME_SHOT_HEIGHT,
+  avif: [
+    { src: heroAvif960, width: 960 },
+    { src: heroAvif1480, width: 1480 },
+  ],
+  webp: [
+    { src: heroWebp960, width: 960 },
+    { src: heroWebp1480, width: 1480 },
+  ],
+  altKey: "home.hero.artifact.alt",
+  width: 1480,
+  height: 800,
 };
 
 export const HOME_CASE_STUDY_SHOTS: readonly HomeShot[] = [
   {
-    id: "ava-tagging",
-    sources: {
-      avif1280: taggingAvif1280,
-      avif1920: taggingAvif1920,
-      webp1280: taggingWebp1280,
-      webp1920: taggingWebp1920,
-    },
-    altKey: "ava.modes.tagging.alt",
-    width: HOME_SHOT_WIDTH,
-    height: HOME_SHOT_HEIGHT,
-  },
-  {
     id: "ava-presentation",
-    sources: {
-      avif1280: presentationAvif1280,
-      avif1920: presentationAvif1920,
-      webp1280: presentationWebp1280,
-      webp1920: presentationWebp1920,
-    },
+    avif: [
+      { src: presentationAvif1280, width: 1280 },
+      { src: presentationAvif1920, width: 1920 },
+    ],
+    webp: [
+      { src: presentationWebp1280, width: 1280 },
+      { src: presentationWebp1920, width: 1920 },
+    ],
     altKey: "ava.modes.presentation.alt",
-    width: HOME_SHOT_WIDTH,
-    height: HOME_SHOT_HEIGHT,
+    captionKey: "home.caseStudy.presentation.caption",
+    width: 1920,
+    height: 1213,
   },
   {
-    id: "carpeta-cl",
-    sources: {
-      webp1280: carpetaWebp1280,
-      webp1920: carpetaWebp1920,
-    },
+    id: "carpeta-folders",
+    webp: [
+      { src: carpetaFoldersWebp960, width: 960 },
+      { src: carpetaFoldersWebp1360, width: 1360 },
+    ],
     altKey: "home.caseStudy.carpeta.alt",
-    width: HOME_SHOT_WIDTH,
-    height: HOME_SHOT_HEIGHT,
+    captionKey: "home.caseStudy.carpeta.caption",
+    width: 1360,
+    height: 716,
   },
 ];
 

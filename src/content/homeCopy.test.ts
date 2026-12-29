@@ -13,7 +13,8 @@ const homeKeys = [
   "home.caseStudy.title",
   "home.caseStudy.body",
   "home.caseStudy.published",
-  "home.caseStudy.timing",
+  "home.caseStudy.presentation.caption",
+  "home.caseStudy.carpeta.caption",
   "home.evals.line",
   "home.acfin.body",
   "hockey.player.fact",
@@ -83,17 +84,41 @@ describe("home copy", () => {
     expect(en["home.acfin.body"]).toContain("factoring and revolving cards");
     expect(home.match(/11-hotel/g)).toEqual(["11-hotel"]);
     expect(en["hero.lead"]).toBe(
-      "I am a UC engineering student; at ACFIN I build analytics products across structured-credit portfolios; I also build AVA, a field-hockey video-analysis app, and I run carpeta.cl.",
+      "UC engineering student. At ACFIN I build analytics products for structured-credit portfolios. I also build AVA, a field-hockey video-analysis app, and run carpeta.cl.",
     );
     expect(en["hero.cta.lookout"]).toBe(
-      "I am looking at growth, product, and ops engineering roles after I graduate.",
+      "Looking for growth, product, and ops engineering roles after I graduate.",
     );
-    expect(es["hero.lead"]).toContain("estudiante de ingeniería en la UC");
-    expect(es["hero.cta.lookout"]).toContain("ops engineering");
+    expect(es["hero.lead"]).toBe(
+      "Estudiante de ingeniería UC. En ACFIN construyo productos de analítica para portafolios de crédito estructurado. También construyo AVA, una app de análisis de video de hockey césped, y opero carpeta.cl.",
+    );
+    expect(es["hero.cta.lookout"]).toBe(
+      "Busco roles de growth, producto y ops engineering después de titularme.",
+    );
+    expect(en["hero.cta.lookout"]).not.toMatch(/20\d\d/);
+    expect(es["hero.cta.lookout"]).not.toMatch(/20\d\d/);
     expect(en["hero.lead"]).not.toMatch(/revenue|larrain|power bi/i);
-    expect(en["home.caseStudy.timing"]).toBe("");
-    expect(en["home.contact.line"]).toBe("I reply to email at the address below.");
-    expect(en["home.evals.line"]).toBe("The first model upgrade tested for AVA was held back.");
+    expect(en["home.caseStudy.body"]).toBe("I tag match footage in AVA and publish the clips on carpeta.cl.");
+    expect(en["home.contact.line"]).toBe("Email is the best way to reach me.");
+    expect(es["home.contact.line"]).toBe("La mejor forma de contactarme es por correo.");
+    expect(en["home.evals.line"]).toBe(
+      "I test models before they go into AVA. The first upgrade I tested was held back.",
+    );
+    expect(es["home.evals.line"]).toBe(
+      "Pruebo modelos antes de que entren a AVA. La primera actualización que probé quedó en pausa.",
+    );
+    expect(en["home.acfin.body"]).toBe(
+      "Since Feb 2026. I build analytics products for different types of structured-credit portfolios, including factoring and revolving cards, which means learning how each one's balances and credit metrics are defined.",
+    );
+    expect(es["home.acfin.body"]).toBe(
+      "Desde feb 2026. Construyo productos de analítica para distintos tipos de portafolios de crédito estructurado, incluidos factoring y tarjetas revolving, lo que implica entender cómo se definen los saldos y métricas de crédito de cada uno.",
+    );
+    expect(en["hockey.national.videoFact"]).toBe(
+      "Video analyst with Las Diablas, and video analyst with Team Chile's staff at the FIH Women's Junior World Cup, Santiago 2025.",
+    );
+    expect(es["hockey.national.videoFact"]).toBe(
+      "Videoanalista con Las Diablas, y videoanalista en el staff de Chile en el Mundial Junior Femenino FIH, Santiago 2025.",
+    );
     expect(joined(en, homeKeys)).not.toMatch(/\bFounder\b/);
     expect(en["home.caseStudy.body"]).not.toMatch(/30|175|2 teams/);
     expect(en["hockey.national.videoFact"]).not.toMatch(/AVA|carpeta/);
@@ -149,7 +174,7 @@ describe("home copy", () => {
     }
     expect(es["home.caseStudy.published"]).toContain("abril de 2026");
     expect(es["home.caseStudy.body"]).toBe(
-      "El metraje del partido se etiqueta en AVA y los clips se publican en carpeta.cl.",
+      "Etiqueto el video del partido en AVA y publico los clips en carpeta.cl.",
     );
     expect(es["cv.growth.a3.title"]).toBe("Practicante de asset management");
     expect(en["personalProjects.xmlViz"]).not.toMatch(/\bin;|\bout\b/);

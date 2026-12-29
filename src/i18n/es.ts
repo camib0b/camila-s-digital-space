@@ -4,11 +4,12 @@ const es: Record<TranslationKey, string> = {
     // Hero
     "hero.location": "Santiago, Chile",
     "hero.lead":
-      "Soy estudiante de ingeniería en la UC; en ACFIN construyo productos de analítica para portafolios de crédito estructurado; también construyo AVA, una app de análisis de video de hockey césped, y opero carpeta.cl.",
+      "Estudiante de ingeniería UC. En ACFIN construyo productos de analítica para portafolios de crédito estructurado. También construyo AVA, una app de análisis de video de hockey césped, y opero carpeta.cl.",
     "hero.contact": "Contacto",
     "hero.cv": "CV",
     "hero.cta.lookout":
-      "Después de titularme, estoy mirando roles de growth, producto y ops engineering.",
+      "Busco roles de growth, producto y ops engineering después de titularme.",
+    "home.hero.artifact.alt": "Vista de etiquetado de AVA, con la cancha del partido y el panel de eventos.",
     "language.group": "Idioma",
     "language.english": "Inglés",
     "language.spanish": "Español",
@@ -154,26 +155,27 @@ const es: Record<TranslationKey, string> = {
     "hockey.fehoch.fact": "Entrenamiento y coordinación FEHOCH de escuelas de menores.",
     "hockey.clubUc.videoFact": "Análisis de video en Club UC.",
     "hockey.national.videoFact":
-      "Rol de análisis de video en el cuerpo técnico de la selección femenina.",
+      "Videoanalista con Las Diablas, y videoanalista en el staff de Chile en el Mundial Junior Femenino FIH, Santiago 2025.",
     "hockey.coachingCv": "CV de entrenadora",
 
     // Home
     "home.caseStudy.title": "AVA y carpeta.cl",
-    "home.caseStudy.body": "El metraje del partido se etiqueta en AVA y los clips se publican en carpeta.cl.",
+    "home.caseStudy.body": "Etiqueto el video del partido en AVA y publico los clips en carpeta.cl.",
     "home.caseStudy.published":
       "Se han publicado 23 partidos y 175 clips para 2 equipos desde abril de 2026.",
-    "home.caseStudy.timing": "",
     "home.caseStudy.carpeta.alt":
-      "Página de inicio de carpeta.cl, con un clip público de partido y la lista de carpetas públicas.",
+      "Carpetas públicas de clips en carpeta.cl, incluidas UC Sub-16 A, UC Primera B, Torneo Nacional Primera A y Torneo Nacional Sub-16.",
+    "home.caseStudy.presentation.caption": "Pestaña Presentación de AVA, con tres clips de córner corto seleccionados.",
+    "home.caseStudy.carpeta.caption": "Carpetas públicas de clips en carpeta.cl.",
     "home.caseStudy.avaLink": "AVA",
     "home.caseStudy.carpetaLink": "carpeta.cl",
-    "home.evals.line": "La primera actualización de modelo probada para AVA quedó en pausa.",
+    "home.evals.line": "Pruebo modelos antes de que entren a AVA. La primera actualización que probé quedó en pausa.",
     "home.evals.link": "Evals de modelos",
     "home.acfin.title": "ACFIN",
     "home.acfin.body":
-      "Trabajo con distintos tipos de portafolios de crédito estructurado, incluidos factoring y tarjetas revolving, y con los detalles técnicos de esos portafolios. Construyo productos de analítica para ese trabajo.",
+      "Desde feb 2026. Construyo productos de analítica para distintos tipos de portafolios de crédito estructurado, incluidos factoring y tarjetas revolving, lo que implica entender cómo se definen los saldos y métricas de crédito de cada uno.",
     "home.earlier.label": "Roles anteriores",
-    "home.contact.line": "Respondo el correo en la dirección de abajo.",
+    "home.contact.line": "La mejor forma de contactarme es por correo.",
     "home.contact.cv": "CV de growth",
 
     // Contact

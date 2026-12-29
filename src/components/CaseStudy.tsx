@@ -6,7 +6,6 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const CaseStudy = () => {
   const { t } = useLanguage();
-  const timingLine = t("home.caseStudy.timing");
 
   return (
     <section id="case-study" className="border-t border-border py-16 md:py-20">
@@ -21,13 +20,13 @@ const CaseStudy = () => {
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
             {t("home.caseStudy.published")}
           </p>
-          {timingLine ? (
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">{timingLine}</p>
-          ) : null}
-
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
             {HOME_CASE_STUDY_SHOTS.map((shot) => (
-              <HomeShot key={shot.id} shot={shot} />
+              <HomeShot
+                key={shot.id}
+                shot={shot}
+                sizes="(min-width: 768px) 30rem, calc(100vw - 3rem)"
+              />
             ))}
           </div>
 
