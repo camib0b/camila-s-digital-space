@@ -124,6 +124,12 @@ describe("home copy", () => {
     expect(en["hockey.national.videoFact"]).not.toMatch(/AVA|carpeta/);
     expect(en["personalProjects.publishingPipeline.diagram.list.6"]).not.toMatch(/Grok Bot/);
     expect(en["personalProjects.publishingPipeline.diagram.step6.title"]).toBe("Upload");
+    expect(en["personalProjects.publishingPipeline.diagram.r2.title"]).toBe("Video storage (Cloudflare R2)");
+    expect(es["personalProjects.publishingPipeline.diagram.r2.title"]).toBe(
+      "Almacenamiento de video (Cloudflare R2)",
+    );
+    expect(en["personalProjects.smallTools.label"]).toBe("Small tools");
+    expect(es["personalProjects.smallTools.label"]).toBe("Herramientas");
 
     expect(en["home.acfin.body"].toLowerCase()).not.toMatch(/intern|hour|rollout|dashboard/);
   });

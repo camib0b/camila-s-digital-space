@@ -36,50 +36,58 @@ const EarlierRolesAndTools = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="earlier-roles" className="border-t border-border py-16 md:py-20">
-      <div className="container px-6 md:px-8">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-xl font-medium leading-[1.2] tracking-tight text-foreground md:text-2xl">
-            {t("home.earlier.label")}
-          </h2>
-          <ul className="mt-6 space-y-4">
-            {homeEarlierRoleIds.map((roleId) => {
-              const copy = earlierRoleCopy[roleId];
-              return (
-                <li key={roleId} className="min-w-0">
-                  <p className="text-base leading-relaxed text-foreground">
-                    <span className="font-medium">{t(copy.companyKey)}</span>
-                    {" · "}
-                    {t(copy.titleKey)}
-                    {" · "}
-                    <span className="tabular-nums text-muted-foreground">{t(copy.periodKey)}</span>
-                  </p>
-                  <p className="mt-1 text-base leading-relaxed text-muted-foreground">
-                    {t(copy.descriptionKey)}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-
-          <h3 className="mt-10 text-lg font-medium leading-[1.3] tracking-tight text-foreground">
-            {t("personalProjects.smallTools.label")}
-          </h3>
-          <ul className="mt-4 space-y-4">
-            {homeSmallTools.map((tool) => (
-              <li key={tool.id} className="min-w-0">
-                <DestinationHintLink
-                  title={t(tool.titleKey)}
-                  destination={t(tool.destinationKey)}
-                  target={tool.link}
-                />
-                <p className="mt-1 text-base leading-relaxed text-muted-foreground">{t(tool.descriptionKey)}</p>
-              </li>
-            ))}
-          </ul>
+    <>
+      <section id="earlier-roles" className="border-t border-border py-16 md:py-20">
+        <div className="container px-6 md:px-8">
+          <div className="mx-auto max-w-5xl">
+            <h2 className="text-xl font-medium leading-[1.2] tracking-tight text-foreground md:text-2xl">
+              {t("home.earlier.label")}
+            </h2>
+            <ul className="mt-6 space-y-4">
+              {homeEarlierRoleIds.map((roleId) => {
+                const copy = earlierRoleCopy[roleId];
+                return (
+                  <li key={roleId} className="min-w-0">
+                    <p className="text-base leading-relaxed text-foreground">
+                      <span className="font-medium">{t(copy.companyKey)}</span>
+                      {" · "}
+                      {t(copy.titleKey)}
+                      {" · "}
+                      <span className="tabular-nums text-muted-foreground">{t(copy.periodKey)}</span>
+                    </p>
+                    <p className="mt-1 text-base leading-relaxed text-muted-foreground">
+                      {t(copy.descriptionKey)}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section id="small-tools" className="border-t border-border py-16 md:py-20">
+        <div className="container px-6 md:px-8">
+          <div className="mx-auto max-w-5xl">
+            <h2 className="text-xl font-medium leading-[1.2] tracking-tight text-foreground md:text-2xl">
+              {t("personalProjects.smallTools.label")}
+            </h2>
+            <ul className="mt-6 space-y-4">
+              {homeSmallTools.map((tool) => (
+                <li key={tool.id} className="min-w-0">
+                  <DestinationHintLink
+                    title={t(tool.titleKey)}
+                    destination={t(tool.destinationKey)}
+                    target={tool.link}
+                  />
+                  <p className="mt-1 text-base leading-relaxed text-muted-foreground">{t(tool.descriptionKey)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    </>
   );
 };
 
