@@ -31,9 +31,6 @@ const Hero = () => {
                 {t("hero.cv")}
               </Link>
             </div>
-            <p className="mt-5 max-w-xl animate-fade-up-delay-3 text-base leading-relaxed text-muted-foreground">
-              {t("hero.cta.lookout")}
-            </p>
           </div>
 
           <div className="min-w-0 animate-fade-up-delay-2">
