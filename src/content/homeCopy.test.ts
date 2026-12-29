@@ -113,8 +113,12 @@ describe("home copy", () => {
       "Built and automated the analytics layer across different structured-credit portfolios, including factoring and revolving cards, with reconciled multi-currency books.",
     );
     expect(en["cv.growth.pipeline.ava"]).toBe(
-      "Built AVA, a tagging-to-clips pipeline that cut processing from 30 minutes to 5 per match, across 23 matches and 175 clips.",
+      "Built AVA, a tagging-to-clips pipeline used across 23 matches and 175 clips.",
     );
+    expect(en["cv.publishingPipeline.description"]).not.toMatch(/30 minutes|50 minutes|minutes to 5/);
+    expect(es["cv.publishingPipeline.description"]).not.toMatch(/30 minutos|50 minutos|minutos a 5/);
+    expect(en["ava.hero.proof"]).not.toMatch(/30 minutes|50 minutes|minutes to 5/);
+    expect(es["ava.hero.proof"]).not.toMatch(/30 minutos|50 minutos|minutos a 5/);
     expect(en["cv.growth.pipeline.carpeta"]).toContain("Founded and run");
     expect(en["cv.growth.pipeline.carpeta"]).toContain("both with me since April 2026");
     expect(en["cv.growth.summary"]).toBe("Analytics automation at a structured-credit firm.");

@@ -232,7 +232,7 @@ const es: Record<TranslationKey, string> = {
     "cv.publishingPipeline.title": "Pipeline de publicación agéntico",
     "cv.publishingPipeline.type": "Caso de estudio",
     "cv.publishingPipeline.description":
-      "Construí un pipeline de publicación independiente para carpeta.cl: un agente de IA recodifica video, aloja clips, escribe la base de datos, sube XML de scouting y verifica cada paso. 23 partidos y 175 clips publicados; trabajo manual por partido de unos 30 minutos a 5 (estimado).",
+      "Construí un pipeline de publicación independiente para carpeta.cl: un agente de IA recodifica video, aloja clips, escribe la base de datos, sube XML de scouting y verifica cada paso. 23 partidos y 175 clips publicados.",
     "cv.fleetOptimizer.title": "Optimizador de Asignación de Motores de Flota de Aeronaves",
     "cv.fleetOptimizer.type": "Proyecto de Curso — Métodos de Optimización",
     "cv.fleetOptimizer.description": "Desarrollé una herramienta de optimización para asignar motores a través de una flota de aeronaves minimizando costos de mantenimiento mientras cumple restricciones de horarios de vuelo.",
@@ -294,7 +294,7 @@ const es: Record<TranslationKey, string> = {
     "cv.growth.pipeline.carpeta":
       "Fundé y opero carpeta.cl, un servicio pago de clips para equipos de hockey. Construí el stack completo, incluido almacenamiento, entrega y carpetas filtradas por concepto, y atiendo a 2 equipos, los dos conmigo desde abril de 2026.",
     "cv.growth.pipeline.ava":
-      "Construí AVA, un pipeline de etiquetado a clips que bajó el procesamiento de 30 minutos a 5 por partido, en 23 partidos y 175 clips.",
+      "Construí AVA, un pipeline de etiquetado a clips usado en 23 partidos y 175 clips.",
     "cv.growth.capital.type": "Proyecto",
     "cv.growth.capital.description":
       "Analítica de portafolio: retornos frente a un benchmark, riesgo y exposición look-through, automatizada.",
@@ -357,7 +357,7 @@ const es: Record<TranslationKey, string> = {
     "ava.nav.page": "AVA",
     "ava.hero.tagline": "De la torre a la charla.",
     "ava.headline": "Un programa para cortar, analizar y presentar.",
-    "ava.hero.proof": "Pasa de 50 minutos a 5 por partido.",
+    "ava.hero.proof": "23 partidos y 175 clips para 2 equipos desde abril de 2026.",
     "ava.cta.download": "Descargar AVA para Mac",
     "ava.cta.downloadCompact": "Descargar",
     "ava.cta.trial": "Prueba AVA Pro gratis 14 días",

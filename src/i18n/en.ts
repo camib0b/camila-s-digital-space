@@ -228,7 +228,7 @@ const en = {
     "cv.publishingPipeline.title": "Agentic publishing pipeline",
     "cv.publishingPipeline.type": "Case study",
     "cv.publishingPipeline.description":
-      "Built an independent publishing pipeline for carpeta.cl: an AI agent re-encodes video, hosts clips, writes the database, uploads scouting XML, and verifies each step. 23 matches and 175 clips published; manual work per match from about 30 minutes to 5 (estimated).",
+      "Built an independent publishing pipeline for carpeta.cl: an AI agent re-encodes video, hosts clips, writes the database, uploads scouting XML, and verifies each step. 23 matches and 175 clips published.",
     "cv.fleetOptimizer.title": "Aircraft Fleet Engine Allocation Optimizer",
     "cv.fleetOptimizer.type": "Course Project — Optimization Methods",
     "cv.fleetOptimizer.description": "Developed an optimization tool to allocate engines across an aircraft fleet minimizing maintenance costs while meeting flight schedule constraints.",
@@ -290,7 +290,7 @@ const en = {
     "cv.growth.pipeline.carpeta":
       "Founded and run carpeta.cl, a paid clip service for field-hockey teams. I built the full stack, including storage, delivery and folders filtered by concept, and serve 2 teams, both with me since April 2026.",
     "cv.growth.pipeline.ava":
-      "Built AVA, a tagging-to-clips pipeline that cut processing from 30 minutes to 5 per match, across 23 matches and 175 clips.",
+      "Built AVA, a tagging-to-clips pipeline used across 23 matches and 175 clips.",
     "cv.growth.capital.type": "Project",
     "cv.growth.capital.description":
       "Portfolio analytics: returns versus a benchmark, risk, and look-through exposure, automated.",
@@ -353,7 +353,7 @@ const en = {
     "ava.nav.page": "AVA",
     "ava.hero.tagline": "From match video to team talk.",
     "ava.headline": "One session. One app.",
-    "ava.hero.proof": "Go from 50 minutes to 5 per match.",
+    "ava.hero.proof": "23 matches and 175 clips for 2 teams since April 2026.",
     "ava.cta.download": "Download AVA for Mac",
     "ava.cta.downloadCompact": "Download",
     "ava.cta.trial": "Try AVA Pro free for 14 days",

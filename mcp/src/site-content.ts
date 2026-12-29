@@ -80,7 +80,7 @@ export const projects = [
     name: "AVA",
     category: "personal-project",
     description:
-      "Tagging-to-clips step in the same pipeline. Processing went from 30 minutes to 5 per match, across 23 matches and 175 clips. Waitlist open.",
+      "Tagging-to-clips step in the same pipeline. Used across 23 matches and 175 clips. Waitlist open.",
     url: `${SITE_URL}/ava`,
   },
   {
